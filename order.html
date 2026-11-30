@@ -177,6 +177,7 @@ function render(o){
       <div class="tot"><span>Total</span><span>${brl(o.total)}</span></div>
       <p class="muted" style="margin-top:10px;font-size:.88rem">Entrega em ${esc(o.city)}/${esc(o.state)}</p>
     </div>
+    ${["shipped","delivered"].includes(o.status) ? `<div class="card"><h3 style="font-size:1.4rem;margin-bottom:6px">Gostou do seu mousepad?</h3><p class="muted" style="margin-bottom:12px;font-size:.92rem">Conte para a gente e ajude outros jogadores.</p><div class="actions">${o.items.map(i=>`<a class="btn ghost" href="/produto?id=${encodeURIComponent(i.id)}&pedido=${encodeURIComponent(o.id)}&avaliar=1">★ Avaliar ${esc(String(i.name).replace(/^Mousepad /,""))}</a>`).join("")}</div></div>` : ""}
     <div class="actions">${wa}</div>`;
 
   const qb = $("#qrbox");

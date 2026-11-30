@@ -97,6 +97,7 @@ $("#cards").innerHTML = list.map(p => `
     </a>
     <div class="body">
       <h2><a href="/produto?id=${esc(p.id)}">Mousepad ${esc(p.name)}</a></h2>
+      <div class="rate" data-rate="${esc(p.id)}" hidden></div>
       <p class="sd">${esc(p.short)}</p>
       <div class="pr"><b>${brl(CATALOG.price)}</b><small>Pague no Pix · Frete grátis</small><em>Envio pelos Correios</em></div>
       <div class="row">
@@ -105,6 +106,12 @@ $("#cards").innerHTML = list.map(p => `
       </div>
     </div>
   </article>`).join("");
+fetch("/api/reviews?summary=1", {cache:"no-store"}).then(r => r.ok ? r.json() : {}).then(d => {
+  document.querySelectorAll("[data-rate]").forEach(el => {
+    const s = d[el.dataset.rate]; if(!s || !s.count) return;
+    el.innerHTML = starsHtml(s.avg) + " <b>" + s.avg.toLocaleString("pt-BR") + "</b> (" + s.count + ")"; el.hidden = false;
+  });
+}).catch(() => {});
 $("#cards").addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if(!b) return;
   addToCart(b.dataset.add, 1); toast("Adicionado ao carrinho");

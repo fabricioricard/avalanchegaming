@@ -18,3 +18,6 @@ function toast(t){ const el = $("#toast"); if(!el) return; el.textContent = t; e
   const t = $("#top");
   if(t){ addEventListener("scroll", () => t.classList.toggle("on", scrollY > 500), {passive:true}); t.onclick = () => scrollTo({top:0, behavior:"smooth"}); }
 })();
+
+/* estrelas: avg de 0 a 5 */
+function starsHtml(avg){ const p = Math.max(0, Math.min(100, Math.round(Number(avg||0) / 5 * 100))); return `<span class="stars" style="--p:${p}%" role="img" aria-label="${Number(avg||0).toLocaleString("pt-BR")} de 5 estrelas">★★★★★</span>`; }

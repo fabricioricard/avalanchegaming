@@ -1,5 +1,6 @@
 "use strict";
 const S = require("../lib/store");
+const R = require("../lib/reviews");
 
 const TRACKING_RE = /^[A-Z]{2}\d{9}[A-Z]{2}$/; // padrão dos Correios, ex.: AA123456789BR
 
@@ -12,6 +13,18 @@ module.exports = async (req, res) => {
   }
 
   try {
+    if (req.method === "GET" && req.query.reviews) {
+      const all = [];
+      for (const pid of Object.keys(S.PRODUCTS)) for (const v of await R.list(pid)) all.push({ ...v, productName: S.PRODUCTS[pid].name });
+      return res.status(200).json({ reviews: all.sort((a, b) => b.createdAt - a.createdAt) });
+    }
+    if (req.method === "POST" && (req.body || {}).action === "delreview") {
+      const { product, rid } = req.body;
+      if (!S.PRODUCTS[product] || !/^[0-9a-f]{12}$/.test(String(rid))) return res.status(400).json({ error: "Avaliação inválida" });
+      await S.redis("HDEL", R.key(product), rid);
+      return res.status(200).json({ ok: true });
+    }
+
     if (req.method === "GET") {
       const orders = await S.listOrders();
       return res.status(200).json({ orders });
