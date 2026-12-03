@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#030814">
 <title>Meu pedido | Avalanche</title>
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,11 +68,12 @@ h1{font-size:2.2rem;color:#fff}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ok);color:#012;padding:10px 20px;border-radius:30px;font-weight:700;transition:.3s;z-index:100}
 #toast.on{transform:translate(-50%,0)}
 </style>
+<link rel="stylesheet" href="/extras.css">
 </head>
 <body>
 <div class="aurora"></div>
 <header>
-  <a class="logo" href="./" aria-label="Avalanche Gaming"><img src="logo.svg" alt="Avalanche Gaming"></a>
+  <a class="logo" href="./" aria-label="Avalanche Gaming"><img src="/logo.svg" alt="Avalanche Gaming"></a>
   <a class="btn ghost" href="./">Voltar à loja</a>
 </header>
 <main class="wrap" id="app"><p class="muted">Carregando seu pedido...</p></main>
@@ -177,7 +178,7 @@ function render(o){
       <div class="tot"><span>Total</span><span>${brl(o.total)}</span></div>
       <p class="muted" style="margin-top:10px;font-size:.88rem">Entrega em ${esc(o.city)}/${esc(o.state)}</p>
     </div>
-    ${["shipped","delivered"].includes(o.status) ? `<div class="card"><h3 style="font-size:1.4rem;margin-bottom:6px">Gostou do seu mousepad?</h3><p class="muted" style="margin-bottom:12px;font-size:.92rem">Conte para a gente e ajude outros jogadores.</p><div class="actions">${o.items.map(i=>`<a class="btn ghost" href="/produto?id=${encodeURIComponent(i.id)}&pedido=${encodeURIComponent(o.id)}&avaliar=1">★ Avaliar ${esc(String(i.name).replace(/^Mousepad /,""))}</a>`).join("")}</div></div>` : ""}
+    ${["shipped","delivered"].includes(o.status) ? `<div class="card"><h3 style="font-size:1.4rem;margin-bottom:6px">Gostou do seu mousepad?</h3><p class="muted" style="margin-bottom:12px;font-size:.92rem">Conte para a gente e ajude outros jogadores.</p><div class="actions">${o.items.map(i=>`<a class="btn ghost" href="/produto/${encodeURIComponent(i.id)}?pedido=${encodeURIComponent(o.id)}&avaliar=1">★ Avaliar ${esc(String(i.name).replace(/^Mousepad /,""))}</a>`).join("")}</div></div>` : ""}
     <div class="actions">${wa}</div>`;
 
   const qb = $("#qrbox");

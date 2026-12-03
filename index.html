@@ -3,12 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avalanche Gaming</title>
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#030814">
-<meta name="description" content="Avalanche Gaming: mousepads gamer da coleção Avalanche. Lobo e Dragão de gelo por R$ 99. Pague com Pix.">
+<!--seo:start-->
+<title>Avalanche Gaming | Mousepads gamer com arte exclusiva</title>
+<meta name="description" content="Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix.">
+<link rel="canonical" href="https://avalanchegaming.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Avalanche Gaming">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Avalanche Gaming | Mousepads gamer com arte exclusiva">
+<meta property="og:description" content="Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix.">
+<meta property="og:url" content="https://avalanchegaming.vercel.app/">
+<meta property="og:image" content="https://avalanchegaming.vercel.app/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avalanche Gaming">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@avalanchegbr">
+<meta name="twitter:title" content="Avalanche Gaming | Mousepads gamer com arte exclusiva">
+<meta name="twitter:description" content="Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix.">
+<meta name="twitter:image" content="https://avalanchegaming.vercel.app/images/og-default.jpg">
+<meta name="twitter:image:alt" content="Avalanche Gaming">
+<script type="application/ld+json" id="ld-0">{"@context":"https://schema.org","@type":"Organization","name":"Avalanche Gaming","url":"https://avalanchegaming.vercel.app/","logo":"https://avalanchegaming.vercel.app/icon-512.png","taxID":"70.053.930/0001-99","sameAs":["https://www.instagram.com/avalanchegamingbrasil/","https://x.com/avalanchegbr"]}</script>
+<script type="application/ld+json" id="ld-1">{"@context":"https://schema.org","@type":"WebSite","name":"Avalanche Gaming","url":"https://avalanchegaming.vercel.app/","inLanguage":"pt-BR"}</script>
+<!--seo:end-->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -230,24 +253,32 @@ footer a:hover{color:var(--ice)}
 #top.on{opacity:1;visibility:visible;transform:none}
 #top:hover{background:linear-gradient(135deg,var(--ice),var(--ice2));color:#021021;box-shadow:0 0 34px #4cc3ff99}
 </style>
+<link rel="stylesheet" href="/extras.css">
+<link rel="preload" as="image" href="/images/lobo.webp" type="image/webp">
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="bgfx"></div>
 <canvas id="snow"></canvas>
 
 <header>
-  <a class="logo" href="#" aria-label="Avalanche Gaming"><img src="logo.svg" alt="Avalanche Gaming"></a>
-  <nav>
-    <a class="l" href="/produtos">Produtos</a>
-    <a class="l" href="#como">Como comprar</a>
-    <a class="l" href="#faq">Dúvidas</a>
+  <a class="logo" href="/" aria-label="Avalanche Gaming"><img src="/logo.svg" alt="Avalanche Gaming"></a>
+  <nav aria-label="Principal">
+    <!--nav:start-->
+<div class="menu">
+      <a class="l" href="/produtos">Produtos</a>
+      <a class="l" href="/campeonato">Campeonato</a>
+      <a class="l" href="/#como">Como comprar</a>
+      <a class="l" href="/#faq">Dúvidas</a>
+    </div>
+<!--nav:end-->
     <a class="myorder" id="myOrder" href="#" style="display:none"><i class="dot"></i><span>Meu pedido</span></a>
     <button class="cartbtn" id="openCart">Carrinho <b id="count">0</b></button>
     <a class="btn sm" href="/produtos">Comprar</a>
   </nav>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
   <div class="hero">
     <div class="halo" style="width:720px;height:720px;left:-260px;top:-140px"></div>
     <div>
@@ -265,8 +296,8 @@ footer a:hover{color:var(--ice)}
     </div>
     <div class="art">
       <div class="halo"></div>
-      <div class="fw a"><span class="frame"><span class="in"><img src="images/lobo.png" alt="Mousepad Lobo de Gelo" onerror="this.style.display='none'"></span></span></div>
-      <div class="fw b"><span class="frame"><span class="in"><img src="images/dragao.png" alt="Mousepad Dragão de Gelo" onerror="this.style.display='none'"></span></span></div>
+      <div class="fw a"><span class="frame"><span class="in"><picture><source type="image/webp" srcset="/images/lobo.webp"><img src="/images/lobo.png" alt="Mousepad Lobo de Gelo" width="1376" height="768" fetchpriority="high" decoding="async" onerror="this.style.display='none'"></picture></span></span></div>
+      <div class="fw b"><span class="frame"><span class="in"><picture><source type="image/webp" srcset="/images/dragao.webp"><img src="/images/dragao.png" alt="Mousepad Dragão de Gelo" width="1376" height="768" decoding="async" onerror="this.style.display='none'"></picture></span></span></div>
     </div>
   </div>
 
@@ -311,12 +342,14 @@ footer a:hover{color:var(--ice)}
 <footer>
   <div class="fgrid">
     <div>
-      <img class="flogo" src="logo.svg" alt="Avalanche Gaming">
+      <img class="flogo" src="/logo.svg" alt="Avalanche Gaming">
       <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
-      <ul><li><a href="/produtos">Produtos</a></li><li><a href="#como">Como comprar</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+      <!--foot:start-->
+<ul><li><a href="/produtos">Produtos</a></li><li><a href="/campeonato">Campeonato</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/#faq">Dúvidas</a></li></ul>
+<!--foot:end-->
     </div>
     <div>
       <h4>Pagamento e entrega</h4>
@@ -332,7 +365,7 @@ footer a:hover{color:var(--ice)}
 
 <div id="overlay"></div>
 
-<aside id="drawer">
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
   <div id="stepCart" style="display:flex;flex-direction:column;height:100%">
     <h2>Seu carrinho <button class="x" data-close>×</button></h2>
     <div class="scroll" id="items"></div>
@@ -393,6 +426,7 @@ footer a:hover{color:var(--ice)}
 <div id="lightbox"><img alt=""></div>
 <a id="orderBar" href="#" aria-live="polite"><i class="dot"></i><div><small>Seu pedido #<b id="obId"></b></small><strong id="obStatus"></strong></div><em>Acompanhar →</em><button type="button" id="obClose" aria-label="Fechar aviso">×</button></a>
 <div id="toast"></div>
+<script src="/menu.js" defer></script>
 <button id="top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
 <script>
@@ -402,8 +436,8 @@ const CONFIG = {
   frete:    0                      // 0 = grátis (loja cobre) | null = "a combinar pelo WhatsApp" | 15 = R$ 15,00 fixo
 };
 const PRODUCTS = [
-  { id:"lobo",   name:"Lobo de Gelo",   badge:"Mais vendido", desc:"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"images/lobo.png" },
-  { id:"dragao", name:"Dragão de Gelo", badge:"Lançamento",   desc:"Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"images/dragao.png" }
+  { id:"lobo",   name:"Lobo de Gelo",   badge:"Mais vendido", desc:"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/lobo.png", webp:"/images/lobo.webp" },
+  { id:"dragao", name:"Dragão de Gelo", badge:"Lançamento",   desc:"Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/dragao.png", webp:"/images/dragao.webp" }
 ];
 /* ================================================== */
 
@@ -417,8 +451,8 @@ $("#year").textContent = new Date().getFullYear();
 $("#grid").innerHTML = PRODUCTS.map((p,i)=>`
   <article class="prod ${i%2?"rev":""}">
     <div class="fw">
-      <span class="frame" data-zoom="${p.img}">
-        <span class="in"><img src="${p.img}" alt="Mousepad ${p.name}" onerror="this.style.display='none'"></span>
+      <span class="frame" data-zoom="${p.webp}" role="button" tabindex="0" aria-label="Ampliar imagem do Mousepad ${p.name}">
+        <span class="in"><picture><source type="image/webp" srcset="${p.webp}"><img src="${p.img}" alt="Mousepad ${p.name}" width="1376" height="768" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture></span>
         <span class="badge">${p.badge}</span>
       </span>
     </div>
@@ -429,7 +463,7 @@ $("#grid").innerHTML = PRODUCTS.map((p,i)=>`
       <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
       <div class="buy">
         <div class="price">${brl(CONFIG.price)}<small>no Pix · frete grátis</small></div>
-        <a class="btn ghost" href="/produto?id=${p.id}">Ver detalhes</a>
+        <a class="btn ghost" href="/produto/${p.id}">Ver detalhes</a>
         <button class="btn go" data-add="${p.id}">Comprar</button>
       </div>
     </div>
@@ -455,7 +489,7 @@ function render(){
   $("#total").textContent = $("#total2").textContent = brl(grand());
   $("#items").innerHTML = ids.length ? ids.map(id=>{
     const p = PRODUCTS.find(x=>x.id===id);
-    return `<div class="item"><div class="th"><img src="${p.img}" alt="" onerror="this.style.display='none'"></div>
+    return `<div class="item"><div class="th"><picture><source type="image/webp" srcset="${p.webp}"><img src="${p.img}" alt="" width="1376" height="768" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture></div>
       <div class="n">${p.name}<small>${brl(CONFIG.price)}</small></div>
       <div class="qty"><button data-dec="${id}">−</button><b>${cart[id]}</b><button data-inc="${id}">+</button></div></div>`;
   }).join("") : '<p class="empty">Seu carrinho está vazio.<br>Escolha um mousepad para começar.</p>';
@@ -509,7 +543,7 @@ function updateMyOrder(pulse){
   let id = null; try{ id = localStorage.getItem("lastOrder"); }catch(_){}
   const a = $("#myOrder"), bar = $("#orderBar");
   if(!id){ a.style.display = "none"; bar.classList.remove("on"); return; }
-  const url = "order.html?id=" + encodeURIComponent(id);
+  const url = "/order?id=" + encodeURIComponent(id);
   a.href = url; bar.href = url; a.style.display = "";
   if(pulse){ a.classList.remove("pulse"); void a.offsetWidth; a.classList.add("pulse"); }
   fetch("/api/order?id=" + encodeURIComponent(id), {cache:"no-store"}).then(async r => {
@@ -534,7 +568,7 @@ function showPaid(id){
   stopPoll();
   $("#pixWait").style.display = "none";
   $("#pixOk").style.display = "block";
-  $("#goOrder").href = "order.html?id=" + encodeURIComponent(id);
+  $("#goOrder").href = "/order?id=" + encodeURIComponent(id);
 }
 function showPix(d){
   $("#pixWait").style.display = "block";
@@ -590,7 +624,7 @@ $("#paidBtn").onclick = async () => {
   const id = currentOrderId; if(!id) return;
   const b = $("#paidBtn"); b.disabled = true; b.textContent = "Enviando...";
   try{ await fetch("/api/order", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id, action:"claim"})}); }catch(_){}
-  location.href = "order.html?id=" + encodeURIComponent(id);
+  location.href = "/order?id=" + encodeURIComponent(id);
 };
 $("#copyPix").onclick = async () => {
   try{ await navigator.clipboard.writeText($("#pixCode").textContent); toast("Pix copiado!"); }
@@ -616,15 +650,8 @@ updateMyOrder();
 const topBtn = $("#top");
 addEventListener("scroll",()=>topBtn.classList.toggle("on",scrollY>600),{passive:true});
 topBtn.onclick = () => scrollTo({top:0,behavior:"smooth"});
-/* links do menu rolam até a seção sem colocar #hash na URL */
-document.addEventListener("click", e => {
-  const l = e.target.closest('a[href^="#"]'); if(!l) return;
-  const h = l.getAttribute("href");
-  if(h === "#"){ if(l.classList.contains("logo")){ e.preventDefault(); scrollTo({top:0,behavior:"smooth"}); } return; }
-  const t = document.getElementById(h.slice(1)); if(!t) return;
-  e.preventDefault(); t.scrollIntoView({behavior:"smooth"});
-  if(location.hash) history.replaceState(null,"",location.pathname+location.search);
-});
+
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-zoom]")){ e.preventDefault(); e.target.click(); } });
 
 render();
 </script>

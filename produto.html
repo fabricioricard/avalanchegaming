@@ -3,16 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Produto | Avalanche Gaming</title>
+<meta name="theme-color" content="#030814">
+<!--seo:start-->
+<title>Mousepad | Avalanche Gaming</title>
+<meta name="description" content="Mousepad gamer da coleção Avalanche, com arte exclusiva e frete grátis.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:site_name" content="Avalanche Gaming">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mousepad | Avalanche Gaming">
+<meta property="og:description" content="Mousepad gamer da coleção Avalanche, com arte exclusiva e frete grátis.">
+<meta property="og:image" content="https://avalanchegaming.vercel.app/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avalanche Gaming">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@avalanchegbr">
+<meta name="twitter:title" content="Mousepad | Avalanche Gaming">
+<meta name="twitter:description" content="Mousepad gamer da coleção Avalanche, com arte exclusiva e frete grátis.">
+<meta name="twitter:image" content="https://avalanchegaming.vercel.app/images/og-default.jpg">
+<meta name="twitter:image:alt" content="Avalanche Gaming">
+<!--seo:end-->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#030814">
-<meta name="description" content="Mousepad gamer da coleção Avalanche, com frete grátis e pagamento por Pix.">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/extras.css">
+<!--pid:start--><!--pid:end-->
 <style>
 .page{max-width:1200px;margin:0 auto;padding:36px 6vw 90px}
 .crumbs{font-size:.88rem;color:var(--muted);margin-bottom:22px}
@@ -63,31 +84,39 @@ table.sp tr:nth-child(odd){background:#08172d99}
 </style>
 </head>
 <body>
+<a class="skip" href="#page">Pular para o conteúdo</a>
 <div class="bgfx"></div>
 
 <header>
-  <a class="logo" href="/" aria-label="Avalanche Gaming"><img src="logo.svg" alt="Avalanche Gaming"></a>
-  <nav>
-    <a class="l" href="/produtos">Produtos</a>
-    <a class="l" href="/#como">Como comprar</a>
-    <a class="l" href="/#faq">Dúvidas</a>
+  <a class="logo" href="/" aria-label="Avalanche Gaming"><img src="/logo.svg" alt="Avalanche Gaming"></a>
+  <nav aria-label="Principal">
+    <!--nav:start-->
+<div class="menu">
+      <a class="l" href="/produtos">Produtos</a>
+      <a class="l" href="/campeonato">Campeonato</a>
+      <a class="l" href="/#como">Como comprar</a>
+      <a class="l" href="/#faq">Dúvidas</a>
+    </div>
+<!--nav:end-->
     <a class="myorder" id="myOrder" href="/" style="display:none"><i class="dot"></i><span>Meu pedido</span></a>
     <a class="cartbtn" id="openCart" href="/?cart=1">Carrinho <b id="count">0</b></a>
     <a class="btn sm" href="/produtos">Comprar</a>
   </nav>
 </header>
 
-<main class="page" id="page"></main>
+<main class="page" id="page" tabindex="-1"></main>
 
 <footer>
   <div class="fgrid">
     <div>
-      <img class="flogo" src="logo.svg" alt="Avalanche Gaming">
+      <img class="flogo" src="/logo.svg" alt="Avalanche Gaming">
       <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
-      <ul><li><a href="/produtos">Produtos</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/#faq">Dúvidas</a></li></ul>
+      <!--foot:start-->
+<ul><li><a href="/produtos">Produtos</a></li><li><a href="/campeonato">Campeonato</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/#faq">Dúvidas</a></li></ul>
+<!--foot:end-->
     </div>
     <div>
       <h4>Pagamento e entrega</h4>
@@ -104,10 +133,11 @@ table.sp tr:nth-child(odd){background:#08172d99}
 <div id="lb"><img alt=""></div>
 <button id="top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <div id="toast"></div>
+<script src="/menu.js" defer></script>
 <script src="/catalog.js"></script>
 <script src="/shop.js"></script>
 <script>
-const id = new URLSearchParams(location.search).get("id");
+const id = window.__PRODUCT_ID__ || new URLSearchParams(location.search).get("id");
 const p = CATALOG.items.find(x => x.id === id);
 if(!p){ location.replace("/produtos"); }
 else {
@@ -124,12 +154,12 @@ else {
   $("#page").innerHTML = `
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/produtos">Mousepads</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
     <div class="pd">
-      <div class="fw" id="zoom"><span class="frame"><span class="in"><img src="${esc(p.img)}" alt="${esc(name)}"></span></span></div>
+      <div class="fw" id="zoom"><span class="frame"><span class="in">${picHtml(p, {alt: name, eager: true})}</span></span></div>
       <div class="info">
         ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
         <h1>${esc(name)}</h1>
         <p class="sd">${esc(p.short)}</p>
-        <a class="rate" id="rate" href="/produto?id=${esc(p.id)}" hidden></a>
+        <a class="rate" id="rate" href="#avaliacoes" hidden></a>
         <div class="price"><b>${brl(CATALOG.price)}</b><small>Pague no Pix, direto no app do seu banco</small><em>Frete grátis para todo o Brasil</em></div>
         <div class="buy">
           <div class="qtyb"><button id="dec" aria-label="Diminuir">−</button><b id="q">1</b><button id="inc" aria-label="Aumentar">+</button></div>
@@ -144,7 +174,7 @@ else {
     </div>
     <section class="sec desc"><h2>Descrição</h2>${p.long.map(t => `<p>${esc(t)}</p>`).join("")}<ul>${p.highlights.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
     <section class="sec"><h2>Especificações</h2><table class="sp">${specs.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></section>
-    ${others.length ? `<section class="sec"><h2>Veja também</h2><div class="more">${others.map(o => `<a class="mc" href="/produto?id=${esc(o.id)}"><img src="${esc(o.img)}" alt=""><div><b>Mousepad ${esc(o.name)}</b><span>${brl(CATALOG.price)} · Frete grátis</span></div></a>`).join("")}</div></section>` : ""}`;
+    ${others.length ? `<section class="sec"><h2>Veja também</h2><div class="more">${others.map(o => `<a class="mc" href="/produto/${esc(o.id)}">${picHtml(o, {alt: ""})}<div><b>Mousepad ${esc(o.name)}</b><span>${brl(CATALOG.price)} · Frete grátis</span></div></a>`).join("")}</div></section>` : ""}`;
   /* ===== avaliações ===== */
   const qs = new URLSearchParams(location.search);
   let orderId = qs.get("pedido") || ""; if(!orderId){ try{ orderId = localStorage.getItem("lastOrder") || ""; }catch(_){} }
@@ -206,7 +236,7 @@ else {
   $("#inc").onclick = () => setQ(qty + 1);
   $("#add").onclick = () => { addToCart(p.id, qty); toast(qty + "x " + name + " no carrinho"); };
   $("#now").onclick = () => { addToCart(p.id, qty); location.href = "/?cart=1"; };
-  $("#zoom").onclick = () => { $("#lb img").src = p.img; $("#lb").classList.add("on"); };
+  $("#zoom").onclick = () => { $("#lb img").src = p.webp || p.img; $("#lb").classList.add("on"); };
   $("#lb").onclick = () => $("#lb").classList.remove("on");
   addEventListener("keydown", e => { if(e.key === "Escape") $("#lb").classList.remove("on"); });
 }

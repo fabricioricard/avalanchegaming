@@ -21,3 +21,11 @@ function toast(t){ const el = $("#toast"); if(!el) return; el.textContent = t; e
 
 /* estrelas: avg de 0 a 5 */
 function starsHtml(avg){ const p = Math.max(0, Math.min(100, Math.round(Number(avg||0) / 5 * 100))); return `<span class="stars" style="--p:${p}%" role="img" aria-label="${Number(avg||0).toLocaleString("pt-BR")} de 5 estrelas">★★★★★</span>`; }
+
+/* <picture> com WebP e PNG de reserva, com width/height reais (evita pulo de layout) */
+function picHtml(p, o){
+  o = o || {};
+  const alt = o.alt == null ? "Mousepad " + p.name : o.alt;
+  const w = p.w || 1376, h = p.h || 768;
+  return `<picture>${p.webp ? `<source type="image/webp" srcset="${esc(p.webp)}">` : ""}<img src="${esc(p.img)}" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'}${o.cls ? ` class="${o.cls}"` : ""}></picture>`;
+}

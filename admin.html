@@ -85,7 +85,7 @@ async function refresh(){
 }
 function start(){
   $("#app").innerHTML = `<div class="wrap"><header><h1>Pedidos</h1>
-    <div><button class="btn ghost" id="rf">Atualizar</button> <button class="btn ghost" id="lo">Sair</button></div></header>
+    <div><a class="btn ghost" href="/campeonato-admin">Campeonatos</a> <button class="btn ghost" id="rf">Atualizar</button> <button class="btn ghost" id="lo">Sair</button></div></header>
     <div class="tabs" id="tabs"></div><div id="list"></div></div>`;
   $("#rf").onclick = refresh;
   $("#lo").onclick = () => { try{sessionStorage.removeItem("adm");}catch(_){} pass=""; loginView(); };

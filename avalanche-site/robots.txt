@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /campeonato-admin
-Disallow: /order
-Disallow: /api/
-
-Sitemap: https://avalanchegaming.vercel.app/sitemap.xml

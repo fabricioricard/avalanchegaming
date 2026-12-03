@@ -3,16 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mousepads | Avalanche Gaming</title>
+<meta name="theme-color" content="#030814">
+<!--seo:start-->
+<title>Mousepads gamer | Avalanche Gaming</title>
+<meta name="description" content="Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix.">
+<link rel="canonical" href="https://avalanchegaming.vercel.app/produtos">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Avalanche Gaming">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mousepads gamer | Avalanche Gaming">
+<meta property="og:description" content="Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix.">
+<meta property="og:url" content="https://avalanchegaming.vercel.app/produtos">
+<meta property="og:image" content="https://avalanchegaming.vercel.app/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avalanche Gaming">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@avalanchegbr">
+<meta name="twitter:title" content="Mousepads gamer | Avalanche Gaming">
+<meta name="twitter:description" content="Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix.">
+<meta name="twitter:image" content="https://avalanchegaming.vercel.app/images/og-default.jpg">
+<meta name="twitter:image:alt" content="Avalanche Gaming">
+<!--seo:end-->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#030814">
-<meta name="description" content="Mousepads gamer da coleção Avalanche. Lobo de Gelo e Dragão de Gelo por R$ 99, com frete grátis e pagamento por Pix.">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/extras.css">
 <style>
 .page{max-width:1200px;margin:0 auto;padding:36px 6vw 90px}
 .crumbs{font-size:.88rem;color:var(--muted);margin-bottom:18px}
@@ -40,21 +62,27 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="bgfx"></div>
 
 <header>
-  <a class="logo" href="/" aria-label="Avalanche Gaming"><img src="logo.svg" alt="Avalanche Gaming"></a>
-  <nav>
-    <a class="l" href="/produtos">Produtos</a>
-    <a class="l" href="/#como">Como comprar</a>
-    <a class="l" href="/#faq">Dúvidas</a>
+  <a class="logo" href="/" aria-label="Avalanche Gaming"><img src="/logo.svg" alt="Avalanche Gaming"></a>
+  <nav aria-label="Principal">
+    <!--nav:start-->
+<div class="menu">
+      <a class="l" href="/produtos">Produtos</a>
+      <a class="l" href="/campeonato">Campeonato</a>
+      <a class="l" href="/#como">Como comprar</a>
+      <a class="l" href="/#faq">Dúvidas</a>
+    </div>
+<!--nav:end-->
     <a class="myorder" id="myOrder" href="/" style="display:none"><i class="dot"></i><span>Meu pedido</span></a>
     <a class="cartbtn" id="openCart" href="/?cart=1">Carrinho <b id="count">0</b></a>
     <a class="btn sm" href="/produtos">Comprar</a>
   </nav>
 </header>
 
-<main class="page">
+<main class="page" id="conteudo" tabindex="-1">
   <div class="crumbs"><a href="/">Home</a><span>/</span><b style="color:var(--text);font-weight:500">Mousepads</b></div>
   <div class="ptitle"><h1>Mousepads</h1><p id="found"></p></div>
   <div class="cards" id="cards"></div>
@@ -63,12 +91,14 @@
 <footer>
   <div class="fgrid">
     <div>
-      <img class="flogo" src="logo.svg" alt="Avalanche Gaming">
+      <img class="flogo" src="/logo.svg" alt="Avalanche Gaming">
       <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
-      <ul><li><a href="/produtos">Produtos</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/#faq">Dúvidas</a></li></ul>
+      <!--foot:start-->
+<ul><li><a href="/produtos">Produtos</a></li><li><a href="/campeonato">Campeonato</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/#faq">Dúvidas</a></li></ul>
+<!--foot:end-->
     </div>
     <div>
       <h4>Pagamento e entrega</h4>
@@ -84,24 +114,25 @@
 
 <button id="top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <div id="toast"></div>
+<script src="/menu.js" defer></script>
 <script src="/catalog.js"></script>
 <script src="/shop.js"></script>
 <script>
 const list = CATALOG.items;
 $("#found").textContent = "Exibindo " + list.length + (list.length === 1 ? " resultado" : " resultados");
-$("#cards").innerHTML = list.map(p => `
+$("#cards").innerHTML = list.map((p, i) => `
   <article class="card">
-    <a class="pic" href="/produto?id=${esc(p.id)}" aria-label="Ver ${esc(p.name)}">
+    <a class="pic" href="/produto/${esc(p.id)}" aria-label="Ver ${esc(p.name)}">
       ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
-      <img src="${esc(p.img)}" alt="Mousepad ${esc(p.name)}" loading="lazy">
+      ${picHtml(p, {eager: i < 2})}
     </a>
     <div class="body">
-      <h2><a href="/produto?id=${esc(p.id)}">Mousepad ${esc(p.name)}</a></h2>
+      <h2><a href="/produto/${esc(p.id)}">Mousepad ${esc(p.name)}</a></h2>
       <div class="rate" data-rate="${esc(p.id)}" hidden></div>
       <p class="sd">${esc(p.short)}</p>
       <div class="pr"><b>${brl(CATALOG.price)}</b><small>Pague no Pix · Frete grátis</small><em>Envio pelos Correios</em></div>
       <div class="row">
-        <a class="btn ghost" href="/produto?id=${esc(p.id)}">Ver detalhes</a>
+        <a class="btn ghost" href="/produto/${esc(p.id)}">Ver detalhes</a>
         <button class="btn" data-add="${esc(p.id)}">Comprar</button>
       </div>
     </div>
