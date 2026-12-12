@@ -68,8 +68,25 @@ const LAB={ai:"IA",human:"Atendente",closed:"Encerrada"};
 async function api(method,body,q=""){ const r=await fetch("/api/chat-admin"+q,{method,headers:{"Content-Type":"application/json","x-admin-password":pass},body:body?JSON.stringify(body):undefined,cache:"no-store"}); const d=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(d.error||"Erro"),{status:r.status}); return d; }
 function login(msg){ $("#app").innerHTML=`<form class="login" id="lf"><h1 style="font-size:1.6rem">Atendimento</h1><input type="password" id="pw" placeholder="Senha" autocomplete="current-password" autofocus><div class="err">${esc(msg||"")}</div><button class="btn">Entrar</button></form>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();pass=$("#pw").value;try{await api("GET");try{sessionStorage.setItem("adm",pass);}catch(_){}start();}catch(x){login(x.status===401?"Senha incorreta":x.message);}}; }
-function shell(){ $("#app").innerHTML=`<div class="wrap"><header><h1>Atendimento</h1><div><a class="btn ghost" href="/admin">Pedidos</a> <button class="btn ghost" id="lo">Sair</button></div></header><div class="lay"><div class="cl" id="cl"></div><div id="th"><div class="th"><p class="muted">Escolha uma conversa.</p></div></div></div></div>`;
-  $("#lo").onclick=()=>{try{sessionStorage.removeItem("adm");}catch(_){} pass=""; clearInterval(timer); login();}; }
+function shell(){ $("#app").innerHTML=`<div class="wrap"><header><h1>Atendimento</h1><div><a class="btn ghost" href="/admin">Pedidos</a> <button class="btn ghost" id="rp">Respostas prontas</button> <button class="btn ghost" id="lo">Sair</button></div></header><div class="lay"><div class="cl" id="cl"></div><div id="th"><div class="th"><p class="muted">Escolha uma conversa.</p></div></div></div></div>`;
+  $("#lo").onclick=()=>{try{sessionStorage.removeItem("adm");}catch(_){} pass=""; clearInterval(timer); login();};
+  $("#rp").onclick=repliesView; }
+let RP=[];
+async function repliesView(){ clearInterval(timer); sel=null; try{ RP=(await api("GET",null,"?replies=1")).replies; }catch(e){ return alert(e.message); }
+  const draw=()=>{ $("#th").innerHTML=`<div class="th"><p class="muted">Quando o cliente escreve, o chat procura as palavras-chave abaixo (sem acento, separadas por vírgula). Respostas com "chamar atendente" passam a conversa para você. Use <b>{pedidos}</b> para mostrar os pedidos do cliente logado. Sem título, a resposta não vira botão.</p>
+    ${RP.map((r,i)=>`<div class="box" style="background:#06142a;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px">
+      <input data-f="title" data-i="${i}" placeholder="Título do botão" value="${esc(r.title)}">
+      <input data-f="keywords" data-i="${i}" placeholder="palavras-chave, separadas por vírgula" value="${esc(r.keywords.join(", "))}" style="margin-top:6px">
+      <textarea data-f="answer" data-i="${i}" rows="3" style="margin-top:6px">${esc(r.answer)}</textarea>
+      <div class="act"><label><input type="checkbox" data-f="handoff" data-i="${i}" ${r.handoff?"checked":""} style="width:auto"> depois chamar atendente</label><button class="btn sm ghost" data-del="${i}" style="margin-left:auto">Remover</button></div></div>`).join("")}
+    <div class="act"><button class="btn ghost" id="radd">+ Nova resposta</button><button class="btn" id="rsave">Salvar respostas</button><button class="btn ghost" id="rreset">Restaurar padrão</button><button class="btn ghost" id="rback">Voltar</button></div></div>`;
+    document.querySelectorAll("[data-f]").forEach(el=>el.oninput=()=>{ const r=RP[el.dataset.i], f=el.dataset.f; r[f]= f==="handoff"?el.checked : f==="keywords"?el.value.split(","):el.value; });
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ RP.splice(b.dataset.del,1); draw(); });
+    $("#radd").onclick=()=>{ RP.push({id:"",title:"",keywords:[],answer:"",handoff:false}); draw(); };
+    $("#rsave").onclick=async()=>{ try{ await api("POST",{action:"replies",replies:RP.map(r=>({...r,keywords:Array.isArray(r.keywords)?r.keywords.map(k=>String(k).trim()).filter(Boolean):[]}))}); toast("Respostas salvas"); }catch(e){ alert(e.message); } };
+    $("#rreset").onclick=async()=>{ if(!confirm("Voltar para as respostas padrão?")) return; await api("POST",{action:"resetreplies",cid:"x".repeat(24)}).catch(()=>{}); repliesView(); };
+    $("#rback").onclick=()=>start(); };
+  draw(); }
 async function loadList(){ try{ chats=(await api("GET")).chats; }catch(e){ if(e.status===401){ clearInterval(timer); return login("Sessão expirada"); } return; }
   $("#cl").innerHTML=chats.length?chats.map(c=>`<button class="ci ${c.cid===sel?"on":""}" data-c="${c.cid}">${c.unread?'<span class="dot"></span>':""}<b>${esc(c.name||"Visitante")}</b> <span class="badge s-${c.status==="human"?"pending":c.status==="ai"?"shipped":"delivered"}">${LAB[c.status]}</span><small>${esc(c.email||"")}</small><small>${esc(c.last)}</small></button>`).join(""):'<p class="muted">Nenhuma conversa ainda.</p>';
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;loadThread(true);loadList();}); }

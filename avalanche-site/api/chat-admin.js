@@ -9,6 +9,7 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
       const q = req.query || {};
+      if (q.replies) return res.status(200).json({ replies: await C.getReplies() });
       if (q.cid) {
         if (!C.CID_RE.test(String(q.cid))) return res.status(400).json({ error: "Conversa inválida" });
         const meta = await C.getMeta(q.cid); if (!meta) return res.status(404).json({ error: "Conversa não encontrada" });
@@ -25,6 +26,8 @@ module.exports = async (req, res) => {
     }
     if (req.method !== "POST") return res.status(405).json({ error: "Método não permitido" });
     const b = req.body || {};
+    if (b.action === "replies") { const list = C.cleanReplies(b.replies); await S.redis("SET", "chat:replies", JSON.stringify(list)); return res.status(200).json({ ok: true }); }
+    if (b.action === "resetreplies") { await S.redis("DEL", "chat:replies"); return res.status(200).json({ ok: true }); }
     if (!C.CID_RE.test(String(b.cid || ""))) return res.status(400).json({ error: "Conversa inválida" });
     const meta = await C.getMeta(b.cid); if (!meta) return res.status(404).json({ error: "Conversa não encontrada" });
     if (b.action === "reply") {
@@ -33,10 +36,10 @@ module.exports = async (req, res) => {
     } else if (b.action === "status") {
       if (!["ai", "human", "closed"].includes(b.status)) return res.status(400).json({ error: "Situação inválida" });
       meta.status = b.status; meta.lastAt = Date.now();
-      if (b.status === "ai") { meta.aiCount = 0; await C.push(b.cid, "sys", "Você voltou ao assistente virtual."); }
+      if (b.status === "ai") { meta.misses = 0; await C.push(b.cid, "sys", "Você voltou ao atendimento automático."); }
       if (b.status === "closed") await C.push(b.cid, "sys", "Atendimento encerrado. Se precisar, é só escrever de novo.");
     } else return res.status(400).json({ error: "Ação inválida" });
     await C.saveMeta(meta);
     return res.status(200).json({ ok: true });
-  } catch (e) { console.error("chat-admin", e); return res.status(500).json({ error: "Erro interno" }); }
+  } catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); console.error("chat-admin", e); return res.status(500).json({ error: "Erro interno" }); }
 };
