@@ -440,7 +440,7 @@ const CONFIG = {
   frete:    0                      // 0 = grátis (loja cobre) | null = "a combinar pelo WhatsApp" | 15 = R$ 15,00 fixo
 };
 const PRODUCTS = [
-  { id:"lobo",   name:"Lobo de Gelo",   badge:"Mais vendido", desc:"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/lobo.png", webp:"/images/lobo.webp" },
+  { id:"lobo",   name:"Lobo de Gelo",   badge:"", desc:"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/lobo.png", webp:"/images/lobo.webp" },
   { id:"dragao", name:"Dragão de Gelo", badge:"Lançamento",   desc:"Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/dragao.png", webp:"/images/dragao.webp" }
 ];
 /* ================================================== */
@@ -457,7 +457,7 @@ $("#grid").innerHTML = PRODUCTS.map((p,i)=>`
     <div class="fw">
       <span class="frame" data-zoom="${p.webp}" role="button" tabindex="0" aria-label="Ampliar imagem do Mousepad ${p.name}">
         <span class="in"><picture><source type="image/webp" srcset="${p.webp}"><img src="${p.img}" alt="Mousepad ${p.name}" width="1376" height="768" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture></span>
-        <span class="badge">${p.badge}</span>
+        ${p.badge ? `<span class="badge" data-badge="${p.id}">${p.badge}</span>` : `<span class="badge" data-badge="${p.id}" hidden></span>`}
       </span>
     </div>
     <div class="ptxt">
@@ -498,10 +498,32 @@ function step(n){
 function drawer(on){ $("#drawer").classList.toggle("on",on); $("#overlay").classList.toggle("on",on); if(on) step(1); }
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),2200); }
 
+/* estoque (vem do servidor; se não carregar, o servidor confere no pedido) */
+let STOCK = null;
+const stockOf = id => (STOCK && STOCK[id] != null) ? STOCK[id] : Infinity;
+function applyStock(){
+  if(!STOCK) return;
+  for(const id in cart){ if(STOCK[id] != null && cart[id] > STOCK[id]){ if(STOCK[id] > 0) cart[id] = STOCK[id]; else delete cart[id]; } }
+  try{localStorage.setItem("cart",JSON.stringify(cart));}catch(e){}
+  PRODUCTS.forEach(p => {
+    const n = STOCK[p.id]; if(n == null) return;
+    const b = document.querySelector('[data-add="'+p.id+'"]'), bd = document.querySelector('[data-badge="'+p.id+'"]');
+    if(n <= 0){ if(b){ b.disabled = true; b.textContent = "Esgotado"; } if(bd){ bd.textContent = "Esgotado"; bd.hidden = false; } }
+    else if(n === 1 && bd){ bd.textContent = "Última unidade"; bd.hidden = false; }
+  });
+  render();
+}
+fetch("/api/checkout",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{ if(d&&typeof d==="object"){ STOCK=d; applyStock(); } }).catch(()=>{});
+
 document.addEventListener("click",e=>{
   const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-zoom],[data-close]"); if(!t) return;
-  if(t.dataset.add){ cart[t.dataset.add]=(cart[t.dataset.add]||0)+1; save(); drawer(true); }
-  if(t.dataset.inc){ cart[t.dataset.inc]++; save(); }
+  if(t.dataset.add){
+    const id=t.dataset.add;
+    if(stockOf(id)<1) return toast("Produto esgotado");
+    if((cart[id]||0)>=stockOf(id)) return toast("Só temos "+stockOf(id)+" unidade(s) em estoque");
+    cart[id]=(cart[id]||0)+1; save(); drawer(true);
+  }
+  if(t.dataset.inc){ const id=t.dataset.inc; if(cart[id]>=stockOf(id)) return toast("Só temos "+stockOf(id)+" unidade(s) em estoque"); cart[id]++; save(); }
   if(t.dataset.dec){ cart[t.dataset.dec]--; if(cart[t.dataset.dec]<=0) delete cart[t.dataset.dec]; save(); }
   if(t.dataset.zoom){ $("#lightbox img").src=t.dataset.zoom; $("#lightbox").classList.add("on"); }
   if(t.hasAttribute("data-close")) drawer(false);
@@ -623,7 +645,7 @@ $("#payBtn").onclick = async () => {
   try{
     const r = await fetch("/api/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
     const d = await r.json();
-    if(!r.ok) throw new Error(d.error || "Erro ao gerar o Pix.");
+    if(!r.ok){ if(d.stock){ STOCK=d.stock; applyStock(); } throw new Error(d.error || "Erro ao gerar o Pix."); }
     try{ localStorage.setItem("lastOrder", d.id); }catch(_){}
     cart = {}; save(); drawer(false);
     showPix(d); startPoll(d.id); updateMyOrder(true);

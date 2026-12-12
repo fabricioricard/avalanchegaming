@@ -6,7 +6,17 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 function getCart(){ try{ return JSON.parse(localStorage.getItem("cart") || "{}") || {}; }catch(_){ return {}; } }
 function setCart(c){ try{ localStorage.setItem("cart", JSON.stringify(c)); }catch(_){} showCount(); }
 function showCount(){ const n = Object.values(getCart()).reduce((a,b)=>a+(Number(b)||0),0); const el = $("#count"); if(el) el.textContent = n; }
-function addToCart(id, qty){ const c = getCart(); c[id] = Math.min(10, (c[id]||0) + (qty||1)); setCart(c); }
+/* estoque: vem do servidor (/api/checkout). Se não carregar, o site segue normal e o servidor confere no pedido. */
+let STOCK = null;
+function loadStock(){
+  return fetch("/api/checkout", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(d => {
+    STOCK = d && typeof d === "object" ? d : null;
+    if(STOCK){ const c = getCart(); let ch = false; for(const id in c){ if(STOCK[id] != null && c[id] > STOCK[id]){ if(STOCK[id] > 0) c[id] = STOCK[id]; else delete c[id]; ch = true; } } if(ch) setCart(c); }
+    return STOCK;
+  }).catch(() => null);
+}
+const stockOf = id => (STOCK && STOCK[id] != null) ? STOCK[id] : Infinity;
+function addToCart(id, qty){ const c = getCart(); c[id] = Math.min(10, stockOf(id), (c[id]||0) + (qty||1)); if(c[id] > 0) setCart(c); }
 function toast(t){ const el = $("#toast"); if(!el) return; el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("on"), 2400); }
 
 (function init(){

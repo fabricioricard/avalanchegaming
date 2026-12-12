@@ -33,6 +33,7 @@ module.exports = async (req, res) => {
     if (!o) {
       answer = "Pedido não encontrado.";
     } else if (o.status === "pending" || o.status === "cancelled") {
+      if (o.status === "cancelled") await S.holdOrderStock(o);
       o.status = "paid";
       o.paidAt = Date.now();
       await S.saveOrder(o);

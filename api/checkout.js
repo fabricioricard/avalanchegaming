@@ -9,6 +9,7 @@ const fail = (res, code, error) => res.status(code).json({ error });
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
+  if (req.method === "GET") { try { return res.status(200).json(await S.getStock()); } catch (e) { return fail(res, 500, "Erro interno."); } }
   if (req.method !== "POST") return fail(res, 405, "Método não permitido");
 
   try {
@@ -75,7 +76,17 @@ module.exports = async (req, res) => {
       items, subtotal, shipping, total, customer, address, qr: { code }
     };
     order.account = user.email;
-    await S.addOrder(order);
+
+    /* estoque: reserva as unidades; se acabou, recusa (antes tenta liberar pedidos antigos sem pagamento) */
+    let r = await S.takeStock(merged);
+    if (!r.ok) { await S.expireStale(); r = await S.takeStock(merged); }
+    if (!r.ok) {
+      const nm = S.PRODUCTS[r.id].name;
+      return res.status(409).json({ error: r.left > 0 ? `Só temos ${r.left} unidade(s) do ${nm}.` : `O ${nm} está esgotado.`, stock: await S.getStock() });
+    }
+    order.stockHeld = true;
+    try { await S.addOrder(order); }
+    catch (e) { await S.releaseOrderStock(order); throw e; }
     await S.redis("LPUSH", "uorders:" + user.email, id);
     await Mail.orderMail(order, "created", S.siteUrl(req));
 

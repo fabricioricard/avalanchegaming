@@ -26,6 +26,15 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true });
     }
 
+    if (req.method === "GET" && req.query.stock) return res.status(200).json({ stock: await S.getStock() });
+    if (req.method === "POST" && (req.body || {}).action === "stock") {
+      const { product, qty } = req.body;
+      const n = Number(qty);
+      if (!S.PRODUCTS[product] || !Number.isInteger(n) || n < 0) return res.status(400).json({ error: "Estoque inválido" });
+      await S.setStock(product, n);
+      return res.status(200).json({ stock: await S.getStock() });
+    }
+
     if (req.method === "GET") {
       const orders = await S.listOrders();
       return res.status(200).json({ orders });
@@ -39,12 +48,14 @@ module.exports = async (req, res) => {
       let mail = null;
       if (action === "confirm") {
         if (!["pending", "cancelled"].includes(o.status)) return res.status(400).json({ error: "Esse pedido já foi confirmado." });
+        if (o.status === "cancelled") await S.holdOrderStock(o);
         o.status = "paid";
         o.paidAt = Date.now();
         mail = "paid";
       } else if (action === "cancel") {
         if (o.status !== "pending") return res.status(400).json({ error: "Só pedidos aguardando pagamento podem ser cancelados." });
         o.status = "cancelled";
+        await S.releaseOrderStock(o);
       } else if (action === "ship") {
         if (!["paid", "shipped"].includes(o.status)) return res.status(400).json({ error: "Confirme o pagamento antes de enviar." });
         const code = String((req.body || {}).tracking || "").trim().toUpperCase();

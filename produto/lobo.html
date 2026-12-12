@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo. R$ 99,00 com frete grátis e pagamento por Pix.">
 <meta name="twitter:image" content="https://avalanchegaming.vercel.app/images/og-lobo.jpg">
 <meta name="twitter:image:alt" content="Mousepad Lobo de Gelo">
-<script type="application/ld+json" id="ld-0">{"@context":"https://schema.org","@type":"Product","name":"Mousepad Lobo de Gelo","description":"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.","sku":"AVL-LOBO","image":["https://avalanchegaming.vercel.app/images/lobo.webp"],"brand":{"@type":"Brand","name":"Avalanche Gaming"},"offers":{"@type":"Offer","url":"https://avalanchegaming.vercel.app/produto/lobo","priceCurrency":"BRL","price":"99.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"Avalanche Gaming"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"BRL"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"BR"}}}}</script>
+<script type="application/ld+json" id="ld-0">{"@context":"https://schema.org","@type":"Product","name":"Mousepad Lobo de Gelo","description":"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.","sku":"AVL-LOBO","image":["https://avalanchegaming.vercel.app/images/lobo.webp"],"brand":{"@type":"Brand","name":"Avalanche Gaming"},"offers":{"@type":"Offer","url":"https://avalanchegaming.vercel.app/produto/lobo","priceCurrency":"BRL","price":"99.00","availability":"https://schema.org/OutOfStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"Avalanche Gaming"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"BRL"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"BR"}}}}</script>
 <!--seo:end-->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -236,11 +236,28 @@ else {
   }
   $("#rate").onclick = e => { e.preventDefault(); $("#avaliacoes").scrollIntoView({behavior:"smooth"}); };
   loadReviews().then(() => { if(qs.get("avaliar")) $("#avaliacoes").scrollIntoView(); });
-  const setQ = n => { qty = Math.max(1, Math.min(10, n)); $("#q").textContent = qty; };
+  const setQ = n => { qty = Math.max(1, Math.min(10, stockOf(p.id), n)); $("#q").textContent = qty; };
   $("#dec").onclick = () => setQ(qty - 1);
   $("#inc").onclick = () => setQ(qty + 1);
   $("#add").onclick = () => { addToCart(p.id, qty); toast(qty + "x " + name + " no carrinho"); };
   $("#now").onclick = () => { addToCart(p.id, qty); location.href = "/?cart=1"; };
+  loadStock().then(st => {
+    if(!st) return;
+    const n = st[p.id];
+    const note = (t, c) => $(".buy").insertAdjacentHTML("afterend", `<p style="margin:-6px 0 18px;font-weight:600;color:${c}">${t}</p>`);
+    if(n <= 0){
+      $(".buy").style.display = "none";
+      note("Esgotado no momento.", "#ff9a9a");
+      const tg = $(".info .tag"); if(tg) tg.textContent = "Esgotado"; else $(".info").insertAdjacentHTML("afterbegin", '<span class="tag">Esgotado</span>');
+    } else {
+      if(n === 1) note("Última unidade!", "var(--ice)");
+      setQ(qty);
+    }
+    document.querySelectorAll("a.mc").forEach(a => {
+      const id = (a.getAttribute("href") || "").split("/").pop();
+      if(st[id] <= 0){ const sp = a.querySelector("span"); if(sp) sp.textContent = "Esgotado"; }
+    });
+  });
   $("#zoom").onclick = () => { $("#lb img").src = p.webp || p.img; $("#lb").classList.add("on"); };
   $("#lb").onclick = () => $("#lb").classList.remove("on");
   addEventListener("keydown", e => { if(e.key === "Escape") $("#lb").classList.remove("on"); });

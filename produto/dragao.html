@@ -236,11 +236,28 @@ else {
   }
   $("#rate").onclick = e => { e.preventDefault(); $("#avaliacoes").scrollIntoView({behavior:"smooth"}); };
   loadReviews().then(() => { if(qs.get("avaliar")) $("#avaliacoes").scrollIntoView(); });
-  const setQ = n => { qty = Math.max(1, Math.min(10, n)); $("#q").textContent = qty; };
+  const setQ = n => { qty = Math.max(1, Math.min(10, stockOf(p.id), n)); $("#q").textContent = qty; };
   $("#dec").onclick = () => setQ(qty - 1);
   $("#inc").onclick = () => setQ(qty + 1);
   $("#add").onclick = () => { addToCart(p.id, qty); toast(qty + "x " + name + " no carrinho"); };
   $("#now").onclick = () => { addToCart(p.id, qty); location.href = "/?cart=1"; };
+  loadStock().then(st => {
+    if(!st) return;
+    const n = st[p.id];
+    const note = (t, c) => $(".buy").insertAdjacentHTML("afterend", `<p style="margin:-6px 0 18px;font-weight:600;color:${c}">${t}</p>`);
+    if(n <= 0){
+      $(".buy").style.display = "none";
+      note("Esgotado no momento.", "#ff9a9a");
+      const tg = $(".info .tag"); if(tg) tg.textContent = "Esgotado"; else $(".info").insertAdjacentHTML("afterbegin", '<span class="tag">Esgotado</span>');
+    } else {
+      if(n === 1) note("Última unidade!", "var(--ice)");
+      setQ(qty);
+    }
+    document.querySelectorAll("a.mc").forEach(a => {
+      const id = (a.getAttribute("href") || "").split("/").pop();
+      if(st[id] <= 0){ const sp = a.querySelector("span"); if(sp) sp.textContent = "Esgotado"; }
+    });
+  });
   $("#zoom").onclick = () => { $("#lb img").src = p.webp || p.img; $("#lb").classList.add("on"); };
   $("#lb").onclick = () => $("#lb").classList.remove("on");
   addEventListener("keydown", e => { if(e.key === "Escape") $("#lb").classList.remove("on"); });

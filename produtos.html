@@ -144,8 +144,24 @@ fetch("/api/reviews?summary=1", {cache:"no-store"}).then(r => r.ok ? r.json() : 
     el.innerHTML = starsHtml(s.avg) + " <b>" + s.avg.toLocaleString("pt-BR") + "</b> (" + s.count + ")"; el.hidden = false;
   });
 }).catch(() => {});
+loadStock().then(st => {
+  if(!st) return;
+  document.querySelectorAll("[data-add]").forEach(b => {
+    const n = st[b.dataset.add]; if(n == null) return;
+    const card = b.closest(".card");
+    if(n <= 0){
+      b.disabled = true; b.textContent = "Esgotado";
+      const pic = card.querySelector(".pic"), t = pic.querySelector(".tag");
+      if(t) t.textContent = "Esgotado"; else pic.insertAdjacentHTML("afterbegin", '<span class="tag">Esgotado</span>');
+      card.style.opacity = ".78";
+    } else if(n === 1){
+      card.querySelector(".pr em").textContent = "Última unidade · Envio pelos Correios";
+    }
+  });
+});
 $("#cards").addEventListener("click", e => {
-  const b = e.target.closest("[data-add]"); if(!b) return;
+  const b = e.target.closest("[data-add]"); if(!b || b.disabled) return;
+  if(stockOf(b.dataset.add) < 1){ toast("Produto esgotado"); return; }
   addToCart(b.dataset.add, 1); toast("Adicionado ao carrinho");
 });
 </script>

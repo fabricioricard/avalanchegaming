@@ -71,7 +71,7 @@ function productLd(p) {
     image: [abs(p.webp || p.img)], brand: { "@type": "Brand", name: cfg.name },
     offers: {
       "@type": "Offer", url: abs("/produto/" + p.id), priceCurrency: "BRL", price: Number(CATALOG.price).toFixed(2),
-      availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition",
+      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: cfg.name },
       shippingDetails: {
         "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "BRL" },
