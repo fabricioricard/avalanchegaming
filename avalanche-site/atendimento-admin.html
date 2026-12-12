@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Atendimento | Painel Avalanche</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030814;--card:#0a1a33;--line:#16345f;--ice:#7fdcff;--ice2:#2b8cff;--text:#eaf6ff;--muted:#8fb2d0;--ok:#3ddc97;--bad:#ff6b7a;--warn:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+h1,h2,h3{font-family:Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.wrap{max-width:980px;margin:0 auto;padding:28px 5vw 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ice),var(--ice2));color:#021021;padding:10px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#06142a;color:var(--text);font-size:.95rem;outline:none}
+input:focus{border-color:var(--ice)}
+.login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:7px 16px;cursor:pointer;font-weight:600;font-size:.9rem}
+.tab.on{color:#021021;background:var(--ice);border-color:var(--ice)}
+.order{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.order .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.order .id{font-family:Rajdhani;font-size:1.4rem;font-weight:700}
+.badge{padding:3px 12px;border-radius:30px;font-size:.75rem;font-weight:700;text-transform:uppercase;border:1px solid}
+.s-pending{color:var(--warn);border-color:#ffd16655}.s-paid{color:var(--ok);border-color:#3ddc9755;background:#3ddc9718}
+.s-shipped{color:var(--ice);border-color:#7fdcff55}.s-delivered{color:var(--muted);border-color:var(--line)}.s-cancelled{color:var(--bad);border-color:#ff6b7a55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px;font-size:.92rem}
+.grid small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.act input{flex:1;min-width:170px;text-transform:uppercase}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);margin-top:50px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:var(--ok);color:#012;padding:10px 20px;border-radius:30px;font-weight:700;transition:.3s}
+#toast.on{transform:translate(-50%,0)}
+
+input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#06142a;color:var(--text);font-size:.95rem;outline:none;font-family:inherit}
+.lay{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media(max-width:760px){.lay{grid-template-columns:1fr}}
+.cl{max-height:70vh;overflow:auto}
+.ci{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;color:var(--text);cursor:pointer}
+.ci.on{border-color:var(--ice)}.ci small{display:block;color:var(--muted)}.ci .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:6px}
+.th{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.ms{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:4px}
+.m{max-width:84%;padding:8px 12px;border-radius:12px;font-size:.92rem;white-space:pre-wrap}
+.m.user{align-self:flex-start;background:#0f2a4d;border:1px solid var(--line)}.m.ai{align-self:flex-end;background:#10243f;color:var(--muted)}.m.agent{align-self:flex-end;background:linear-gradient(135deg,#2b8cff,#1a62c4)}.m.sys{align-self:center;color:var(--muted);font-size:.78rem}
+.m small{display:block;font-size:.66rem;opacity:.7;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = t => { const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),2200); };
+let pass=""; try{ pass=sessionStorage.getItem("adm")||""; }catch(_){}
+let sel=null, chats=[], timer=null;
+const LAB={ai:"IA",human:"Atendente",closed:"Encerrada"};
+async function api(method,body,q=""){ const r=await fetch("/api/chat-admin"+q,{method,headers:{"Content-Type":"application/json","x-admin-password":pass},body:body?JSON.stringify(body):undefined,cache:"no-store"}); const d=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(d.error||"Erro"),{status:r.status}); return d; }
+function login(msg){ $("#app").innerHTML=`<form class="login" id="lf"><h1 style="font-size:1.6rem">Atendimento</h1><input type="password" id="pw" placeholder="Senha" autocomplete="current-password" autofocus><div class="err">${esc(msg||"")}</div><button class="btn">Entrar</button></form>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();pass=$("#pw").value;try{await api("GET");try{sessionStorage.setItem("adm",pass);}catch(_){}start();}catch(x){login(x.status===401?"Senha incorreta":x.message);}}; }
+function shell(){ $("#app").innerHTML=`<div class="wrap"><header><h1>Atendimento</h1><div><a class="btn ghost" href="/admin">Pedidos</a> <button class="btn ghost" id="lo">Sair</button></div></header><div class="lay"><div class="cl" id="cl"></div><div id="th"><div class="th"><p class="muted">Escolha uma conversa.</p></div></div></div></div>`;
+  $("#lo").onclick=()=>{try{sessionStorage.removeItem("adm");}catch(_){} pass=""; clearInterval(timer); login();}; }
+async function loadList(){ try{ chats=(await api("GET")).chats; }catch(e){ if(e.status===401){ clearInterval(timer); return login("Sessão expirada"); } return; }
+  $("#cl").innerHTML=chats.length?chats.map(c=>`<button class="ci ${c.cid===sel?"on":""}" data-c="${c.cid}">${c.unread?'<span class="dot"></span>':""}<b>${esc(c.name||"Visitante")}</b> <span class="badge s-${c.status==="human"?"pending":c.status==="ai"?"shipped":"delivered"}">${LAB[c.status]}</span><small>${esc(c.email||"")}</small><small>${esc(c.last)}</small></button>`).join(""):'<p class="muted">Nenhuma conversa ainda.</p>';
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;loadThread(true);loadList();}); }
+async function loadThread(focus){ if(!sel) return; let d; try{ d=await api("GET",null,"?cid="+sel);}catch(e){return;}
+  const keep=$("#rt")?$("#rt").value:"";
+  $("#th").innerHTML=`<div class="th"><div class="top" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(d.meta.name||"Visitante")}</b> <span class="muted">${esc(d.meta.email||"sem login")}</span></div><div><span class="badge s-pending">${LAB[d.meta.status]}</span></div></div>
+   <div class="ms" id="ms">${d.messages.map(m=>`<div class="m ${m.from}"><small>${{user:"Cliente",ai:"IA",agent:"Você",sys:""}[m.from]||""} · ${new Date(m.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</small>${esc(m.text)}</div>`).join("")}</div>
+   <textarea id="rt" rows="3" placeholder="Responder ao cliente…">${esc(keep)}</textarea>
+   <div class="act"><button class="btn" id="rs">Enviar resposta</button><button class="btn ghost" id="sa">Devolver à IA</button><button class="btn ghost" id="sc">Encerrar</button></div></div>`;
+  const ms=$("#ms"); ms.scrollTop=ms.scrollHeight; if(focus) $("#rt").focus();
+  $("#rs").onclick=async()=>{ const t=$("#rt").value.trim(); if(!t) return; try{ await api("POST",{action:"reply",cid:sel,text:t}); $("#rt").value=""; loadThread(true); loadList(); }catch(e){ alert(e.message);} };
+  $("#sa").onclick=async()=>{ await api("POST",{action:"status",cid:sel,status:"ai"}); toast("Devolvida à IA"); loadThread(); loadList(); };
+  $("#sc").onclick=async()=>{ await api("POST",{action:"status",cid:sel,status:"closed"}); toast("Encerrada"); loadThread(); loadList(); }; }
+async function start(){ shell(); await loadList(); clearInterval(timer); timer=setInterval(async()=>{ await loadList(); if(sel && document.activeElement && document.activeElement.id!=="rt") loadThread(); },5000); }
+pass ? start() : login();
+</script>
+</body>
+</html>
