@@ -22,10 +22,10 @@ const json = o => JSON.stringify(o).replace(/</g, "\\u003c");
 /* ---------- menu e rodapé (edite aqui) ---------- */
 const MENU = [
   ["/produtos", "Produtos"],
-  ["/campeonato", "Campeonato"],
+  ["/conta", "Entrar"],           // menu.js troca para "Minha conta" quando o cliente está logado
   ["/#como", "Como comprar"],
   ["/atendimento", "Atendimento"],
-  ["/conta", "Entrar"]            // menu.js troca para "Minha conta" quando o cliente está logado
+  ["/campeonato", "Campeonato"]
 ];
 const navBlock = `<div class="menu">\n` + MENU.map(([h, t]) => `      <a class="l" href="${h}">${t}</a>`).join("\n") + `\n    </div>`;
 const footBlock = `<ul>` + MENU.map(([h, t]) => `<li><a href="${h}">${h === "/conta" ? "Minha conta" : t}</a></li>`).join("") + `</ul>`;
