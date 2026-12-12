@@ -13,6 +13,7 @@
   +'.avm.ai,.avm.agent{align-self:flex-start;background:#0f2a4d;border:1px solid #16345f;border-bottom-left-radius:4px}'
   +'.avm.agent{border-color:#7fdcff}.avm small{display:block;color:#7fdcff;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}'
   +'.avm.sys{align-self:center;background:none;color:#8fb2d0;font-size:.78rem;text-align:center;max-width:94%}'
+  +'#avc-c{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;max-height:112px;overflow-y:auto}#avc-c button{background:#0a1f3f;border:1px solid #2b8cff88;color:#cfe9ff;border-radius:999px;padding:6px 12px;font-size:.78rem;cursor:pointer;font-family:inherit}#avc-c button:hover{border-color:#7fdcff}'
   +'#avc-h{margin:0 14px 8px;align-self:flex-start;background:none;border:1px solid #16345f;color:#7fdcff;border-radius:999px;padding:6px 12px;font-size:.78rem;cursor:pointer}'
   +'#avc form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #16345f;background:#071428}'
   +'#avc input{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid #16345f;background:#0a1a33;color:#eaf6ff;font-size:1rem;outline:none;font-family:inherit}#avc input:focus{border-color:#7fdcff}'
@@ -24,29 +25,34 @@
   var b = document.createElement("button"); b.id = "avc-b"; b.setAttribute("aria-label","Abrir chat de atendimento");
   b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><i></i>';
   var w = document.createElement("div"); w.id = "avc"; w.setAttribute("role","dialog"); w.setAttribute("aria-label","Chat de atendimento");
-  w.innerHTML = '<header><div><b>Atendimento</b><small id="avc-s">Assistente virtual · um atendente entra se precisar</small></div><button id="avc-x" aria-label="Fechar chat">×</button></header><div id="avc-m" aria-live="polite"></div><button id="avc-h">Falar com um atendente</button><form id="avc-f"><input id="avc-i" maxlength="500" placeholder="Digite sua mensagem…" autocomplete="off" aria-label="Mensagem"><button>Enviar</button></form>';
+  w.innerHTML = '<header><div><b>Atendimento</b><small id="avc-s">Atendimento automático · um atendente entra se precisar</small></div><button id="avc-x" aria-label="Fechar chat">×</button></header><div id="avc-m" aria-live="polite"></div><div id="avc-c"></div><button id="avc-h">Falar com um atendente</button><form id="avc-f"><input id="avc-i" maxlength="500" placeholder="Digite sua mensagem…" autocomplete="off" aria-label="Mensagem"><button>Enviar</button></form>';
   document.body.appendChild(b); document.body.appendChild(w);
   var M = w.querySelector("#avc-m"), I = w.querySelector("#avc-i"), dot = b.querySelector("i");
   function add(m){ if(m.n <= last) return; last = m.n; var d = document.createElement("div"); d.className = "avm " + m.from;
     d.innerHTML = (m.from==="agent" ? "<small>Atendente</small>" : "") ; d.appendChild(document.createTextNode(m.text)); M.appendChild(d); M.scrollTop = M.scrollHeight;
     if(!opened && (m.from==="ai"||m.from==="agent")) dot.style.display = "block"; }
   function setStatus(s){ status = s; w.querySelector("#avc-h").style.display = s==="human" ? "none" : "block";
-    w.querySelector("#avc-s").textContent = s==="human" ? "Atendente humano · respondemos por aqui" : "Assistente virtual · um atendente entra se precisar"; }
-  function welcome(){ if(!M.children.length){ var d = document.createElement("div"); d.className="avm ai"; d.textContent = "Oi! Sou o assistente da Avalanche Gaming. Posso ajudar com produtos, frete, pagamento, garantia e seu pedido. Se eu não resolver, chamo um atendente."; M.appendChild(d); } }
+    w.querySelector("#avc-s").textContent = s==="human" ? "Atendente humano · respondemos por aqui" : "Atendimento automático · um atendente entra se precisar"; }
+  function welcome(){ if(!M.children.length){ var d = document.createElement("div"); d.className="avm ai"; d.textContent = "Oi! Sou o atendimento automático da Avalanche Gaming. Escolha um assunto abaixo ou escreva sua dúvida. Se eu não resolver, chamo um atendente."; M.appendChild(d); } }
   function call(method, body){
     var url = "/api/chat" + (method==="GET" ? "?cid="+encodeURIComponent(cid)+"&after="+last : "");
     return fetch(url, method==="GET" ? {cache:"no-store"} : {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.error||"Erro"); return d; }); });
   }
   function apply(d){ if(d.cid && d.cid!==cid){ cid = d.cid; ls.set("avc_cid", cid); } (d.messages||[]).forEach(add); if(d.status) setStatus(d.status); }
   function poll(){ if(!cid) return; call("GET").then(apply).catch(function(){}); }
-  function send(text, human){
+  var topicsLoaded = false;
+  function loadTopics(){ if(topicsLoaded) return; topicsLoaded = true;
+    fetch("/api/chat?topics=1",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+      var box = w.querySelector("#avc-c"); (d.topics||[]).forEach(function(t){ var x = document.createElement("button"); x.type = "button"; x.textContent = t.title; x.onclick = function(){ send("", false, t.id, t.title); }; box.appendChild(x); });
+    }).catch(function(){ topicsLoaded = false; }); }
+  function send(text, human, topic, label){
     var tmp = null;
-    if(text){ tmp = document.createElement("div"); tmp.className = "avm user"; tmp.textContent = text; tmp.dataset.tmp = "1"; M.appendChild(tmp); M.scrollTop = M.scrollHeight; }
-    call("POST",{cid:cid,text:text,after:last,action:human?"human":"send"}).then(function(d){ if(tmp) tmp.remove(); apply(d); })
+    if(text || label){ tmp = document.createElement("div"); tmp.className = "avm user"; tmp.textContent = text || label; tmp.dataset.tmp = "1"; M.appendChild(tmp); M.scrollTop = M.scrollHeight; }
+    call("POST",{cid:cid,text:text,after:last,action:human?"human":(topic?"topic":"send"),id:topic}).then(function(d){ if(tmp) tmp.remove(); apply(d); })
       .catch(function(e){ if(tmp) tmp.remove(); var d = document.createElement("div"); d.className="avm sys"; d.textContent = e.message || "Não foi possível enviar."; M.appendChild(d); });
   }
   function open(on){ opened = on; w.classList.toggle("on",on); b.style.display = on ? "none" : "flex";
-    if(on){ dot.style.display="none"; welcome(); if(cid && last<0) poll(); setStatus(status); setTimeout(function(){ I.focus(); },50); clearInterval(timer); timer = setInterval(poll, 4000); }
+    if(on){ dot.style.display="none"; welcome(); loadTopics(); if(cid && last<0) poll(); setStatus(status); setTimeout(function(){ I.focus(); },50); clearInterval(timer); timer = setInterval(poll, 4000); }
     else { clearInterval(timer); timer = setInterval(poll, 20000); } }
   b.onclick = function(){ open(true); }; w.querySelector("#avc-x").onclick = function(){ open(false); };
   w.querySelector("#avc-h").onclick = function(){ send("", true); };

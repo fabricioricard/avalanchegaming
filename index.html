@@ -269,7 +269,8 @@ footer a:hover{color:var(--ice)}
       <a class="l" href="/produtos">Produtos</a>
       <a class="l" href="/campeonato">Campeonato</a>
       <a class="l" href="/#como">Como comprar</a>
-      <a class="l" href="/#faq">Dúvidas</a>
+      <a class="l" href="/atendimento">Atendimento</a>
+      <a class="l" href="/conta">Entrar</a>
     </div>
 <!--nav:end-->
     <a class="myorder" id="myOrder" href="#" style="display:none"><i class="dot"></i><span>Meu pedido</span></a>
@@ -334,7 +335,8 @@ footer a:hover{color:var(--ice)}
     <div class="head"><div class="kicker">Ajuda</div><h2>Dúvidas frequentes</h2></div>
     <div class="faq">
       <details><summary>Como funciona o pagamento?</summary><p>O pagamento é feito por Pix. Ao finalizar o pedido, o site gera um QR Code com o valor exato. Depois de pagar, clique em "Já paguei". Nós conferimos o pagamento e você acompanha tudo em "Meu pedido", da confirmação até o código de rastreio.</p></details>
-      <details><summary>Qual o prazo e o valor do frete?</summary><p id="faqFrete">Frete grátis via Correios.</p></details>
+      <details><summary>Como funciona a garantia?</summary><p>Os mousepads têm garantia legal de 90 dias contra defeitos de fabricação, contada a partir do recebimento (Código de Defesa do Consumidor). Se o produto chegar com defeito, fale com a gente pelo chat de atendimento com o número do pedido e fotos. Também vale o direito de arrependimento: até 7 dias após o recebimento você pode desistir da compra. Não cobre mau uso nem desgaste normal.</p></details>
+      <details><summary>Qual o prazo e o valor do frete?</summary><p id="faqFrete">Frete grátis via Correios para todo o Brasil. Quando o pedido for enviado, o código de rastreio aparece na página do seu pedido e chega no seu e-mail.</p></details>
     </div>
   </section>
 </main>
@@ -348,7 +350,7 @@ footer a:hover{color:var(--ice)}
     <div>
       <h4>Loja</h4>
       <!--foot:start-->
-<ul><li><a href="/produtos">Produtos</a></li><li><a href="/campeonato">Campeonato</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/#faq">Dúvidas</a></li></ul>
+<ul><li><a href="/produtos">Produtos</a></li><li><a href="/campeonato">Campeonato</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/conta">Minha conta</a></li></ul>
 <!--foot:end-->
     </div>
     <div>
@@ -378,7 +380,9 @@ footer a:hover{color:var(--ice)}
   <div id="stepForm" style="display:none;flex-direction:column;height:100%">
     <h2>Seus dados <button class="x" data-close>×</button></h2>
     <button class="back" id="backCart">← Voltar ao carrinho</button>
+    <div class="scroll" id="gate" style="display:none"><div class="note" style="margin-bottom:14px">Para finalizar a compra, entre na sua conta ou crie uma (leva 1 minuto). Assim você recebe por e-mail cada atualização do pedido, com o código de rastreio, e acompanha tudo em "Minha conta". O carrinho fica guardado.</div></div>
     <form class="scroll" id="form" autocomplete="on">
+      <div class="note" id="acctBar" style="margin-bottom:12px"></div>
       <div class="field"><label>Nome completo</label><input id="nome" required autocomplete="name"></div>
       <div class="field"><label>E-mail</label><input id="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
       <div class="field"><label>WhatsApp</label><input id="fone" required inputmode="tel" placeholder="(71) 90000-0000" autocomplete="tel"></div>
@@ -393,7 +397,7 @@ footer a:hover{color:var(--ice)}
         <div class="field"><label>Cidade</label><input id="cidade" required></div>
         <div class="field"><label>UF</label><input id="uf" required maxlength="2"></div>
       </div>
-      <div class="note" id="freteNote"></div>
+      <div class="note" id="freteNote">🎁 Frete grátis via Correios. O valor do Pix é só o dos produtos.</div>
     </form>
     <div class="sum"><div class="t"><span>Total</span><span id="total2">R$ 0,00</span></div></div>
     <button class="btn" id="payBtn">Gerar Pix</button>
@@ -469,18 +473,10 @@ $("#grid").innerHTML = PRODUCTS.map((p,i)=>`
     </div>
   </article>`).join("");
 
-/* frete */
-const freteTxt = CONFIG.frete===null ? "Frete a combinar pelo WhatsApp" : (CONFIG.frete===0 ? "Frete grátis via Correios" : "Frete via Correios: "+brl(CONFIG.frete));
-$("#freteNote").textContent = CONFIG.frete===null
-  ? "O frete será combinado pelo WhatsApp após o pedido. O Pix cobra apenas os produtos."
-  : (CONFIG.frete===0 ? "🎁 Frete grátis via Correios. O valor do Pix é só o dos produtos." : freteTxt+" (já incluído no total).");
-if(CONFIG.frete!==null) $("#faqFrete").textContent = freteTxt+". Quando o pedido for enviado, o código de rastreio aparece na página do seu pedido.";
-$("#sub").parentElement.insertAdjacentHTML("afterend", `<div><span>Frete</span><span>${CONFIG.frete===null?"A combinar":(CONFIG.frete===0?"Grátis":brl(CONFIG.frete))}</span></div>`);
-
 /* carrinho */
 const qtyTotal = () => Object.values(cart).reduce((a,b)=>a+b,0);
 const subTotal = () => qtyTotal()*CONFIG.price;
-const grand = () => subTotal() + (CONFIG.frete||0);
+const grand = () => subTotal();
 function save(){ try{localStorage.setItem("cart",JSON.stringify(cart));}catch(e){} render(); }
 function render(){
   const ids = Object.keys(cart).filter(i=>cart[i]>0);
@@ -534,6 +530,23 @@ $("#fone").addEventListener("input",e=>{
   e.target.value=v;
 });
 $("#uf").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase());
+
+/* conta obrigatória: sem login o checkout mostra o convite para entrar */
+let acct = null;
+(async()=>{
+  const bar = $("#acctBar"), pay = $("#payBtn");
+  const gate = () => { $("#form").style.display = "none"; $("#gate").style.display = "block"; pay.textContent = "Entrar ou criar conta"; };
+  try{
+    const d = await (await fetch("/api/conta",{cache:"no-store"})).json();
+    if(d.user){
+      acct = d.user; const u = acct, set = (id,v)=>{ if(v && !$("#"+id).value) $("#"+id).value = v; };
+      set("nome",u.name); $("#email").value = u.email; $("#email").readOnly = true;
+      set("fone",u.phone ? u.phone.replace(/^(\d{2})(\d{4,5})(\d{4})$/,"($1) $2-$3") : "");
+      if(u.address && !$("#cep").value){ const a=u.address; $("#cep").value=a.cep.replace(/^(\d{5})(\d{3})$/,"$1-$2"); set("rua",a.street); set("num",a.number); set("comp",a.complement); set("bairro",a.district); set("cidade",a.city); set("uf",a.state); }
+      bar.innerHTML = `Comprando como <b>${u.name.replace(/[<>&]/g,"")}</b> · <a href="/conta" style="color:var(--ice);text-decoration:underline">Minha conta</a>`;
+    } else gate();
+  }catch(_){ gate(); }
+})();
 
 /* Pedido e Pix com confirmação automática */
 let poll = null, pollStart = 0, currentOrderId = null;
@@ -595,6 +608,7 @@ function startPoll(id){
   }, 4000);
 }
 $("#payBtn").onclick = async () => {
+  if(!acct){ location.href = "/conta?next=" + encodeURIComponent("/?cart=1"); return; }
   const form = $("#form");
   if(!form.reportValidity()) return;
   if(!qtyTotal()) return;

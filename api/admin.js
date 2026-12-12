@@ -1,5 +1,6 @@
 "use strict";
 const S = require("../lib/store");
+const Mail = require("../lib/mail");
 const R = require("../lib/reviews");
 
 const TRACKING_RE = /^[A-Z]{2}\d{9}[A-Z]{2}$/; // padrão dos Correios, ex.: AA123456789BR
@@ -35,27 +36,31 @@ module.exports = async (req, res) => {
       const o = await S.getOrder(id);
       if (!o) return res.status(404).json({ error: "Pedido não encontrado" });
 
+      let mail = null;
       if (action === "confirm") {
         if (!["pending", "cancelled"].includes(o.status)) return res.status(400).json({ error: "Esse pedido já foi confirmado." });
         o.status = "paid";
         o.paidAt = Date.now();
+        mail = "paid";
       } else if (action === "cancel") {
         if (o.status !== "pending") return res.status(400).json({ error: "Só pedidos aguardando pagamento podem ser cancelados." });
         o.status = "cancelled";
       } else if (action === "ship") {
         if (!["paid", "shipped"].includes(o.status)) return res.status(400).json({ error: "Confirme o pagamento antes de enviar." });
         const code = String((req.body || {}).tracking || "").trim().toUpperCase();
-        if (!TRACKING_RE.test(code)) return res.status(400).json({ error: "Código inválido. Exemplo: AA123456789BR" });
+        if (!/^[A-Z0-9-]{6,40}$/.test(code)) return res.status(400).json({ error: "Código inválido. Use só letras, números e hífen." });
         o.tracking = code;
-        if (o.status === "paid") { o.status = "shipped"; o.shippedAt = Date.now(); }
+        if (o.status === "paid") { o.status = "shipped"; o.shippedAt = Date.now(); mail = "shipped"; }
       } else if (action === "deliver") {
         if (o.status !== "shipped") return res.status(400).json({ error: "O pedido precisa estar enviado." });
         o.status = "delivered";
         o.deliveredAt = Date.now();
+        mail = "delivered";
       } else {
         return res.status(400).json({ error: "Ação inválida" });
       }
       await S.saveOrder(o);
+      if (mail) await Mail.orderMail(o, mail, S.siteUrl(req));
       return res.status(200).json({ order: o });
     }
 

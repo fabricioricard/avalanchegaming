@@ -42,3 +42,17 @@
     if(t) addEventListener("load", function(){ t.scrollIntoView(); history.replaceState(null, "", location.pathname + location.search); });
   }
 })();
+
+/* "Entrar" vira "Minha conta" quando há sessão */
+(function(){
+  var a = document.querySelector('header nav .menu a[href="/conta"]'); if(!a) return;
+  var c = null; try{ c = sessionStorage.getItem("acct"); }catch(e){}
+  if(c === "1") a.textContent = "Minha conta";
+  fetch("/api/conta",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    a.textContent = d.user ? "Minha conta" : "Entrar";
+    try{ sessionStorage.setItem("acct", d.user ? "1" : "0"); }catch(e){}
+  }).catch(function(){});
+})();
+
+/* chat de atendimento */
+(function(){ var s = document.createElement("script"); s.src = "/chat.js"; s.defer = true; document.head.appendChild(s); })();

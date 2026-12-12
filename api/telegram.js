@@ -36,6 +36,7 @@ module.exports = async (req, res) => {
       o.status = "paid";
       o.paidAt = Date.now();
       await S.saveOrder(o);
+      await require("../lib/mail").orderMail(o, "paid", S.siteUrl(req));
       answer = "Pagamento confirmado!";
       confirmed = true;
     } else {

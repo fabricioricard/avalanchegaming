@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /campeonato-admin
+Disallow: /atendimento-admin
+Disallow: /conta
 Disallow: /order
 Disallow: /api/
 

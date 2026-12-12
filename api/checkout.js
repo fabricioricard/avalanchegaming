@@ -1,5 +1,7 @@
 "use strict";
 const S = require("../lib/store");
+const Auth = require("../lib/auth");
+const Mail = require("../lib/mail");
 
 const digits = s => String(s || "").replace(/\D/g, "");
 const str = (s, max = 100) => String(s || "").trim().slice(0, max);
@@ -35,9 +37,13 @@ module.exports = async (req, res) => {
     const totalQty = items.reduce((a, i) => a + i.qty, 0);
     if (!items.length || totalQty > 20) return fail(res, 400, "Carrinho inválido.");
 
+    /* conta obrigatória: o pedido fica ligado ao cliente logado e os avisos vão para o e-mail da conta */
+    const user = await Auth.userFrom(req);
+    if (!user) return fail(res, 401, "Entre na sua conta para finalizar a compra.");
+
     /* cliente */
     const c = b.customer || {};
-    const customer = { name: str(c.name, 80), email: str(c.email, 120).toLowerCase(), phone: digits(c.phone) };
+    const customer = { name: str(c.name, 80), email: user.email, phone: digits(c.phone) };
     if (customer.name.length < 2) return fail(res, 400, "Informe seu nome.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) return fail(res, 400, "E-mail inválido.");
     if (customer.phone.length < 10 || customer.phone.length > 11) return fail(res, 400, "WhatsApp inválido.");
@@ -53,7 +59,8 @@ module.exports = async (req, res) => {
 
     /* pedido */
     const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-    const total = Math.round((subtotal + S.SHIPPING) * 100) / 100;
+    const shipping = S.SHIPPING;   // frete grátis (a loja cobre)
+    const total = Math.round((subtotal + shipping) * 100) / 100;
     const id = S.newId();
     const txid = "AV" + id.slice(0, 12).toUpperCase();
     const code = S.pixPayload({
@@ -65,9 +72,12 @@ module.exports = async (req, res) => {
     });
     const order = {
       id, short: S.shortId(id), txid, status: "pending", createdAt: Date.now(),
-      items, subtotal, shipping: S.SHIPPING, total, customer, address, qr: { code }
+      items, subtotal, shipping, total, customer, address, qr: { code }
     };
+    order.account = user.email;
     await S.addOrder(order);
+    await S.redis("LPUSH", "uorders:" + user.email, id);
+    await Mail.orderMail(order, "created", S.siteUrl(req));
 
     return res.status(200).json({ id, short: order.short, total, qrCode: code });
   } catch (e) {

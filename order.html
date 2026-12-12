@@ -156,9 +156,9 @@ function render(o){
 
   let track = "";
   if(o.tracking){
-    track = `<div class="track"><small class="muted">Código de rastreio (Correios)</small><div class="code">${esc(o.tracking)}</div>
+    track = `<div class="track"><small class="muted">Código de rastreio${o.shippingInfo&&o.shippingInfo.company?" ("+esc(o.shippingInfo.company)+")":""}</small><div class="code">${esc(o.tracking)}</div>
       <div class="row"><button class="btn ghost" id="copyT">Copiar código</button>
-      <a class="btn" target="_blank" rel="noopener" href="https://rastreamento.correios.com.br/app/index.php">Rastrear nos Correios</a></div></div>`;
+      <a class="btn" target="_blank" rel="noopener" href="${o.shippingInfo&&o.shippingInfo.company&&!/correios/i.test(o.shippingInfo.company)?"https://melhorrastreio.com.br/rastreio/"+encodeURIComponent(o.tracking):"https://rastreamento.correios.com.br/app/index.php"}">Rastrear encomenda</a></div></div>`;
   } else if(o.status === "paid"){
     track = '<p class="muted" style="margin-top:14px;font-size:.92rem">Estamos preparando o seu pedido. O código de rastreio aparece aqui assim que ele for enviado.</p>';
   }

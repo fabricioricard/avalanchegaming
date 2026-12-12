@@ -44,3 +44,21 @@ picture img{height:auto}
 html,body{overflow-x:clip}
 header nav .menu a{white-space:nowrap}
 header .logo{flex:none}
+@media(max-width:600px){
+  header nav{gap:6px}
+  header nav #myOrder{padding:7px 10px;font-size:.7rem;letter-spacing:.04em}
+  header nav #openCart{padding:7px 10px;font-size:.7rem;letter-spacing:.04em}
+  header .logo img{max-width:118px;height:auto}
+}
+@media(max-width:1280px) and (min-width:901px){
+  header nav .menu{gap:16px}
+  nav a.l{letter-spacing:.07em;font-size:.86rem}
+  header nav>.btn.sm{display:none}
+}
+@media(max-width:1020px) and (min-width:901px){
+  header{padding:0 3vw;gap:10px}
+  header nav{gap:8px}
+  header nav .menu{gap:10px}
+  nav a.l{letter-spacing:.04em;font-size:.8rem}
+  header nav #myOrder,header nav #openCart{padding:7px 11px;font-size:.74rem}
+}
