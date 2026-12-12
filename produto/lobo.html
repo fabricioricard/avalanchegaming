@@ -150,11 +150,10 @@ else {
   const name = "Mousepad " + p.name;
   document.title = name + " | Avalanche Gaming";
   const md = document.querySelector('meta[name="description"]'); if(md) md.content = name + ": " + p.short + " " + brl(CATALOG.price) + " com frete grátis.";
-  const specs = [["Produto", name], ["Coleção", "Avalanche"], ["Tema", "Gelo"], ["Acabamento", "Borda costurada"], ["Arte", "Exclusiva Avalanche"]];
-  if(CATALOG.specs.medidas)  specs.push(["Medidas", CATALOG.specs.medidas]);
-  if(CATALOG.specs.material) specs.push(["Material", CATALOG.specs.material]);
-  if(CATALOG.specs.base)     specs.push(["Base", CATALOG.specs.base]);
-  specs.push(["Frete", "Grátis, pelos Correios"], ["Pagamento", "Pix"]);
+  const S = CATALOG.specs, specs = [["Produto", name], ["Coleção", "Avalanche"], ["Tema", "Gelo"]];
+  [["Medidas","medidas"],["Espessura","espessura"],["Material","material"],["Base","base"],["Acabamento","acabamento"],["Impressão","impressao"],["Apoio de pulso","apoio"],["Sensores","sensores"],["Garantia","garantia"],["Conteúdo da embalagem","embalagem"]]
+    .forEach(([l,k]) => { if(S[k]) specs.push([l, S[k]]); });
+  specs.push(["Arte", "Exclusiva Avalanche"], ["Frete", "Grátis, pelos Correios"], ["Pagamento", "Pix"]);
   const others = CATALOG.items.filter(x => x.id !== p.id);
   let qty = 1;
   $("#page").innerHTML = `

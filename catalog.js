@@ -4,9 +4,16 @@ const CATALOG = {
   /* Dados técnicos que aparecem em "Especificações" de todos os produtos.
      Preencha o que quiser mostrar; o que ficar vazio ("") não aparece. */
   specs: {
-    medidas:  "",   // ex.: "900 x 400 x 3 mm"
-    material: "",   // ex.: "Tecido speed com base antiderrapante"
-    base:     ""    // ex.: "Borracha antiderrapante"
+    medidas:   "80 x 40 cm (80 cm de comprimento por 40 cm de largura)",
+    espessura: "3 mm",
+    material:  "Superfície em tecido speed, base de neoprene",
+    base:      "Emborrachada, antiderrapante",
+    acabamento:"Borda com costura reforçada (overlock)",
+    impressao: "Digital de alta qualidade, não desbota com o uso",
+    apoio:     "Não",
+    sensores:  "Compatível com sensores ópticos",
+    garantia:  "90 dias",
+    embalagem: "1 mousepad"
   },
   items: [
     {
@@ -16,7 +23,7 @@ const CATALOG = {
         "O Lobo de Gelo domina o campo: um predador de armadura de cristal, em plena investida sob uma aurora boreal.",
         "Arte exclusiva da coleção Avalanche, impressa no mousepad com borda costurada para um acabamento firme e durável."
       ],
-      highlights: ["Arte exclusiva da coleção Avalanche", "Borda costurada", "Tema gelo, em tons de azul"]
+      highlights: ["Tamanho extra grande, 80 x 40 cm: cabe teclado e mouse", "Superfície speed para movimentos rápidos e precisos", "Borda com costura reforçada, mais durabilidade", "Base emborrachada antiderrapante, o mousepad não sai do lugar", "Impressão digital nítida que não desbota com o uso", "Compatível com sensores ópticos", "Arte exclusiva da coleção Avalanche, em tons de azul", "Garantia de 90 dias"]
     },
     {
       id: "dragao", name: "Dragão de Gelo", badge: "Lançamento", img: "/images/dragao.png", webp: "/images/dragao.webp", w: 1376, h: 768,
@@ -25,7 +32,7 @@ const CATALOG = {
         "O Dragão de Gelo sobrevoa as montanhas congeladas com asas de cristal e um sopro que cobre tudo de gelo.",
         "Arte exclusiva da coleção Avalanche, impressa no mousepad com borda costurada para um acabamento firme e durável."
       ],
-      highlights: ["Arte exclusiva da coleção Avalanche", "Borda costurada", "Tema gelo, em tons de azul"]
+      highlights: ["Tamanho extra grande, 80 x 40 cm: cabe teclado e mouse", "Superfície speed para movimentos rápidos e precisos", "Borda com costura reforçada, mais durabilidade", "Base emborrachada antiderrapante, o mousepad não sai do lugar", "Impressão digital nítida que não desbota com o uso", "Compatível com sensores ópticos", "Arte exclusiva da coleção Avalanche, em tons de azul", "Garantia de 90 dias"]
     }
   ]
 };
