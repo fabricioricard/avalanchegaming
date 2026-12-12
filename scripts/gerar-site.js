@@ -84,7 +84,7 @@ function productLd(p) {
 /* ---------- páginas ---------- */
 const PAGES = {
   "index.html": {
-    path: "/", title: "Avalanche Gaming | Mousepads gamer com arte exclusiva",
+    path: "/", title: "Avalanche Gaming | Mousepads e Camisas Gamer",
     description: "Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix.",
     jsonld: [organization, website]
   },
