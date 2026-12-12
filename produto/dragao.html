@@ -61,12 +61,15 @@
 .buy .btn{flex:1;min-width:150px}
 .buy .btn.ghost{flex:1 1 100%}
 .price small{line-height:1.4}.price em{line-height:1.4;margin-top:4px}
+.stk{margin-top:16px;padding:12px 16px;border-radius:6px;font-weight:600;line-height:1.4}
+.stk.out{background:#3a111a99;border:1px solid #ff9a9a66;color:#ffb3b3}
+.stk.last{background:#0a2a4a99;border:1px solid #7fdcff66;color:var(--ice)}
 .perks{margin-top:22px;display:grid;gap:10px}
 .perks div{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #16345f88;border-radius:6px;background:#08172d99;font-size:.92rem}
 .perks i{font-style:normal;font-size:1.2rem;line-height:1.3}
 .perks b{display:block;color:#fff;font-weight:600}
 .perks span{color:var(--muted)}
-.sec{margin-top:64px}
+.sec{margin-top:40px;padding:0!important}
 .sec h2{font-size:1.6rem;margin-bottom:18px}
 .sec h2::after{content:"";display:block;width:64px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--ice),transparent)}
 .desc p{color:var(--muted);max-width:760px;margin-bottom:12px}
@@ -85,7 +88,7 @@ table.sp tr:nth-child(odd){background:#08172d99}
 .mc span{color:var(--muted);font-size:.9rem}
 #lb{position:fixed;inset:0;background:#020610ee;display:none;align-items:center;justify-content:center;z-index:90;padding:4vw;cursor:zoom-out}
 #lb.on{display:flex}#lb img{max-width:100%;max-height:92vh;border-radius:8px;box-shadow:0 0 80px #2b8cff66}
-@media(max-width:900px){.pd{grid-template-columns:1fr;gap:28px}.sec{margin-top:48px}}
+@media(max-width:900px){.pd{grid-template-columns:1fr;gap:28px}.sec{margin-top:32px}}
 </style>
 </head>
 <body>
@@ -244,13 +247,13 @@ else {
   loadStock().then(st => {
     if(!st) return;
     const n = st[p.id];
-    const note = (t, c) => $(".buy").insertAdjacentHTML("afterend", `<p style="margin:-6px 0 18px;font-weight:600;color:${c}">${t}</p>`);
+    const note = (t, c, after) => $(after).insertAdjacentHTML("afterend", `<div class="stk ${c}">${t}</div>`);
     if(n <= 0){
       $(".buy").style.display = "none";
-      note("Esgotado no momento.", "#ff9a9a");
+      note("Esgotado no momento.", "out", ".price");
       const tg = $(".info .tag"); if(tg) tg.textContent = "Esgotado"; else $(".info").insertAdjacentHTML("afterbegin", '<span class="tag">Esgotado</span>');
     } else {
-      if(n === 1) note("Última unidade!", "var(--ice)");
+      if(n === 1) note("Última unidade!", "last", ".buy");
       setQ(qty);
     }
     document.querySelectorAll("a.mc").forEach(a => {
