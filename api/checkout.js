@@ -2,6 +2,7 @@
 const S = require("../lib/store");
 const Auth = require("../lib/auth");
 const Mail = require("../lib/mail");
+const P = require("../lib/promo");
 
 const digits = s => String(s || "").replace(/\D/g, "");
 const str = (s, max = 100) => String(s || "").trim().slice(0, max);
@@ -24,6 +25,12 @@ module.exports = async (req, res) => {
 
     const b = req.body || {};
 
+    /* lista de espera: "Avise-me quando voltar" */
+    if (b.action === "waitlist") {
+      try { await P.waitAdd(b.product, b.email); return res.status(200).json({ ok: true }); }
+      catch (e) { return fail(res, e.status || 500, e.status ? e.message : "Erro interno."); }
+    }
+
     /* itens */
     const merged = {};
     for (const it of Array.isArray(b.items) ? b.items : []) {
@@ -41,6 +48,14 @@ module.exports = async (req, res) => {
     /* conta obrigatória: o pedido fica ligado ao cliente logado e os avisos vão para o e-mail da conta */
     const user = await Auth.userFrom(req);
     if (!user) return fail(res, 401, "Entre na sua conta para finalizar a compra.");
+
+    /* só conferir o cupom (botão "Aplicar") */
+    if (b.action === "coupon") {
+      const sub0 = items.reduce((s, i) => s + i.price * i.qty, 0);
+      if (!str(b.coupon, 30)) return fail(res, 400, "Digite o cupom.");
+      const cc = await P.check(b.coupon, sub0, user.email);
+      return cc.ok ? res.status(200).json({ ...cc, total: Math.round((sub0 - cc.discount + S.SHIPPING) * 100) / 100 }) : fail(res, 400, cc.error);
+    }
 
     /* cliente */
     const c = b.customer || {};
@@ -61,7 +76,13 @@ module.exports = async (req, res) => {
     /* pedido */
     const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
     const shipping = S.SHIPPING;   // frete grátis (a loja cobre)
-    const total = Math.round((subtotal + shipping) * 100) / 100;
+    let discount = 0, couponInfo = null;
+    if (str(b.coupon, 30)) {
+      const cc = await P.check(b.coupon, subtotal, user.email);
+      if (!cc.ok) return fail(res, 400, cc.error);
+      discount = cc.discount; couponInfo = { code: cc.code, discount };
+    }
+    const total = Math.round((subtotal - discount + shipping) * 100) / 100;
     const id = S.newId();
     const txid = "AV" + id.slice(0, 12).toUpperCase();
     const code = S.pixPayload({
@@ -73,7 +94,7 @@ module.exports = async (req, res) => {
     });
     const order = {
       id, short: S.shortId(id), txid, status: "pending", createdAt: Date.now(),
-      items, subtotal, shipping, total, customer, address, qr: { code }
+      items, subtotal, shipping, discount, total, customer, address, qr: { code }
     };
     order.account = user.email;
 
@@ -85,6 +106,10 @@ module.exports = async (req, res) => {
       return res.status(409).json({ error: r.left > 0 ? `Só temos ${r.left} unidade(s) do ${nm}.` : `O ${nm} está esgotado.`, stock: await S.getStock() });
     }
     order.stockHeld = true;
+    if (couponInfo) {
+      if (!(await P.redeem(couponInfo.code, user.email))) { await S.releaseOrderStock(order); return fail(res, 400, "Esse cupom não está mais disponível."); }
+      order.coupon = { ...couponInfo, held: true };
+    }
     try { await S.addOrder(order); }
     catch (e) { await S.releaseOrderStock(order); throw e; }
     await S.redis("LPUSH", "uorders:" + user.email, id);

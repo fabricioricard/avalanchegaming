@@ -69,3 +69,14 @@ header .logo{flex:none}
   nav a.l{letter-spacing:.04em;font-size:.8rem}
   header nav #myOrder,header nav #openCart{padding:7px 11px;font-size:.74rem}
 }
+
+/* barra de benefícios no topo */
+.topbar{position:relative;z-index:31;display:flex;justify-content:center;gap:10px 34px;flex-wrap:wrap;padding:7px 6vw;background:linear-gradient(90deg,#0a2a4a,#0b3566,#0a2a4a);border-bottom:1px solid #16345f;color:#cfe9ff;font-size:.8rem;font-weight:500;letter-spacing:.02em;text-align:center}
+@media (max-width:700px){.topbar{gap:4px 14px;padding:6px 14px;font-size:.7rem}.topbar span:nth-child(n+4){display:none}}
+/* rodapé com 5 colunas */
+footer .fgrid{grid-template-columns:1.5fr 1fr 1.2fr 1.3fr 1fr}
+footer .fgrid ul{list-style:none}
+footer .fgrid li{margin:5px 0}
+footer .fgrid a:hover{color:var(--ice)}
+@media (max-width:1000px){footer .fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){footer .fgrid{grid-template-columns:1fr}}

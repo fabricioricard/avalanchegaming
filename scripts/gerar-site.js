@@ -30,6 +30,37 @@ const MENU = [
 const navBlock = `<div class="menu">\n` + MENU.map(([h, t]) => `      <a class="l" href="${h}">${t}</a>`).join("\n") + `\n    </div>`;
 const footBlock = `<ul>` + MENU.map(([h, t]) => `<li><a href="${h}">${h === "/conta" ? "Minha conta" : t}</a></li>`).join("") + `</ul>`;
 
+const mailto = cfg.email ? `<li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li>` : "";
+const wa = cfg.whatsapp ? `<li><a href="https://wa.me/${String(cfg.whatsapp).replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp ${esc(cfg.whatsapp)}</a></li>` : "";
+const footer = `<footer>
+  <div class="fgrid">
+    <div>
+      <img class="flogo" src="/logo.svg" alt="${esc(cfg.name)}" width="203" height="58">
+      <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix e receba pelos Correios, com frete grátis.</p>
+    </div>
+    <div>
+      <h4>Loja</h4>
+      <!--foot:start-->
+${footBlock}
+<!--foot:end-->
+    </div>
+    <div>
+      <h4>Ajuda e políticas</h4>
+      <ul><li><a href="/entrega">Entrega e prazos</a></li><li><a href="/trocas">Trocas e devoluções</a></li><li><a href="/termos">Termos de uso</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul>
+    </div>
+    <div>
+      <h4>Contato e pagamento</h4>
+      <ul>${mailto}${wa}<li><a href="/atendimento">Chat de atendimento</a></li><li>Pix · Frete grátis pelos Correios</li><li>🔒 Compra segura</li></ul>
+    </div>
+    <div>
+      <h4>Siga a gente</h4>
+      <div class="social"><a href="${esc(cfg.instagram)}" target="_blank" rel="noopener" aria-label="Instagram da Avalanche Gaming" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="${esc(cfg.x)}" target="_blank" rel="noopener" aria-label="X da Avalanche Gaming" title="X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+    </div>
+  </div>
+  <div class="fbottom">© <span id="year"></span> ${esc(cfg.name)}. Todos os direitos reservados.<br><span class="cnpj">CNPJ ${esc(cfg.cnpj)}</span></div>
+</footer>`;
+const bar = `<div class="topbar" role="note"><span>🚚 Frete grátis para todo o Brasil</span><span>⚡ Pix</span><span>🛡️ Garantia de 90 dias</span><span>🔒 Compra segura</span></div>`;
+
 /* ---------- SEO ---------- */
 function seo(o) {
   const url = o.path ? abs(o.path) : null, img = abs(o.image || cfg.ogImage);
@@ -54,6 +85,9 @@ function seo(o) {
   L.push(`<meta name="twitter:description" content="${esc(o.description)}">`);
   L.push(`<meta name="twitter:image" content="${esc(img)}">`);
   L.push(`<meta name="twitter:image:alt" content="${esc(o.imageAlt || cfg.name)}">`);
+  if (cfg.searchConsoleVerification) L.push(`<meta name="google-site-verification" content="${esc(cfg.searchConsoleVerification)}">`);
+  if (cfg.googleAnalytics) L.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(cfg.googleAnalytics)}"></script>`, `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",${JSON.stringify(cfg.googleAnalytics)});</script>`);
+  if (cfg.metaPixel) L.push(`<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",${JSON.stringify(cfg.metaPixel)});fbq("track","PageView");</script>`);
   (o.jsonld || []).forEach((j, i) => L.push(`<script type="application/ld+json" id="ld-${i}">${json(j)}</script>`));
   return L.join("\n");
 }
@@ -123,7 +157,9 @@ function replaceBlock(html, name, content, file) {
 function apply(html, file, page) {
   html = replaceBlock(html, "seo", seo(page), file);
   html = replaceBlock(html, "nav", navBlock, file);
-  html = replaceBlock(html, "foot", footBlock, file);
+  if (/<footer>[\s\S]*?<\/footer>/.test(html)) html = html.replace(/<footer>[\s\S]*?<\/footer>/, () => footer);
+  html = html.replace(/<div class="topbar"[\s\S]*?<\/div>\s*/, "");
+  if (!/^(404|order)/.test(file) || file === "404.html") html = html.replace(/<header>/, () => bar + "\n<header>");
   return html;
 }
 
@@ -133,6 +169,36 @@ for (const [file, page] of Object.entries(PAGES)) {
   if (file === "produto.html") html = html.replace(/<!--pid:start-->[\s\S]*?<!--pid:end-->/, "<!--pid:start--><!--pid:end-->");
   write(file, apply(html, file, page));
   console.log("ok  " + file);
+}
+
+/* páginas institucionais (texto em scripts/legal.js), montadas a partir do atendimento.html */
+const LEGAL = require("./legal")(cfg);
+{
+  const base = read("atendimento.html");
+  const st = `<style>
+.page{max-width:900px;margin:0 auto;padding:36px 6vw 90px}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:18px}.crumbs a:hover{color:var(--ice)}.crumbs span{margin:0 8px;opacity:.6}
+.ptitle{margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid #16345f88}
+.ptitle h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05}
+.ptitle h1::after{content:"";display:block;width:84px;height:3px;margin-top:10px;background:linear-gradient(90deg,var(--ice),transparent)}
+.ptitle p{color:var(--muted);font-size:.95rem;margin-top:8px}
+.legal{color:#cfe3f4;line-height:1.75}
+.legal h2{font-size:1.25rem;margin:30px 0 10px;color:#fff}
+.legal p,.legal ul,.legal ol{margin:0 0 12px}.legal ul,.legal ol{padding-left:22px}.legal li{margin:4px 0}
+.legal a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+.legal .upd{color:var(--muted);font-size:.85rem;margin-top:28px}
+</style>`;
+  for (const [slug, L] of Object.entries(LEGAL)) {
+    let html = base.replace(/<style>[\s\S]*?<\/style>/, () => st);
+    html = html.replace(/<main[\s\S]*?<\/main>/, () => `<main class="page" id="conteudo" tabindex="-1">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(L.h1)}</b></div>
+  <div class="ptitle"><h1>${esc(L.h1)}</h1><p>${esc(L.sub)}</p></div>
+  <div class="legal">${L.html}</div>
+</main>`);
+    html = html.replace(/<\/html>[\s\S]*$/, "</html>\n");
+    write(slug + ".html", apply(html, slug + ".html", { path: "/" + slug, title: L.title, description: L.description }));
+    console.log("ok  " + slug + ".html");
+  }
 }
 
 /* uma página estática por produto, a partir do modelo produto.html */
@@ -158,7 +224,7 @@ for (const p of CATALOG.items) {
 
 /* sitemap e robots */
 const today = new Date().toISOString().slice(0, 10);
-const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"]];
+const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, pr, fr]) => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod><changefreq>${fr}</changefreq><priority>${pr}</priority></url>`).join("\n") + `\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /campeonato-admin\nDisallow: /atendimento-admin\nDisallow: /newsletter-admin\nDisallow: /conta

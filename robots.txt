@@ -8,4 +8,4 @@ Disallow: /conta
 Disallow: /order
 Disallow: /api/
 
-Sitemap: https://avalanchegaming.vercel.app/sitemap.xml
+Sitemap: https://avalanchegaming.com.br/sitemap.xml

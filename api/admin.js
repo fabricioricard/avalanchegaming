@@ -3,6 +3,7 @@ const S = require("../lib/store");
 const Mail = require("../lib/mail");
 const R = require("../lib/reviews");
 const N = require("../lib/news");
+const P = require("../lib/promo");
 const A = require("../lib/auth");
 const crypto = require("crypto");
 
@@ -89,9 +90,20 @@ module.exports = async (req, res) => {
       const { product, qty } = req.body;
       const n = Number(qty);
       if (!S.PRODUCTS[product] || !Number.isInteger(n) || n < 0) return res.status(400).json({ error: "Estoque inválido" });
+      const before = Number((await S.getStock())[product]) || 0;
       await S.setStock(product, n);
-      return res.status(200).json({ stock: await S.getStock() });
+      let notified = 0;
+      if (before === 0 && n > 0) notified = await P.waitNotify(product, S.siteUrl(req));
+      return res.status(200).json({ stock: await S.getStock(), notified });
     }
+
+    /* cupons e lista de espera */
+    if (req.method === "GET" && req.query.coupons) {
+      const wait = {}; for (const id of Object.keys(S.PRODUCTS)) wait[id] = await P.waitCount(id);
+      return res.status(200).json({ coupons: await P.listCoupons(), wait });
+    }
+    if (req.method === "POST" && (req.body || {}).action === "coupon-save") return res.status(200).json({ coupon: await P.saveCoupon(req.body) });
+    if (req.method === "POST" && (req.body || {}).action === "coupon-del") { await P.delCoupon(req.body.code); return res.status(200).json({ ok: true }); }
 
     if (req.method === "GET") {
       const orders = await S.listOrders();
