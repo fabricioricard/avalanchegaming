@@ -48,7 +48,7 @@ header .logo{flex:none}
   header nav{gap:6px}
   header nav #myOrder{padding:7px 10px;font-size:.7rem;letter-spacing:.04em}
   header nav #openCart{padding:7px 10px;font-size:.7rem;letter-spacing:.04em}
-  header .logo img{max-width:118px;height:auto}
+  header .logo img{width:min(172px,calc(100vw - 28px - 162px - 10px));max-width:none;height:auto}
 }
 @media(max-width:1280px) and (min-width:901px){
   header nav .menu{gap:16px}
