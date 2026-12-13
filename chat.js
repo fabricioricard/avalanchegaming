@@ -6,7 +6,7 @@
   +'#avc{position:fixed;right:16px;bottom:16px;z-index:95;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 32px));display:none;flex-direction:column;background:#061226;border:1px solid #16345f;border-radius:18px;box-shadow:0 20px 60px #000c,0 0 40px #4cc3ff30;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#eaf6ff}'
   +'#avc.on{display:flex}#avc header{position:static;height:auto;padding:14px 16px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#0a1d38,#071428);border-bottom:1px solid #16345f}'
   +'#avc header b{font-family:Oswald,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;display:block}#avc header small{color:#8fb2d0;font-size:.76rem}'
-  +'#avc header button{margin-left:auto;background:none;border:0;color:#8fb2d0;font-size:1.6rem;cursor:pointer;line-height:1}'
+  +'#avc header button{margin-left:auto;background:#0a1f3f;border:1px solid #16345f;border-radius:50%;width:44px;height:44px;flex:none;color:#cfe9ff;font-size:1.7rem;cursor:pointer;line-height:1;padding:0}'
   +'#avc-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}'
   +'.avm{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}'
   +'.avm.user{align-self:flex-end;background:linear-gradient(135deg,#2b8cff,#1a62c4);color:#fff;border-bottom-right-radius:4px}'
@@ -18,7 +18,7 @@
   +'#avc form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #16345f;background:#071428}'
   +'#avc input{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid #16345f;background:#0a1a33;color:#eaf6ff;font-size:1rem;outline:none;font-family:inherit}#avc input:focus{border-color:#7fdcff}'
   +'#avc form button{border:0;border-radius:12px;padding:0 16px;background:linear-gradient(135deg,#7fdcff,#2b8cff);color:#021021;font-weight:700;cursor:pointer}'
-  +'@media(max-width:560px){#avc{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100vh - 16px)}#avc-b{bottom:80px}}';
+  +'@media(max-width:560px){#avc{top:8px;right:8px;bottom:8px;left:8px;width:auto;height:auto}#avc-b{bottom:80px}}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var ls = { get:function(k){ try{return localStorage.getItem(k)||"";}catch(e){return "";} }, set:function(k,v){ try{localStorage.setItem(k,v);}catch(e){} } };
   var cid = ls.get("avc_cid"), last = -1, status = "ai", timer = null, opened = false;
@@ -51,7 +51,13 @@
     call("POST",{cid:cid,text:text,after:last,action:human?"human":(topic?"topic":"send"),id:topic}).then(function(d){ if(tmp) tmp.remove(); apply(d); })
       .catch(function(e){ if(tmp) tmp.remove(); var d = document.createElement("div"); d.className="avm sys"; d.textContent = e.message || "Não foi possível enviar."; M.appendChild(d); });
   }
+  /* celular: o chat acompanha a área realmente visível (barra do navegador e teclado), senão o X sai da tela */
+  function fit(){ var v = window.visualViewport;
+    if(!v || !opened || innerWidth > 560){ w.style.top = w.style.height = w.style.bottom = ""; return; }
+    w.style.top = (v.offsetTop + 8) + "px"; w.style.height = Math.max(240, v.height - 16) + "px"; w.style.bottom = "auto"; }
+  if(window.visualViewport){ visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   function open(on){ opened = on; w.classList.toggle("on",on); b.style.display = on ? "none" : "flex";
+    fit();
     if(on){ dot.style.display="none"; welcome(); loadTopics(); if(cid && last<0) poll(); setStatus(status); setTimeout(function(){ I.focus(); },50); clearInterval(timer); timer = setInterval(poll, 4000); }
     else { clearInterval(timer); timer = setInterval(poll, 20000); } }
   b.onclick = function(){ open(true); }; w.querySelector("#avc-x").onclick = function(){ open(false); };

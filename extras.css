@@ -5,8 +5,14 @@
 .skip:focus{top:12px}
 
 /* foco visível no teclado, com bom contraste sobre fundo escuro */
+/* celular: sem o retângulo cinza/azul que o navegador desenha ao tocar */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,[role="button"]{touch-action:manipulation;-webkit-touch-callout:none}
+:focus:not(:focus-visible){outline:none;box-shadow:none}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #2b8cff}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:none}
+/* toque na tela: sem o anel grosso de foco (ele só serve a quem navega por teclado) */
+@media (pointer:coarse){ :focus-visible:not(input):not(textarea):not(select){outline:2px solid #7fdcff;outline-offset:2px;box-shadow:none} }
 main:focus{outline:none}
 
 /* menu: links no desktop */
@@ -22,12 +28,13 @@ header nav .burger{display:none}
   header nav .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   header nav .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
   header nav .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  header nav .menu{position:fixed;top:76px;left:0;right:0;z-index:29;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 6vw 22px;background:#030814f7;backdrop-filter:blur(14px);border-bottom:1px solid #16345f;box-shadow:0 24px 40px #000a;max-height:calc(100vh - 76px);overflow:auto}
+  header nav .menu{position:fixed;top:76px;left:0;right:0;z-index:29;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 6vw 22px;background:#030814;border-bottom:1px solid #16345f;box-shadow:0 14px 24px #0007;max-height:calc(100vh - 76px);overflow:auto}
   header nav .menu.open{display:flex}
   header nav .menu a.l{display:block;padding:16px 4px;font-size:1.1rem;border-bottom:1px solid #16345f66;color:var(--text,#eaf6ff)}
   header nav .menu a.l:last-child{border-bottom:0}
   header nav .menu a.l[aria-current="page"]{color:var(--ice,#7fdcff)}
-  body.menu-open{overflow:hidden}
+  /* não trava o scroll do body: overflow:hidden quebrava o header fixo (ele sumia da tela com a página rolada) */
+  header nav .menu{overscroll-behavior:contain}
 }
 @media(max-width:560px){ header nav .menu{padding:6px 14px 20px} }
 

@@ -12,6 +12,8 @@
     };
     b.addEventListener("click", function(){ set(!menu.classList.contains("open")); });
     menu.addEventListener("click", function(e){ if(e.target.closest("a")) set(false); });
+    /* tocar fora do menu fecha */
+    document.addEventListener("click", function(e){ if(menu.classList.contains("open") && !e.target.closest("#menu") && !e.target.closest(".burger")) set(false); });
     document.addEventListener("keydown", function(e){ if(e.key === "Escape" && menu.classList.contains("open")){ set(false); b.focus(); } });
     matchMedia("(min-width:901px)").addEventListener("change", function(m){ if(m.matches) set(false); });
     /* marca a página atual */
