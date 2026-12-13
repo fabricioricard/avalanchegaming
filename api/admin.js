@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
       if (act === "news-test") {
         const to = String(b.to || "").trim().toLowerCase();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return res.status(400).json({ error: "E-mail de teste inválido." });
-        const r = await N.sendMany([to], "[TESTE] " + subject, text, base);
+        const r = await N.sendMany([to], "[TESTE] " + subject, text, base, subject);
         return res.status(r.sent ? 200 : 502).json(r.sent ? { ok: true } : { error: "O Resend recusou o envio (código " + (r.status || "?") + "). Confira o domínio verificado e o MAIL_FROM." });
       }
       if (act === "news-start") {
