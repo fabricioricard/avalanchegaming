@@ -1,6 +1,7 @@
 "use strict";
 const S = require("../lib/store");
 const A = require("../lib/auth");
+const N = require("../lib/news");
 
 const digits = s => String(s || "").replace(/\D/g, "");
 const str = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -26,6 +27,16 @@ async function ordersOf(email) {
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   try {
+    if (req.query && req.query.unsub) {                    // link "Cancelar inscrição" do e-mail (GET) e botão do Gmail/Apple Mail (POST)
+      const email = N.verify(req.query.unsub), u = email && await A.getUser(email);
+      if (u && u.marketing) { u.marketing = false; u.unsubAt = Date.now(); await A.saveUser(u); }
+      if (req.method === "POST") return res.status(200).json({ ok: !!u });
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      const page = (t, p) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Newsletter | Avalanche Gaming</title></head><body style="margin:0;background:#040a16;color:#eaf6ff;font-family:Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px"><div style="max-width:460px;background:#0a1a33;border:1px solid #16345f;border-radius:14px;padding:30px;text-align:center"><p style="letter-spacing:.2em;color:#7fdcff;font-size:12px;margin:0 0 6px">AVALANCHE GAMING</p><h1 style="font-size:22px;margin:0 0 12px">${t}</h1><p style="color:#8fb2d0;line-height:1.6;margin:0 0 22px">${p}</p><a href="/" style="background:#4cc3ff;color:#021021;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:30px;display:inline-block">Voltar ao site</a></div></body></html>`;
+      return res.status(u ? 200 : 400).send(u
+        ? page("Inscrição cancelada", "Você não vai mais receber novidades por e-mail. Os avisos dos seus pedidos continuam chegando normalmente. Mudou de ideia? Entre na sua conta e marque de novo a opção de receber novidades.")
+        : page("Link inválido", "Não conseguimos identificar este link. Entre na sua conta e desmarque a opção de receber novidades."));
+    }
     if (req.method === "GET") {
       const u = await A.userFrom(req);
       return res.status(200).json(u ? { user: publicUser(u), orders: await ordersOf(u.email) } : { user: null });

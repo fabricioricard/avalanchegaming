@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Newsletter | Painel Avalanche</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030814;--card:#0a1a33;--line:#16345f;--ice:#7fdcff;--ice2:#2b8cff;--text:#eaf6ff;--muted:#8fb2d0;--ok:#3ddc97;--bad:#ff6b7a;--warn:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+h1,h2,h3{font-family:Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.wrap{max-width:900px;margin:0 auto;padding:28px 5vw 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:2rem}h2{font-size:1.25rem;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ice),var(--ice2));color:#021021;padding:11px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:.92rem;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#06142a;color:var(--text);font:inherit;font-size:.95rem;outline:none}
+input:focus,textarea:focus{border-color:var(--ice)}
+textarea{min-height:260px;resize:vertical;line-height:1.55}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+.login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.st{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.86rem;color:var(--muted)}
+.pill b{color:var(--text)}.pill.ok b{color:var(--ok)}.pill.no b{color:var(--warn)}
+.help{color:var(--muted);font-size:.84rem;margin-top:6px}.help code{background:#06142a;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ice)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.row input{flex:1;min-width:180px}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#040a16;margin-top:14px}
+.bar{height:10px;background:#06142a;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--ice2));transition:width .3s}
+.msg{margin-top:12px;font-size:.92rem}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.warn{background:#2a2108;border:1px solid #7a5f10;color:var(--warn);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:.92rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let pass=""; try{ pass=sessionStorage.getItem("adm")||""; }catch(_){}
+async function api(method,body,q=""){ const r=await fetch("/api/admin"+q,{method,headers:{"Content-Type":"application/json","x-admin-password":pass},body:body?JSON.stringify(body):undefined,cache:"no-store"}); const d=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(d.error||"Erro"),{status:r.status}); return d; }
+function login(m){ $("#app").innerHTML=`<form class="login" id="lf"><h1 style="font-size:1.5rem">Newsletter</h1><input id="pw" type="password" placeholder="Senha do painel" autocomplete="current-password" required><div class="err">${esc(m||"")}</div><button class="btn">Entrar</button></form>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();pass=$("#pw").value;try{await api("GET",null,"?news=1");try{sessionStorage.setItem("adm",pass);}catch(_){}start();}catch(x){login(x.status===401?"Senha incorreta":x.message);}}; }
+const when=t=>new Date(Number(t)).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+let info=null, busy=false;
+function draft(){ try{ return JSON.parse(localStorage.getItem("news_draft")||"{}"); }catch(_){ return {}; } }
+function saveDraft(){ try{ localStorage.setItem("news_draft",JSON.stringify({s:$("#sub").value,b:$("#bod").value,t:$("#to").value})); }catch(_){} }
+function start(){
+  const d=draft();
+  $("#app").innerHTML=`<header><h1>Newsletter</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="/admin">Pedidos</a><button class="btn ghost" id="lo">Sair</button></div></header>
+  <div id="warn"></div><div class="st" id="st"></div>
+  <div class="box"><h2>Novo e-mail</h2>
+    <label for="sub">Assunto</label><input id="sub" maxlength="150" placeholder="Ex.: Chegou o Dragão de Gelo ❄️" value="${esc(d.s||"")}">
+    <label for="bod">Texto</label><textarea id="bod" placeholder="Oi, pessoal!&#10;&#10;Escreva aqui a novidade da semana...&#10;&#10;[Ver mousepads](https://avalanchegaming.com.br/produtos)">${esc(d.b||"")}</textarea>
+    <p class="help">Linha em branco separa parágrafos. <code># Título</code> cria um subtítulo · <code>**negrito**</code> · <code>[texto](https://link)</code> cria link · uma linha só com <code>[Comprar agora](https://link)</code> vira botão. O link de cancelar inscrição entra sozinho no final.</p>
+    <div class="row"><button class="btn ghost" id="pv">Pré-visualizar</button></div>
+    <iframe id="fr" class="hide" title="Pré-visualização" sandbox></iframe>
+    <label for="to">Enviar um teste para</label>
+    <div class="row" style="margin-top:0"><input id="to" type="email" placeholder="seu@email.com" value="${esc(d.t||"")}"><button class="btn ghost" id="ts">Enviar teste</button></div>
+    <div class="row" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px"><button class="btn" id="go">Enviar para todos</button><span class="help" id="cnt" style="margin:0"></span></div>
+    <div class="bar hide" id="bar"><i></i></div><div class="msg" id="msg"></div>
+  </div>
+  <div class="box"><h2>Envios anteriores</h2><div id="hist"></div></div>`;
+  ["sub","bod","to"].forEach(i=>$("#"+i).addEventListener("input",saveDraft));
+  $("#lo").onclick=()=>{try{sessionStorage.removeItem("adm");}catch(_){} pass=""; login();};
+  $("#pv").onclick=preview; $("#ts").onclick=test; $("#go").onclick=sendAll;
+  load();
+}
+async function load(){
+  try{ info=await api("GET",null,"?news=1"); }catch(x){ if(x.status===401) return login("Senha incorreta"); return say(x.message,1); }
+  $("#warn").innerHTML=info.configured?"":`<div class="warn"><b>E-mail ainda não configurado.</b> Faltam <code>RESEND_API_KEY</code> e <code>MAIL_FROM</code> nas variáveis da Vercel. Você já pode escrever e pré-visualizar, mas o envio só funciona depois de configurar.</div>`;
+  $("#st").innerHTML=`<span class="pill ${info.configured?"ok":"no"}">Envio: <b>${info.configured?"pronto":"não configurado"}</b></span><span class="pill">Remetente: <b>${esc(info.from||"—")}</b></span><span class="pill">Inscritos: <b>${info.recipients}</b></span>`;
+  $("#cnt").textContent=info.recipients?`${info.recipients} pessoa(s) vão receber.`:"Ninguém aceitou receber novidades ainda.";
+  $("#hist").innerHTML=info.campaigns.length?`<table><tr><th>Data</th><th>Assunto</th><th>Enviados</th></tr>${info.campaigns.map(c=>`<tr><td>${when(c.createdAt)}</td><td>${esc(c.subject)}</td><td>${c.sent}/${c.total}${Number(c.failed)?` · <span style="color:var(--bad)">${c.failed} falhas</span>`:""}${Number(c.skipped)?` · ${c.skipped} cancelaram`:""}${Number(c.cursor)<Number(c.total)?` · <span style="color:var(--warn)">incompleto</span>`:""}</td></tr>`).join("")}</table>`:`<p class="help">Nenhum envio ainda.</p>`;
+}
+const say=(t,bad)=>{ const m=$("#msg"); m.textContent=t||""; m.className="msg "+(t?(bad?"bad":"ok"):""); };
+const form=()=>({subject:$("#sub").value.trim(),body:$("#bod").value});
+async function preview(){ say(""); try{ const d=await api("POST",{action:"news-preview",...form()}); const f=$("#fr"); f.srcdoc=d.html; f.classList.remove("hide"); f.scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(x){ say(x.message,1); } }
+async function test(){ if(busy) return; say(""); $("#ts").disabled=true; try{ await api("POST",{action:"news-test",to:$("#to").value,...form()}); say("Teste enviado para "+$("#to").value+". Confira a caixa de entrada e o spam."); }catch(x){ say(x.message,1); } $("#ts").disabled=false; }
+async function sendAll(){
+  if(busy) return; say("");
+  const f=form(); if(f.subject.length<3) return say("Escreva o assunto.",1); if(f.body.trim().length<10) return say("Escreva o texto do e-mail.",1);
+  if(!info||!info.configured) return say("Configure o RESEND_API_KEY e o MAIL_FROM na Vercel antes de enviar.",1);
+  if(!info.recipients) return say("Ninguém aceitou receber novidades ainda.",1);
+  if(!confirm(`Enviar "${f.subject}" para ${info.recipients} pessoa(s)? Não dá para desfazer.\n\nVocê já mandou um teste para si mesmo?`)) return;
+  busy=true; $("#go").disabled=true; $("#ts").disabled=true; const bar=$("#bar"); bar.classList.remove("hide"); const fill=bar.firstElementChild; fill.style.width="0";
+  try{
+    const s=await api("POST",{action:"news-start",...f}); let r;
+    do{ r=await api("POST",{action:"news-send",id:s.id}); fill.style.width=Math.round(100*Number(r.cursor)/Number(r.total))+"%"; say(`Enviando... ${r.sent} de ${r.total}`); if(!r.done) await new Promise(z=>setTimeout(z,700)); }while(!r.done);
+    say(`Pronto! ${r.sent} e-mail(s) enviados${Number(r.failed)?`, ${r.failed} com falha`:""}.`,Number(r.failed)>0 && !Number(r.sent));
+    try{ localStorage.removeItem("news_draft"); }catch(_){}
+  }catch(x){ say("Envio interrompido: "+x.message+" Veja em 'Envios anteriores' quantos já saíram. Não clique em enviar de novo sem conferir, para ninguém receber duas vezes.",1); }
+  busy=false; $("#go").disabled=false; $("#ts").disabled=false; load();
+}
+if(pass){ api("GET",null,"?news=1").then(start).catch(()=>login()); } else login();
+</script>
+</body>
+</html>

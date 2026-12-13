@@ -161,6 +161,6 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"]];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, pr, fr]) => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod><changefreq>${fr}</changefreq><priority>${pr}</priority></url>`).join("\n") + `\n</urlset>\n`);
-write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /campeonato-admin\nDisallow: /atendimento-admin\nDisallow: /conta
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /campeonato-admin\nDisallow: /atendimento-admin\nDisallow: /newsletter-admin\nDisallow: /conta
 Disallow: /order\nDisallow: /api/\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 console.log("ok  sitemap.xml e robots.txt (domínio: " + SITE + ")");

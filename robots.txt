@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /campeonato-admin
 Disallow: /atendimento-admin
+Disallow: /newsletter-admin
 Disallow: /conta
 Disallow: /order
 Disallow: /api/
