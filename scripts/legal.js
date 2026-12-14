@@ -1,7 +1,7 @@
 /* Texto das páginas institucionais. Edite aqui e rode: node scripts/gerar-site.js
    Os dados (CNPJ, e-mail, prazos) vêm do site.config.json. */
 module.exports = function (cfg) {
-  const contato = [cfg.email && `E-mail: <a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.whatsapp && `WhatsApp: <a href="https://wa.me/${String(cfg.whatsapp).replace(/\D/g, "")}">${cfg.whatsapp}</a>`, `Chat: <a href="/atendimento">avalanchegaming.com.br/atendimento</a>`].filter(Boolean).join(" · ");
+  const contato = [cfg.email && `E-mail: <a href="mailto:${cfg.email}">${cfg.email}</a>`, cfg.whatsapp && `WhatsApp: <a href="https://wa.me/${("55"+String(cfg.whatsapp).replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/,""))}">${cfg.whatsapp}</a>`, `Chat: <a href="/atendimento">avalanchegaming.com.br/atendimento</a>`].filter(Boolean).join(" · ");
   const who = `${cfg.name}, CNPJ ${cfg.cnpj}`;
   return {
     "termos": {

@@ -31,7 +31,7 @@ const navBlock = `<div class="menu">\n` + MENU.map(([h, t]) => `      <a class="
 const footBlock = `<ul>` + MENU.map(([h, t]) => `<li><a href="${h}">${h === "/conta" ? "Minha conta" : t}</a></li>`).join("") + `</ul>`;
 
 const mailto = cfg.email ? `<li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li>` : "";
-const wa = cfg.whatsapp ? `<li><a href="https://wa.me/${String(cfg.whatsapp).replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp ${esc(cfg.whatsapp)}</a></li>` : "";
+const wa = cfg.whatsapp ? `<li><a href="https://wa.me/${("55"+String(cfg.whatsapp).replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/,""))}" target="_blank" rel="noopener">WhatsApp ${esc(cfg.whatsapp)}</a></li>` : "";
 const footer = `<footer>
   <div class="fgrid">
     <div>
