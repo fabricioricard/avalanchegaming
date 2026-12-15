@@ -62,7 +62,7 @@ module.exports = function (cfg) {
       description: "Política de trocas, devoluções, direito de arrependimento (7 dias) e garantia de 90 dias da Avalanche Gaming.",
       html: `
 <h2>Direito de arrependimento (7 dias)</h2>
-<p>Como a compra é feita pela internet, você pode desistir em até <b>7 dias corridos após receber</b> o produto (art. 49 do Código de Defesa do Consumidor). O produto deve estar sem uso e na embalagem. Devolvemos o valor pago por Pix.</p>
+<p>Como a compra é feita pela internet, você pode desistir em até <b>7 dias corridos após receber</b> o produto (art. 49 do Código de Defesa do Consumidor). O produto deve estar sem uso e na embalagem. Devolvemos o valor pago por Pix, e o frete da devolução é por nossa conta.</p>
 <h2>Produto com defeito (garantia de 90 dias)</h2>
 <p>Se o mousepad chegar com defeito de fabricação ou apresentar problema em até 90 dias do recebimento, fale com a gente. Trocamos o produto ou devolvemos o valor, sem custo de envio para você.</p>
 <h2>Como pedir</h2>

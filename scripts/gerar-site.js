@@ -109,7 +109,18 @@ function productLd(p) {
       seller: { "@type": "Organization", name: cfg.name },
       shippingDetails: {
         "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "BRL" },
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "BR" }
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "BR" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 3, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 12, unitCode: "DAY" }
+        }
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy", applicableCountry: "BR",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 7,
+        returnMethod: "https://schema.org/ReturnByMail", returnFees: "https://schema.org/FreeReturn",
+        merchantReturnLink: abs("/trocas")
       }
     }
   };
