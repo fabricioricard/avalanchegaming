@@ -44,10 +44,11 @@
 .pd{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
 .pd .fw{cursor:zoom-in}
 .pd .frame img{aspect-ratio:4/3}
-.pd.hasgal .frame img{aspect-ratio:16/9;object-fit:cover}
-.gthumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
-.gthumbs button{flex:0 0 auto;width:92px;padding:0;border:2px solid #16345f;border-radius:6px;background:#06142a;overflow:hidden;cursor:pointer;opacity:.75;transition:.2s}
-.gthumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pd.hasgal .frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.pd.hasgal .gcol{min-width:0}
+.gthumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.gthumbs button{width:100%;padding:0;border:2px solid #16345f;border-radius:6px;background:#06142a;overflow:hidden;cursor:pointer;opacity:.75;transition:.2s}
+.gthumbs button img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .gthumbs button:hover{opacity:1}
 .gthumbs button.on{border-color:var(--ice);opacity:1}
 .gill{position:absolute;left:12px;bottom:12px;z-index:2;background:#020610cc;border:1px solid #7fdcff66;color:#cfe9ff;font-size:.78rem;padding:5px 10px;border-radius:999px;pointer-events:none}
