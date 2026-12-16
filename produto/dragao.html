@@ -30,7 +30,7 @@
 <meta name="google-site-verification" content="G6pCyHyZ3mb3He-FuhxkU7WBdyDRQAqtt2zTUDgPJSM">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-724LT7E3NE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-724LT7E3NE");</script>
-<script type="application/ld+json" id="ld-0">{"@context":"https://schema.org","@type":"Product","name":"Mousepad Dragão de Gelo","description":"Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.","sku":"AVL-DRAGAO","image":["https://avalanchegaming.com.br/images/dragao.webp"],"brand":{"@type":"Brand","name":"Avalanche Gaming"},"offers":{"@type":"Offer","url":"https://avalanchegaming.com.br/produto/dragao","priceCurrency":"BRL","price":"99.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"Avalanche Gaming"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"BRL"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"BR"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":3,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":12,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"BR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn","merchantReturnLink":"https://avalanchegaming.com.br/trocas"}}}</script>
+<script type="application/ld+json" id="ld-0">{"@context":"https://schema.org","@type":"Product","name":"Mousepad Dragão de Gelo","description":"Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.","sku":"AVL-DRAGAO","image":["https://avalanchegaming.com.br/images/dragao-foto-1.webp","https://avalanchegaming.com.br/images/dragao-foto-2.webp","https://avalanchegaming.com.br/images/dragao-foto-3.webp","https://avalanchegaming.com.br/images/dragao.webp"],"brand":{"@type":"Brand","name":"Avalanche Gaming"},"offers":{"@type":"Offer","url":"https://avalanchegaming.com.br/produto/dragao","priceCurrency":"BRL","price":"99.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"Avalanche Gaming"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"BRL"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"BR"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":3,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":12,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"BR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn","merchantReturnLink":"https://avalanchegaming.com.br/trocas"}}}</script>
 <!--seo:end-->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -49,6 +49,14 @@
 .pd{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
 .pd .fw{cursor:zoom-in}
 .pd .frame img{aspect-ratio:4/3}
+.pd.hasgal .frame img{aspect-ratio:16/9;object-fit:cover}
+.gthumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.gthumbs button{flex:0 0 auto;width:92px;padding:0;border:2px solid #16345f;border-radius:6px;background:#06142a;overflow:hidden;cursor:pointer;opacity:.75;transition:.2s}
+.gthumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gthumbs button:hover{opacity:1}
+.gthumbs button.on{border-color:var(--ice);opacity:1}
+.gill{position:absolute;left:12px;bottom:12px;z-index:2;background:#020610cc;border:1px solid #7fdcff66;color:#cfe9ff;font-size:.78rem;padding:5px 10px;border-radius:999px;pointer-events:none}
+.gill[hidden]{display:none}
 .info .tag{display:inline-block;background:linear-gradient(135deg,var(--ice),var(--ice2));color:#021021;font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:600;padding:4px 14px;border-radius:999px;margin-bottom:12px}
 .info h1{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.05}
 .info .sd{margin-top:14px;color:var(--muted);font-size:1.02rem}
@@ -172,10 +180,12 @@ else {
   specs.push(["Arte", "Exclusiva Avalanche"], ["Frete", "Grátis, pelos Correios"], ["Pagamento", "Pix"]);
   const others = CATALOG.items.filter(x => x.id !== p.id);
   let qty = 1;
+  const G = p.gallery || [];
   $("#page").innerHTML = `
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/produtos">Mousepads</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
-    <div class="pd">
-      <div class="fw" id="zoom"><span class="frame"><span class="in">${picHtml(p, {alt: name, eager: true})}</span></span></div>
+    <div class="pd${G.length ? " hasgal" : ""}">
+      <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill" hidden>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
+      ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>` : ""}</div>
       <div class="info">
         ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
         <h1>${esc(name)}</h1>
@@ -285,7 +295,14 @@ else {
       if(st[id] <= 0){ const sp = a.querySelector("span"); if(sp) sp.textContent = "Esgotado"; }
     });
   });
-  $("#zoom").onclick = () => { $("#lb img").src = p.webp || p.img; $("#lb").classList.add("on"); };
+  let gi = 0;
+  const showG = i => {
+    gi = i; const g = G[i]; if(!g) return;
+    $("#gimg").src = g.src; $("#gimg").alt = g.alt; $("#gill").hidden = !g.ill;
+    document.querySelectorAll("#gthumbs button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+  };
+  document.querySelectorAll("#gthumbs button").forEach(b => b.onclick = () => showG(+b.dataset.i));
+  $("#zoom").onclick = () => { $("#lb img").src = G.length ? G[gi].src : (p.webp || p.img); $("#lb").classList.add("on"); };
   $("#lb").onclick = () => $("#lb").classList.remove("on");
   addEventListener("keydown", e => { if(e.key === "Escape") $("#lb").classList.remove("on"); });
 }

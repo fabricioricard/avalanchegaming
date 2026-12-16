@@ -28,6 +28,14 @@ const CATALOG = {
     },
     {
       id: "dragao", name: "Dragão de Gelo", badge: "Lançamento", stock: 1, img: "/images/dragao.png", webp: "/images/dragao.webp", w: 1376, h: 768,
+      /* galeria da página do produto: foto real = sem "ill"; ill:true mostra o aviso "Imagem ilustrativa" */
+      gallery: [
+        { src: "/images/dragao-foto-1.webp", alt: "Mousepad Dragão de Gelo sobre uma mesa de madeira" },
+        { src: "/images/dragao-foto-2.webp", alt: "Mousepad Dragão de Gelo, vista em ângulo" },
+        { src: "/images/dragao-foto-3.webp", alt: "Mousepad Dragão de Gelo sobre madeira escura" },
+        { src: "/images/dragao.webp", alt: "Arte do Dragão de Gelo", art: true },
+        { src: "/images/dragao-ilustrativa.webp", alt: "Imagem ilustrativa do mousepad em uma mesa gamer com teclado e mouse", ill: true }
+      ],
       short: "Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.",
       long: [
         "O Dragão de Gelo sobrevoa as montanhas congeladas com asas de cristal e um sopro que cobre tudo de gelo.",

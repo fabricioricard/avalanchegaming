@@ -102,7 +102,7 @@ function productLd(p) {
   return {
     "@context": "https://schema.org", "@type": "Product",
     name: "Mousepad " + p.name, description: p.short, sku: "AVL-" + p.id.toUpperCase(),
-    image: [abs(p.webp || p.img)], brand: { "@type": "Brand", name: cfg.name },
+    image: (p.gallery || []).filter(g => !g.ill && !g.art).map(g => abs(g.src)).concat([abs(p.webp || p.img)]), brand: { "@type": "Brand", name: cfg.name },
     offers: {
       "@type": "Offer", url: abs("/produto/" + p.id), priceCurrency: "BRL", price: Number(CATALOG.price).toFixed(2),
       availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition",
