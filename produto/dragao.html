@@ -43,10 +43,12 @@
 <link rel="stylesheet" href="/extras.css">
 <!--pid:start--><link rel="preload" as="image" href="/images/dragao.webp" type="image/webp" fetchpriority="high"><script>window.__PRODUCT_ID__="dragao";</script><!--pid:end-->
 <style>
-.page{max-width:1200px;margin:0 auto;padding:36px 6vw 90px}
+.page{max-width:1560px;margin:0 auto;padding:36px 6vw 90px}
 .crumbs{font-size:.88rem;color:var(--muted);margin-bottom:22px}
 .crumbs a:hover{color:var(--ice)}.crumbs span{margin:0 8px;opacity:.6}
-.pd{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
+.pd{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
+.pd.hasgal .gcol{position:sticky;top:110px}
+@media (max-width:900px){.pd.hasgal .gcol{position:static}}
 .pd .fw{cursor:zoom-in}
 .pd .frame img{aspect-ratio:4/3}
 .pd.hasgal .frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -185,7 +187,7 @@ else {
   $("#page").innerHTML = `
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/produtos">Mousepads</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
     <div class="pd${G.length ? " hasgal" : ""}">
-      <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill" hidden>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
+      <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
       ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>` : ""}</div>
       <div class="info">
         ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}

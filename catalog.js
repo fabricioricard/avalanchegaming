@@ -33,7 +33,6 @@ const CATALOG = {
         { src: "/images/dragao-foto-1.webp", alt: "Mousepad Dragão de Gelo sobre uma mesa de madeira" },
         { src: "/images/dragao-foto-2.webp", alt: "Mousepad Dragão de Gelo, vista em ângulo" },
         { src: "/images/dragao-foto-3.webp", alt: "Mousepad Dragão de Gelo sobre madeira escura" },
-        { src: "/images/dragao.webp", alt: "Arte do Dragão de Gelo", art: true },
         { src: "/images/dragao-ilustrativa.webp", alt: "Imagem ilustrativa do mousepad em uma mesa gamer com teclado e mouse", ill: true }
       ],
       short: "Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.",
