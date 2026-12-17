@@ -83,6 +83,8 @@
 .perks i{font-style:normal;font-size:1.2rem;line-height:1.3}
 .perks b{display:block;color:#fff;font-weight:600}
 .perks span{color:var(--muted)}
+.gperks{display:none}
+@media (min-width:901px){.pd.hasgal .gperks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}.pd.hasgal .info .perks{display:none}.gperks div{flex-direction:column;gap:6px}}
 .sec{margin-top:40px;padding:0!important}
 .sec h2{font-size:1.6rem;margin-bottom:18px}
 .sec h2::after{content:"";display:block;width:64px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--ice),transparent)}
@@ -183,7 +185,8 @@ else {
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/produtos">Mousepads</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
     <div class="pd${G.length ? " hasgal" : ""}">
       <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
-      ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>` : ""}</div>
+      ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>
+      <div class="perks gperks"><div><i>🚚</i><p><b>Frete grátis</b><span>Pelos Correios, com código de rastreio.</span></p></div><div><i>⚡</i><p><b>Pagamento por Pix</b><span>QR Code com o valor exato.</span></p></div><div><i>🛡️</i><p><b>Garantia de 90 dias</b><span>Contra defeito de fabricação.</span></p></div></div>` : ""}</div>
       <div class="info">
         ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
         <h1>${esc(name)}</h1>
