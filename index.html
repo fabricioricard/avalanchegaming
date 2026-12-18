@@ -409,6 +409,10 @@ footer a:hover{color:var(--ice)}
       <div class="note" id="freteNote">🎁 Frete grátis via Correios. O valor do Pix é só o dos produtos.</div>
     </form>
     <div class="sum"><div class="t"><span>Total</span><span id="total2">R$ 0,00</span></div></div>
+    <div class="field" id="payMethods" hidden style="display:none"><label>Forma de pagamento</label>
+      <label style="display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer;text-transform:none;letter-spacing:0"><input type="radio" name="pm" value="pix" checked> Pix (confirmação pela loja)</label>
+      <label style="display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer;text-transform:none;letter-spacing:0"><input type="radio" name="pm" value="card"> <span id="cardLbl">Cartão de crédito</span></label>
+    </div>
     <button class="btn" id="payBtn">Gerar Pix</button>
   </div>
 </aside>
@@ -652,15 +656,26 @@ $("#cupomBtn").onclick = async () => {
   }catch(e){ COUPON = null; m.style.color="#ffb3b3"; m.textContent = e.message; render(); }
   b.disabled = false;
 };
+let CARD = false;
+const payMode = () => (CARD && (document.querySelector('input[name="pm"]:checked') || {}).value === "card") ? "card" : "pix";
+const payLabel = () => payMode() === "card" ? "Pagar com cartão" : "Gerar Pix";
+fetch("/api/checkout?methods=1").then(r => r.json()).then(m => {
+  if(!m.card) return; CARD = true;
+  $("#cardLbl").textContent = "Cartão de crédito (até " + m.installments + "x)";
+  $("#payMethods").hidden = false; $("#payMethods").style.display = "block";
+  document.querySelectorAll('input[name="pm"]').forEach(i => i.onchange = () => { if(acct) $("#payBtn").textContent = payLabel(); });
+}).catch(()=>{});
 $("#payBtn").onclick = async () => {
   if(!acct){ location.href = "/conta?next=" + encodeURIComponent("/?cart=1"); return; }
   const form = $("#form");
   if(!form.reportValidity()) return;
   if(!qtyTotal()) return;
   const btn = $("#payBtn");
-  btn.disabled = true; btn.textContent = "Gerando Pix...";
+  const mode = payMode();
+  btn.disabled = true; btn.textContent = mode === "card" ? "Abrindo pagamento..." : "Gerando Pix...";
   const g = id => $("#"+id).value.trim();
   const body = {
+    method: mode,
     items: Object.keys(cart).filter(i=>cart[i]>0).map(i=>({id:i, qty:cart[i]})),
     coupon: COUPON ? COUPON.code : "",
     customer: { name:g("nome"), email:g("email"), phone:g("fone") },
@@ -672,11 +687,12 @@ $("#payBtn").onclick = async () => {
     if(!r.ok){ if(d.stock){ STOCK=d.stock; applyStock(); } throw new Error(d.error || "Erro ao gerar o Pix."); }
     try{ localStorage.setItem("lastOrder", d.id); }catch(_){}
     cart = {}; save(); drawer(false);
+    if(d.card && d.url){ location.href = d.url; return; }
     showPix(d); startPoll(d.id); updateMyOrder(true);
   }catch(err){
     alert(err.message || "Erro ao gerar o Pix.");
   }finally{
-    btn.disabled = false; btn.textContent = "Gerar Pix";
+    btn.disabled = false; btn.textContent = payLabel();
   }
 };
 $("#closePix").onclick = () => { stopPoll(); $("#pix").classList.remove("on"); scrollTo({top:0,behavior:"smooth"}); updateMyOrder(true); toast("Acompanhe seu pedido em \"Meu pedido\" no topo"); };

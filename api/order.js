@@ -42,7 +42,8 @@ module.exports = async (req, res) => {
       city: o.address.city, state: o.address.state,
       whatsapp: process.env.STORE_WHATSAPP || ""
     };
-    if (o.status === "pending" && o.qr) out.qr = { code: o.qr.code };
+    if (o.payMethod === "card") { out.payMethod = "card"; if (o.status === "pending" && o.cardUrl) out.cardUrl = o.cardUrl; }
+    else if (o.status === "pending" && o.qr) out.qr = { code: o.qr.code };
     return res.status(200).json(out);
   } catch (e) {
     console.error("order", e);

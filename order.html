@@ -136,7 +136,15 @@ function render(o){
   }
 
   let top = "";
-  if(o.status === "pending" && o.qr){
+  if(o.status === "pending" && o.payMethod === "card"){
+    top = `<div class="card qr">
+      <h3 style="font-size:1.5rem">Pagamento no cartão</h3>
+      <div style="font-family:Rajdhani;font-size:2.2rem;font-weight:700;color:var(--ice)">${brl(o.total)}</div>
+      <p class="muted" style="margin:10px 0 14px"><span class="spin"></span>Aguardando a aprovação do pagamento. Esta página atualiza sozinha.</p>
+      ${o.cardUrl ? `<a class="btn" href="${esc(o.cardUrl)}" style="display:block;text-align:center">Ir para o pagamento</a>` : ""}
+      <p class="muted" style="margin-top:12px;font-size:.88rem">Os dados do cartão são digitados na página segura do Mercado Pago. A loja não vê nem guarda o número do cartão.</p>
+    </div>`;
+  } else if(o.status === "pending" && o.qr){
     top = `<div class="card qr">
       <h3 style="font-size:1.5rem">Pague com Pix</h3>
       <div style="font-family:Rajdhani;font-size:2.2rem;font-weight:700;color:var(--ice)">${brl(o.total)}</div>

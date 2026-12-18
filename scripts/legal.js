@@ -14,7 +14,7 @@ module.exports = function (cfg) {
 <h2>2. Produtos, preços e estoque</h2>
 <p>Os preços são em reais (R$) e valem no momento do pedido. As unidades são limitadas: o pedido reserva o produto, e a reserva pode ser cancelada se o Pix não for pago em até 24 horas. Podemos corrigir erros de preço ou de descrição evidentes, avisando você antes de concluir o pedido.</p>
 <h2>3. Pagamento</h2>
-<p>O pagamento é feito por Pix, direto para a conta da loja. O pedido só é confirmado depois que conferirmos o recebimento. Confira sempre o nome do recebedor no aplicativo do banco antes de pagar.</p>
+<p>O pagamento pode ser feito por <b>Pix</b>, direto para a conta da loja, ou por <b>cartão de crédito</b>, quando disponível, em página segura do Mercado Pago. No Pix, o pedido só é confirmado depois que conferirmos o recebimento; confira sempre o nome do recebedor no aplicativo do banco antes de pagar. No cartão, a confirmação é automática depois da aprovação. A loja não vê nem guarda os dados do seu cartão. Parcelamento e eventuais juros são informados na página de pagamento.</p>
 <h2>4. Entrega</h2>
 <p>Enviamos pelos Correios, com frete grátis para o Brasil. Os prazos estão na página <a href="/entrega">Entrega e prazos</a>.</p>
 <h2>5. Troca, devolução e garantia</h2>
@@ -48,7 +48,7 @@ module.exports = function (cfg) {
 <li>Enviar novidades e ofertas por e-mail, <b>somente se você aceitar</b> no cadastro. Todo e-mail tem link para cancelar.</li>
 <li>Melhorar o site e medir a efetividade de anúncios.</li></ul>
 <h2>Com quem compartilhamos</h2>
-<p>Só com quem é necessário para operar a loja: Correios (entrega), serviços de hospedagem e banco de dados (Vercel e Upstash), envio de e-mails (Resend) e, quando ativas, ferramentas de estatística. Não vendemos seus dados.</p>
+<p>Só com quem é necessário para operar a loja: Correios (entrega), serviços de hospedagem e banco de dados (Vercel e Upstash), envio de e-mails (Resend), processamento de pagamentos no cartão (Mercado Pago) e, quando ativas, ferramentas de estatística. Não vendemos seus dados.</p>
 <h2>Por quanto tempo guardamos</h2>
 <p>Pelo tempo necessário para a compra, o suporte e as obrigações legais. Você pode pedir a exclusão da conta.</p>
 <h2>Seus direitos</h2>
