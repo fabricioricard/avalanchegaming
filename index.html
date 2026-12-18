@@ -409,9 +409,28 @@ footer a:hover{color:var(--ice)}
       <div class="note" id="freteNote">🎁 Frete grátis via Correios. O valor do Pix é só o dos produtos.</div>
     </form>
     <div class="sum"><div class="t"><span>Total</span><span id="total2">R$ 0,00</span></div></div>
-    <div class="field" id="payMethods" hidden style="display:none"><label>Forma de pagamento</label>
-      <label style="display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer;text-transform:none;letter-spacing:0"><input type="radio" name="pm" value="pix" checked> Pix (confirmação pela loja)</label>
-      <label style="display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer;text-transform:none;letter-spacing:0"><input type="radio" name="pm" value="card"> <span id="cardLbl">Cartão de crédito</span></label>
+    <div id="payMethods" class="pm" hidden style="display:none" role="radiogroup" aria-label="Forma de pagamento">
+      <div class="pmh">Forma de pagamento</div>
+      <label class="pmo on">
+        <input type="radio" name="pm" value="pix" checked>
+        <span class="pmi pix"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#32BCAD" d="M17.6 17.3c-.8 0-1.6-.3-2.1-.9l-3-3a.6.6 0 0 0-.9 0l-3 3c-.6.6-1.3.9-2.1.9H6.2l3.8 3.8a3 3 0 0 0 4.2 0l3.8-3.8h-.4zM6.5 6.7c.8 0 1.6.3 2.1.9l3 3a.6.6 0 0 0 .9 0l3-3c.6-.6 1.3-.9 2.1-.9h.4l-3.8-3.8a3 3 0 0 0-4.2 0L6.1 6.7h.4zM3 9.5 4.6 8h1.9c.5 0 1 .2 1.4.6l3 3c.6.6 1.5.6 2.1 0l3-3c.4-.4.9-.6 1.4-.6h1.8L20.7 9.5a3 3 0 0 1 0 4.2L19.2 15.2h-1.8c-.5 0-1-.2-1.4-.6l-3-3a1.5 1.5 0 0 0-2.1 0l-3 3c-.4.4-.9.6-1.4.6H6.6L5.1 13.7a3 3 0 0 1 0-4.2z" transform="translate(-.6 -.2)"/></svg></span>
+        <span class="pmt"><b>Pix</b><small>Pague pelo app do seu banco, sem taxa para você</small></span>
+        <span class="pmr" aria-hidden="true"></span>
+      </label>
+      <label class="pmo">
+        <input type="radio" name="pm" value="card">
+        <span class="pmi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7fdcff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>
+        <span class="pmt"><b>Cartão de crédito <em id="cardLbl">até 3x</em></b>
+          <span class="brands" aria-label="Bandeiras aceitas">
+            <svg viewBox="0 0 40 26" width="40" height="26" role="img" aria-label="Visa"><rect width="40" height="26" rx="4" fill="#fff"/><text x="20" y="18" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#1a1f71">VISA</text></svg>
+            <svg viewBox="0 0 40 26" width="40" height="26" role="img" aria-label="Mastercard"><rect width="40" height="26" rx="4" fill="#fff"/><circle cx="16" cy="13" r="7" fill="#eb001b"/><circle cx="24" cy="13" r="7" fill="#f79e1b"/><path d="M20 7.6a7 7 0 0 1 0 10.8 7 7 0 0 1 0-10.8z" fill="#ff5f00"/></svg>
+            <svg viewBox="0 0 40 26" width="40" height="26" role="img" aria-label="Elo"><rect width="40" height="26" rx="4" fill="#111"/><text x="20" y="18" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" fill="#fff">elo</text></svg>
+            <svg viewBox="0 0 40 26" width="40" height="26" role="img" aria-label="Hipercard"><rect width="40" height="26" rx="4" fill="#b3131b"/><text x="20" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="800" fill="#fff">Hiper</text></svg>
+            <svg viewBox="0 0 40 26" width="40" height="26" role="img" aria-label="American Express"><rect width="40" height="26" rx="4" fill="#2e77bc"/><text x="20" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="800" fill="#fff">AMEX</text></svg>
+          </span>
+          <small>Pagamento seguro na página do Mercado Pago</small></span>
+        <span class="pmr" aria-hidden="true"></span>
+      </label>
     </div>
     <button class="btn" id="payBtn">Gerar Pix</button>
   </div>
@@ -661,9 +680,12 @@ const payMode = () => (CARD && (document.querySelector('input[name="pm"]:checked
 const payLabel = () => payMode() === "card" ? "Pagar com cartão" : "Gerar Pix";
 fetch("/api/checkout?methods=1").then(r => r.json()).then(m => {
   if(!m.card) return; CARD = true;
-  $("#cardLbl").textContent = "Cartão de crédito (até " + m.installments + "x)";
+  $("#cardLbl").textContent = m.installments > 1 ? "até " + m.installments + "x" : "à vista";
   $("#payMethods").hidden = false; $("#payMethods").style.display = "block";
-  document.querySelectorAll('input[name="pm"]').forEach(i => i.onchange = () => { if(acct) $("#payBtn").textContent = payLabel(); });
+  document.querySelectorAll('input[name="pm"]').forEach(i => i.onchange = () => {
+    document.querySelectorAll(".pmo").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+    if(acct) $("#payBtn").textContent = payLabel();
+  });
 }).catch(()=>{});
 $("#payBtn").onclick = async () => {
   if(!acct){ location.href = "/conta?next=" + encodeURIComponent("/?cart=1"); return; }

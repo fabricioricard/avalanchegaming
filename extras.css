@@ -80,3 +80,28 @@ footer .fgrid li{margin:5px 0}
 footer .fgrid a:hover{color:var(--ice)}
 @media (max-width:1000px){footer .fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){footer .fgrid{grid-template-columns:1fr}}
+
+/* forma de pagamento (carrinho) */
+.pm{margin:14px 0 4px}
+.pm[hidden]{display:none!important}
+.pmh{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pmo{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 10px;border:1.5px solid var(--line);border-radius:12px;background:#071428;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;text-transform:none;letter-spacing:0}
+.pmo:hover{border-color:#2b8cff88}
+.pmo.on{border-color:var(--ice);background:linear-gradient(135deg,#0b2a4d,#071a33);box-shadow:none}
+.pmo input{position:absolute;opacity:0;pointer-events:none}
+.pmo:has(input:focus-visible){outline:2px solid var(--ice);outline-offset:2px}
+.pmi{flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:#0b1f3a;border:1px solid var(--line);display:grid;place-items:center}
+.pmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pmt b{font-size:1rem;color:#fff;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pmt b em{font-style:normal;font-size:.72rem;font-weight:600;color:#04101f;background:var(--ice);padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+.pmt small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.brands{display:flex;gap:6px;flex-wrap:wrap}
+.brands svg{display:block;border-radius:4px;box-shadow:0 0 0 1px #0003}
+.pmr{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid #3a5f8a;display:grid;place-items:center;transition:.2s}
+.pmo.on .pmr{border-color:var(--ice)}
+.pmo.on .pmr::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ice);box-shadow:none}
+
+/* sem sombra/caixa ao clicar nos botões do carrinho */
+#drawer .btn,#drawer .btn:hover,#drawer .btn:active,#drawer .btn:focus,#drawer .btn:focus-visible{box-shadow:none!important;outline:none!important}
+#drawer .btn:active{transform:none}
+.pmo,.pmo:hover,.pmo:active,.pmo:focus-within{box-shadow:none!important;outline:none!important}
