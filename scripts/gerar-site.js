@@ -36,7 +36,7 @@ const footer = `<footer>
   <div class="fgrid">
     <div>
       <img class="flogo" src="/logo.svg" alt="${esc(cfg.name)}" width="203" height="58">
-      <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix e receba pelos Correios, com frete grátis.</p>
+      <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
@@ -50,7 +50,7 @@ ${footBlock}
     </div>
     <div>
       <h4>Contato e pagamento</h4>
-      <ul>${mailto}${wa}<li><a href="/atendimento">Chat de atendimento</a></li><li>Pix · Frete grátis pelos Correios</li><li>🔒 Compra segura</li></ul>
+      <ul>${mailto}${wa}<li><a href="/atendimento">Chat de atendimento</a></li><li>Pix e cartão · Frete grátis pelos Correios</li><li>🔒 Compra segura</li></ul>
     </div>
     <div>
       <h4>Siga a gente</h4>
@@ -59,7 +59,7 @@ ${footBlock}
   </div>
   <div class="fbottom">© <span id="year"></span> ${esc(cfg.name)}. Todos os direitos reservados.<br><span class="cnpj">CNPJ ${esc(cfg.cnpj)}</span></div>
 </footer>`;
-const bar = `<div class="topbar" role="note"><span>🚚 Frete grátis para todo o Brasil</span><span>⚡ Pix</span><span>🛡️ Garantia de 90 dias</span><span>🔒 Compra segura</span></div>`;
+const bar = `<div class="topbar" role="note"><span>🚚 Frete grátis para todo o Brasil</span><span>💳 Pix e cartão</span><span>🛡️ Garantia de 90 dias</span><span>🔒 Compra segura</span></div>`;
 
 /* ---------- SEO ---------- */
 function seo(o) {
@@ -130,12 +130,12 @@ function productLd(p) {
 const PAGES = {
   "index.html": {
     path: "/", title: "Avalanche Gaming | Mousepads e Camisas Gamer",
-    description: "Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix.",
+    description: "Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix ou cartão.",
     jsonld: [organization, website]
   },
   "produtos.html": {
     path: "/produtos", title: "Mousepads gamer | Avalanche Gaming",
-    description: "Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix."
+    description: "Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix ou cartão."
   },
   "campeonato.html": {
     path: "/campeonato", title: "Campeonato de League of Legends | Avalanche Gaming",
@@ -144,7 +144,7 @@ const PAGES = {
   },
   "atendimento.html": {
     path: "/atendimento", title: "Atendimento ao cliente | Avalanche Gaming",
-    description: "Tire dúvidas sobre pedidos, frete, pagamento por Pix e garantia dos mousepads Avalanche Gaming. Fale com a gente pelo chat."
+    description: "Tire dúvidas sobre pedidos, frete, pagamento por Pix ou cartão e garantia dos mousepads Avalanche Gaming. Fale com a gente pelo chat."
   },
   "conta.html": {
     path: "/conta", title: "Minha conta | Avalanche Gaming", noindex: true,
@@ -221,7 +221,7 @@ for (const p of CATALOG.items) {
   const name = "Mousepad " + p.name;
   const page = {
     path: "/produto/" + p.id, title: `${name} | Avalanche Gaming`,
-    description: `${p.short} ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(CATALOG.price)} com frete grátis e pagamento por Pix.`,
+    description: `${p.short} ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(CATALOG.price)} com frete grátis e pagamento por Pix ou cartão.`,
     image: `/images/og-${p.id}.jpg`, imageAlt: name, ogType: "product",
     extraMeta: [`<meta property="product:price:amount" content="${Number(CATALOG.price).toFixed(2)}">`, `<meta property="product:price:currency" content="BRL">`],
     jsonld: [productLd(p)]

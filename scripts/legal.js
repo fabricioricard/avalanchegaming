@@ -12,7 +12,7 @@ module.exports = function (cfg) {
 <h2>1. Conta</h2>
 <p>Para comprar é preciso criar uma conta com e-mail e senha. Você é responsável por manter a senha em segredo e pelas informações que cadastra, que devem ser verdadeiras. Menores de 18 anos devem ter autorização de um responsável.</p>
 <h2>2. Produtos, preços e estoque</h2>
-<p>Os preços são em reais (R$) e valem no momento do pedido. As unidades são limitadas: o pedido reserva o produto, e a reserva pode ser cancelada se o Pix não for pago em até 24 horas. Podemos corrigir erros de preço ou de descrição evidentes, avisando você antes de concluir o pedido.</p>
+<p>Os preços são em reais (R$) e valem no momento do pedido. As unidades são limitadas: o pedido reserva o produto, e a reserva pode ser cancelada se o pagamento não for concluído em até 24 horas. Podemos corrigir erros de preço ou de descrição evidentes, avisando você antes de concluir o pedido.</p>
 <h2>3. Pagamento</h2>
 <p>O pagamento pode ser feito por <b>Pix</b>, direto para a conta da loja, ou por <b>cartão de crédito</b>, quando disponível, em página segura do Mercado Pago. No Pix, o pedido só é confirmado depois que conferirmos o recebimento; confira sempre o nome do recebedor no aplicativo do banco antes de pagar. No cartão, a confirmação é automática depois da aprovação. A loja não vê nem guarda os dados do seu cartão. Parcelamento e eventuais juros são informados na página de pagamento.</p>
 <h2>4. Entrega</h2>
@@ -62,13 +62,13 @@ module.exports = function (cfg) {
       description: "Política de trocas, devoluções, direito de arrependimento (7 dias) e garantia de 90 dias da Avalanche Gaming.",
       html: `
 <h2>Direito de arrependimento (7 dias)</h2>
-<p>Como a compra é feita pela internet, você pode desistir em até <b>7 dias corridos após receber</b> o produto (art. 49 do Código de Defesa do Consumidor). O produto deve estar sem uso e na embalagem. Devolvemos o valor pago por Pix, e o frete da devolução é por nossa conta.</p>
+<p>Como a compra é feita pela internet, você pode desistir em até <b>7 dias corridos após receber</b> o produto (art. 49 do Código de Defesa do Consumidor). O produto deve estar sem uso e na embalagem. Devolvemos o valor pago (por Pix ou no mesmo cartão), e o frete da devolução é por nossa conta.</p>
 <h2>Produto com defeito (garantia de 90 dias)</h2>
 <p>Se o mousepad chegar com defeito de fabricação ou apresentar problema em até 90 dias do recebimento, fale com a gente. Trocamos o produto ou devolvemos o valor, sem custo de envio para você.</p>
 <h2>Como pedir</h2>
 <ol><li>Chame o <a href="/atendimento">atendimento</a> informando o número do pedido.</li>
 <li>Envie fotos do produto e da embalagem (no caso de defeito).</li>
-<li>Passamos as instruções de envio e o prazo. O reembolso é feito por Pix em até 7 dias úteis após recebermos o produto.</li></ol>
+<li>Passamos as instruções de envio e o prazo. O reembolso é feito pelo mesmo meio de pagamento (Pix ou estorno no cartão, que pode levar até duas faturas) em até 7 dias úteis após recebermos o produto.</li></ol>
 <h2>O que não cobre</h2>
 <p>Mau uso, cortes, manchas, desgaste normal e danos causados depois da entrega.</p>
 <h2>Cor e impressão</h2>
