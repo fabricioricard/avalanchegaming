@@ -237,6 +237,21 @@ for (const p of CATALOG.items) {
   console.log("ok  produto/" + p.id + ".html");
 }
 
+/* feed de produtos para o Google Merchant Center (Compras gratuito): /feed.txt */
+{
+  const cols = ["id", "title", "description", "link", "image_link", "additional_image_link", "availability", "price", "brand", "condition", "identifier_exists", "shipping", "product_type"];
+  const clean = v => String(v == null ? "" : v).replace(/[\t\r\n]+/g, " ").trim();
+  const rows = CATALOG.items.map(p => {
+    const real = (p.gallery || []).filter(x => !x.ill && !x.art).map(x => abs(x.src));
+    const imgs = (real.length ? real : [abs(p.webp || p.img)]);
+    return [p.id, "Mousepad Gamer " + p.name + " 80x40 cm | " + cfg.name, [p.short].concat(p.long || []).join(" ") + " Tamanho 80 x 40 cm, borda costurada, base antiderrapante.",
+      abs("/produto/" + p.id), imgs[0], imgs.slice(1, 5).join(","), (p.stock > 0 ? "in_stock" : "out_of_stock"), CATALOG.price.toFixed(2) + " BRL", cfg.name, "new", "no",
+      "BR::Correios:0.00 BRL", "Mousepads"].map(clean).join("\t");
+  });
+  write("feed.txt", cols.join("\t") + "\n" + rows.join("\n") + "\n");
+  console.log("ok  feed.txt (" + rows.length + " produtos)");
+}
+
 /* sitemap e robots */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ["/mousepads", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
