@@ -142,9 +142,9 @@ const PAGES = {
     description: "Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix ou cartão."
   },
   "campeonatos.html": {
-    path: "/campeonatos", title: "Campeonato de League of Legends | Avalanche Gaming",
-    description: "Campeonato de League of Legends 5v5 com inscrição gratuita. O time campeão leva mousepads da Avalanche Gaming. Veja as vagas, a chave e o ranking.",
-    imageAlt: "Campeonato de League of Legends da Avalanche Gaming"
+    path: "/campeonatos", title: "Campeonatos | Avalanche Gaming",
+    description: "Campeonatos gamer da Avalanche Gaming com inscrição gratuita. O time campeão leva mousepads da Avalanche Gaming. Veja as vagas, a chave e o ranking.",
+    imageAlt: "Campeonatos da Avalanche Gaming"
   },
   "atendimento.html": {
     path: "/atendimento", title: "Atendimento ao cliente | Avalanche Gaming",
