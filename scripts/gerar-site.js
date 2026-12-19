@@ -134,7 +134,11 @@ const PAGES = {
     jsonld: [organization, website]
   },
   "produtos.html": {
-    path: "/produtos", title: "Mousepads gamer | Avalanche Gaming",
+    path: "/produtos", title: "Produtos | Avalanche Gaming",
+    description: "Veja todos os produtos da Avalanche Gaming: mousepads gamer com arte exclusiva e borda costurada, frete grátis e pagamento por Pix ou cartão."
+  },
+  "mousepads.html": {
+    path: "/mousepads", title: "Mousepads gamer | Avalanche Gaming",
     description: "Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix ou cartão."
   },
   "campeonato.html": {
@@ -235,7 +239,7 @@ for (const p of CATALOG.items) {
 
 /* sitemap e robots */
 const today = new Date().toISOString().slice(0, 10);
-const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
+const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ["/mousepads", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, pr, fr]) => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod><changefreq>${fr}</changefreq><priority>${pr}</priority></url>`).join("\n") + `\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /campeonato-admin\nDisallow: /atendimento-admin\nDisallow: /newsletter-admin\nDisallow: /conta

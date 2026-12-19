@@ -187,7 +187,7 @@ else {
   let qty = 1;
   const G = p.gallery || [];
   $("#page").innerHTML = `
-    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/produtos">Mousepads</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
+    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="/mousepads">Mousepads</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
     <div class="pd${G.length ? " hasgal" : ""}">
       <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
       ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>

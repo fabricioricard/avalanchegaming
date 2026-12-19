@@ -58,3 +58,13 @@
 
 /* chat de atendimento */
 (function(){ var s = document.createElement("script"); s.src = "/chat.js"; s.defer = true; document.head.appendChild(s); })();
+
+/* botão "Comprar" do topo: se só um produto tem estoque, vai direto para ele; senão abre a lista (/produtos) */
+(function(){
+  var cta = document.querySelector("header nav a.btn.sm[href='/produtos']"); if(!cta || !window.fetch) return;
+  fetch("/api/checkout", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d || typeof d !== "object") return;
+    var ids = Object.keys(d).filter(function(k){ return /^[a-z0-9-]+$/.test(k) && Number(d[k]) > 0; });
+    if(ids.length === 1) cta.setAttribute("href", "/produto/" + ids[0]);
+  }).catch(function(){});
+})();

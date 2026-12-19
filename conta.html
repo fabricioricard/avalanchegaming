@@ -168,7 +168,7 @@ function guest(){
 function home(d){
   const u = d.user, a = u.address || {};
   $("#ac").innerHTML = `<div class="box"><h2>Olá, ${esc(u.name.split(" ")[0])}</h2><p style="color:var(--muted)">${esc(u.email)}</p>
-    <div class="row" style="margin-top:12px"><a class="btn go" href="/produtos">Ver mousepads</a><button class="btn ghost" id="lo">Sair</button></div></div>
+    <div class="row" style="margin-top:12px"><a class="btn go" href="/mousepads">Ver mousepads</a><button class="btn ghost" id="lo">Sair</button></div></div>
   <div class="box"><h2>Meus pedidos</h2>${d.orders.length ? d.orders.map(o=>`<div class="ord"><div><b>#${esc(o.short)}</b> <span class="pill">${esc(ST[o.status]||o.status)}</span><small>${new Date(o.createdAt).toLocaleDateString("pt-BR")} · ${o.items.map(i=>esc(i.qty+"× "+i.name)).join(", ")}</small></div><div class="row"><b>${brl(o.total)}</b><a class="btn ghost" href="/order?id=${encodeURIComponent(o.id)}">Ver pedido</a></div></div>`).join("") : '<p style="color:var(--muted)">Você ainda não tem pedidos nesta conta.</p>'}</div>
   <div class="box"><h2>Dados e endereço de entrega</h2><form id="pf" novalidate>
     ${f("n","Nome","text",`value="${esc(u.name)}" autocomplete="name"`)}${f("ph","WhatsApp","tel",`value="${esc(u.phone)}" autocomplete="tel"`)}
