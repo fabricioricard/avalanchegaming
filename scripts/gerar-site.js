@@ -25,7 +25,7 @@ const MENU = [
   ["/conta", "Entrar"],           // menu.js troca para "Minha conta" quando o cliente está logado
   ["/#como", "Como comprar"],
   ["/atendimento", "Atendimento"],
-  ["/campeonato", "Campeonato"]
+  ["/campeonatos", "Campeonatos"]
 ];
 const navBlock = `<div class="menu">\n` + MENU.map(([h, t]) => `      <a class="l" href="${h}">${t}</a>`).join("\n") + `\n    </div>`;
 const footBlock = `<ul>` + MENU.map(([h, t]) => `<li><a href="${h}">${h === "/conta" ? "Minha conta" : t}</a></li>`).join("") + `</ul>`;
@@ -141,8 +141,8 @@ const PAGES = {
     path: "/mousepads", title: "Mousepads gamer | Avalanche Gaming",
     description: "Veja os mousepads gamer da coleção Avalanche, com arte exclusiva e borda costurada. R$ 99 com frete grátis e pagamento por Pix ou cartão."
   },
-  "campeonato.html": {
-    path: "/campeonato", title: "Campeonato de League of Legends | Avalanche Gaming",
+  "campeonatos.html": {
+    path: "/campeonatos", title: "Campeonato de League of Legends | Avalanche Gaming",
     description: "Campeonato de League of Legends 5v5 com inscrição gratuita. O time campeão leva mousepads da Avalanche Gaming. Veja as vagas, a chave e o ranking.",
     imageAlt: "Campeonato de League of Legends da Avalanche Gaming"
   },
@@ -254,7 +254,7 @@ for (const p of CATALOG.items) {
 
 /* sitemap e robots */
 const today = new Date().toISOString().slice(0, 10);
-const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ["/mousepads", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonato", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
+const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ["/mousepads", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonatos", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, pr, fr]) => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod><changefreq>${fr}</changefreq><priority>${pr}</priority></url>`).join("\n") + `\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /campeonato-admin\nDisallow: /atendimento-admin\nDisallow: /newsletter-admin\nDisallow: /conta

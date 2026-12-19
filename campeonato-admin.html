@@ -136,7 +136,7 @@ function rulesBox(){ return `<div class="box"><h2>Regulamento</h2><textarea id="
 
 function draw(){
   const c = D.camps.find(x=>x.id===sel);
-  $("#app").innerHTML = `<div class="wrap"><header><h1>Campeonatos</h1><div class="row" style="margin:0"><a class="btn ghost" href="/admin">Pedidos</a><a class="btn ghost" href="/campeonato" target="_blank" rel="noopener">Ver página</a><button class="btn ghost" id="lo">Sair</button></div></header>
+  $("#app").innerHTML = `<div class="wrap"><header><h1>Campeonatos</h1><div class="row" style="margin:0"><a class="btn ghost" href="/admin">Pedidos</a><a class="btn ghost" href="/campeonatos" target="_blank" rel="noopener">Ver página</a><button class="btn ghost" id="lo">Sair</button></div></header>
     <div class="tabs">${D.camps.map(x=>`<button class="tab ${x.id===sel?"on":""}" data-sel="${x.id}">${esc(x.name)}</button>`).join("")}<button class="tab ${sel==="new"?"on":""}" data-sel="new">+ Novo</button></div>
     ${campForm(c)}${teamsBox(c)}${bracketBox(c)}${rulesBox()}</div>`;
   $("#lo").onclick = () => { try{sessionStorage.removeItem("adm");}catch(_){} pass=""; loginView(); };
