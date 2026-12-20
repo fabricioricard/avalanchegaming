@@ -100,6 +100,32 @@ module.exports = async (req, res) => {
       u.hash = await A.hashPw(pw); await A.saveUser(u);
       return res.status(200).json({ ok: true });
     }
+    if (b.action === "delete") {                           // LGPD: o cliente exclui a própria conta e os dados pessoais
+      if (await limited("rld:" + ip(req), 5, 3600)) throw bad("Muitas tentativas. Aguarde um pouco.", 429);
+      if (!(await A.checkPw(String(b.password || ""), u.hash))) throw bad("Senha incorreta.", 401);
+      const ids = (await S.redis("LRANGE", "uorders:" + u.email, 0, -1)) || [], orders = [];
+      for (const id of ids) { const o = await S.getOrder(id); if (o) orders.push(o); }
+      if (orders.some(o => ["pending", "paid", "shipped"].includes(o.status)))
+        throw bad("Você tem um pedido em andamento. Depois que ele for entregue (ou cancelado) a conta pode ser excluída. Se preferir, fale com a gente pelo atendimento.", 409);
+      /* pedidos: ficam só os dados sem identificação (valores, itens, status), que a loja precisa guardar por obrigação legal */
+      for (const o of orders) {
+        const a = o.address || {};
+        o.customer = { name: "Cliente removido" }; o.address = { city: a.city || "", state: a.state || "" };
+        o.account = null; o.anonymizedAt = Date.now();
+        await S.saveOrder(o);
+        for (const pid of Object.keys(S.PRODUCTS)) {            // avaliações: nome vira "Cliente verificado"
+          const flat = (await S.redis("HGETALL", "reviews:" + pid)) || [];
+          for (let i = 0; i < flat.length; i += 2) { try { const r = JSON.parse(flat[i + 1]); if (r.order === o.id && r.name !== "Cliente verificado") { r.name = "Cliente verificado"; await S.redis("HSET", "reviews:" + pid, flat[i], JSON.stringify(r)); } } catch (_) {} }
+        }
+      }
+      for (const pid of Object.keys(S.PRODUCTS)) await S.redis("SREM", "wait:" + pid, u.email);   // lista de espera
+      for (const c of ((await S.redis("SMEMBERS", "coupons")) || [])) await S.redis("SREM", "coupon:" + c + ":users", u.email);
+      for (const k of ((await S.redis("KEYS", "sess:*")) || [])) { if ((await S.redis("GET", k)) === u.email) await S.redis("DEL", k); }
+      await S.redis("DEL", "uorders:" + u.email);
+      await S.redis("DEL", "user:" + u.email);
+      res.setHeader("Set-Cookie", "av_s=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
+      return res.status(200).json({ ok: true });
+    }
     throw bad("Ação inválida");
   } catch (e) {
     if (e.status) return res.status(e.status).json({ error: e.message });

@@ -181,13 +181,19 @@ function home(d){
     <div class="two">${f("num","Número","text",`value="${esc(a.number||"")}"`)}${f("comp","Complemento","text",`value="${esc(a.complement||"")}"`)}</div>
     ${f("bai","Bairro","text",`value="${esc(a.district||"")}"`)}<div class="two">${f("cid","Cidade","text",`value="${esc(a.city||"")}"`)}${f("uf","UF","text",`value="${esc(a.state||"")}" maxlength="2"`)}</div>
     <label class="chk"><input type="checkbox" id="mk" ${u.marketing?"checked":""}><span>Receber novidades e promoções por e-mail</span></label><div class="err" id="er" role="alert"></div><button class="btn go">Salvar dados</button></form></div>
-  <div class="box"><h2>Trocar senha</h2><form id="wf" novalidate>${f("po","Senha atual","password",'autocomplete="current-password"')}${f("pn","Nova senha (mín. 8)","password",'autocomplete="new-password"')}<div class="err" id="er2" role="alert"></div><button class="btn ghost">Trocar senha</button></form></div>`;
+  <div class="box"><h2>Trocar senha</h2><form id="wf" novalidate>${f("po","Senha atual","password",'autocomplete="current-password"')}${f("pn","Nova senha (mín. 8)","password",'autocomplete="new-password"')}<div class="err" id="er2" role="alert"></div><button class="btn ghost">Trocar senha</button></form></div>
+  <div class="box"><h2>Excluir minha conta</h2><p style="color:var(--muted);font-size:.9rem;margin:0 0 12px">Apaga o seu perfil, endereço, WhatsApp e o cadastro de e-mails. Os pedidos ficam guardados sem o seu nome e contato, porque precisamos manter os registros de venda por obrigação legal. Não dá para desfazer.</p>
+  <form id="df" novalidate>${f("pd","Digite sua senha para confirmar","password",'autocomplete="current-password"')}<div class="err" id="er3" role="alert"></div><button class="btn ghost" style="border-color:#c0392b;color:#ff8a80">Excluir minha conta</button></form></div>`;
   $("#lo").onclick = async()=>{ await post({action:"logout"}); try{sessionStorage.setItem("acct","0");}catch(_){} const m=document.querySelector('header nav .menu a[href="/conta"]'); if(m) m.textContent="Entrar"; load(); };
   $("#cep").oninput = async e => { const v=e.target.value.replace(/\D/g,"").slice(0,8); e.target.value = v.length>5?v.slice(0,5)+"-"+v.slice(5):v;
     if(v.length===8){ try{ const x = await (await fetch("https://viacep.com.br/ws/"+v+"/json/")).json(); if(!x.erro){ $("#rua").value=x.logradouro||""; $("#bai").value=x.bairro||""; $("#cid").value=x.localidade||""; $("#uf").value=x.uf||""; $("#num").focus(); } }catch(_){} } };
   $("#pf").onsubmit = async e => { e.preventDefault(); $("#er").textContent="";
     try{ await post({action:"save",marketing:$("#mk").checked,name:$("#n").value,phone:$("#ph").value,address:{cep:$("#cep").value,street:$("#rua").value,number:$("#num").value,complement:$("#comp").value,district:$("#bai").value,city:$("#cid").value,state:$("#uf").value}}); toast("Dados salvos"); }
     catch(err){ $("#er").textContent = err.message; } };
+  $("#df").onsubmit = async e => { e.preventDefault(); $("#er3").textContent="";
+    if(!confirm("Excluir a sua conta e os seus dados pessoais? Esta ação não pode ser desfeita.")) return;
+    try{ await post({action:"delete",password:$("#pd").value}); try{sessionStorage.setItem("acct","0");}catch(_){} const m=document.querySelector('header nav .menu a[href="/conta"]'); if(m) m.textContent="Entrar"; toast("Conta excluída"); load(); }
+    catch(err){ $("#er3").textContent = err.message; } };
   $("#wf").onsubmit = async e => { e.preventDefault(); $("#er2").textContent="";
     try{ await post({action:"password",old:$("#po").value,password:$("#pn").value}); $("#po").value=$("#pn").value=""; toast("Senha alterada"); }
     catch(err){ $("#er2").textContent = err.message; } };
