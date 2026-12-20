@@ -196,7 +196,7 @@ else {
     <div class="pd${G.length ? " hasgal" : ""}">
       <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
       ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>
-      <div class="perks gperks"><div><i>🚚</i><p><b>Frete grátis</b><span>Pelos Correios, com código de rastreio.</span></p></div><div><i>💳</i><p><b>Pix ou cartão</b><span>Pix com QR Code ou cartão parcelado.</span></p></div><div><i>🛡️</i><p><b>Garantia de 90 dias</b><span>Contra defeito de fabricação.</span></p></div></div>` : ""}</div>
+      <div class="perks gperks"><div><i>🚚</i><p><b>Frete grátis</b><span>Pelos Correios, com código de rastreio.</span></p></div><div><i>💳</i><p><b>Pix ou cartão</b><span>Pix com QR Code ou cartão parcelado.</span></p></div><div><i>🛡️</i><p><b>Garantia de 90 dias</b><span>Contra defeito de fabricação. Você também tem 7 dias para desistir da compra. <a href="/trocas" style="color:var(--ice)">Ver trocas</a></span></p></div></div>` : ""}</div>
       <div class="info">
         ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
         <h1>${esc(name)}</h1>
@@ -211,6 +211,7 @@ else {
         <div class="perks">
           <div><i>🚚</i><p><b>Frete grátis pelos Correios</b><span>Você recebe o código de rastreio e acompanha o pedido no site.</span></p></div>
           <div><i>💳</i><p><b>Pix ou cartão</b><span>Pague por Pix (QR Code) ou cartão de crédito parcelado, em ambiente seguro.</span></p></div>
+          <div><i>🛡️</i><p><b>Garantia e 7 dias para desistir</b><span>90 dias contra defeito e devolução em até 7 dias após receber. <a href="/trocas" style="color:var(--ice)">Ver trocas</a></span></p></div>
         </div>
       </div>
     </div>
