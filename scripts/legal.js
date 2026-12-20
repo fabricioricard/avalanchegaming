@@ -53,8 +53,10 @@ module.exports = function (cfg) {
 <p>Pelo tempo necessário para a compra, o suporte e as obrigações legais. Você pode pedir a exclusão da conta.</p>
 <h2>Seus direitos</h2>
 <p>Você pode pedir acesso, correção, portabilidade, anonimização ou exclusão dos seus dados, e revogar o consentimento para e-mails de marketing a qualquer momento. Fale com a gente: ${contato}</p>
-<h2>Cookies</h2>
-<p>Usamos um cookie de sessão para manter você logado e armazenamento local do navegador para o carrinho. Ferramentas de estatística, se ativadas, podem usar cookies próprios. Você pode bloquear cookies nas configurações do navegador.</p>
+<h2 id="cookies">Cookies</h2>
+<p><b>Essenciais:</b> usamos um cookie de sessão para manter você logado e o armazenamento local do navegador para o carrinho e para lembrar a sua escolha sobre cookies. Sem eles o site não funciona direito.</p>
+<p><b>Estatística (só com a sua permissão):</b> se você clicar em "Aceitar" no aviso, usamos o Google Analytics, que grava cookies para medir quantas pessoas visitam o site e quais páginas acessam, sem identificar você pelo nome. Se escolher "Só essenciais", o Google Analytics não é carregado. Para mudar a escolha, apague os dados do site no navegador e o aviso volta a aparecer.</p>
+<p>Você também pode bloquear cookies nas configurações do navegador.</p>
 <p class="upd">Última atualização: dezembro de 2026.</p>`
     },
     "trocas": {
