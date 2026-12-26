@@ -28,7 +28,7 @@ const MENU = [
   ["/campeonatos", "Campeonatos"]
 ];
 const navBlock = `<div class="menu">\n` + MENU.map(([h, t]) => `      <a class="l" href="${h}">${t}</a>`).join("\n") + `\n    </div>`;
-const footBlock = `<ul>` + MENU.map(([h, t]) => `<li><a href="${h}">${h === "/conta" ? "Minha conta" : t}</a></li>`).join("") + `</ul>`;
+const footBlock = `<ul><li><a href="/regatas">Regatas</a></li><li><a href="/mousepads">Mousepads</a></li>` + MENU.map(([h, t]) => `<li><a href="${h}">${h === "/conta" ? "Minha conta" : t}</a></li>`).join("") + `</ul>`;
 
 const mailto = cfg.email ? `<li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li>` : "";
 const wa = cfg.whatsapp ? `<li><a href="https://wa.me/${("55"+String(cfg.whatsapp).replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/,""))}" target="_blank" rel="noopener">WhatsApp ${esc(cfg.whatsapp)}</a></li>` : "";
@@ -36,7 +36,7 @@ const footer = `<footer>
   <div class="fgrid">
     <div>
       <img class="flogo" src="/logo.svg" alt="${esc(cfg.name)}" width="203" height="58">
-      <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
+      <p style="margin-top:14px;max-width:340px">Regatas e mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
@@ -107,11 +107,11 @@ const website = { "@context": "https://schema.org", "@type": "WebSite", name: cf
 function productLd(p) {
   return {
     "@context": "https://schema.org", "@type": "Product",
-    name: "Mousepad " + p.name, description: p.short, sku: "AVL-" + p.id.toUpperCase(),
+    name: p.title || ("Mousepad " + p.name), description: p.short, sku: "AVL-" + p.id.toUpperCase(),
     image: (p.gallery || []).filter(g => !g.ill && !g.art).map(g => abs(g.src)).concat([abs(p.webp || p.img)]), brand: { "@type": "Brand", name: cfg.name },
     offers: {
       "@type": "Offer", url: abs("/produto/" + p.id), priceCurrency: "BRL", price: Number(CATALOG.price).toFixed(2),
-      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition",
+      availability: (p.sizes ? Object.values(p.sizeStock || {}).some(v => v > 0) : p.stock > 0) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: cfg.name },
       shippingDetails: {
         "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "BRL" },
@@ -135,13 +135,17 @@ function productLd(p) {
 /* ---------- páginas ---------- */
 const PAGES = {
   "index.html": {
-    path: "/", title: "Avalanche Gaming | Mousepads e Camisas Gamer",
-    description: "Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix ou cartão.",
+    path: "/", title: "Avalanche Gaming | Regatas e Mousepads Gamer",
+    description: "Regatas e mousepads gamer da Avalanche Gaming: Regata Dragão de Fogo, Lobo de Gelo e Dragão de Gelo por R$ 99, com frete grátis pelos Correios e pagamento por Pix ou cartão.",
     jsonld: [organization, website]
   },
   "produtos.html": {
     path: "/produtos", title: "Produtos | Avalanche Gaming",
     description: "Veja todos os produtos da Avalanche Gaming: mousepads gamer com arte exclusiva e borda costurada, frete grátis e pagamento por Pix ou cartão."
+  },
+  "regatas.html": {
+    path: "/regatas", title: "Regatas gamer | Avalanche Gaming",
+    description: "Veja as regatas gamer da Avalanche Gaming, com arte exclusiva. R$ 99 com frete grátis e pagamento por Pix ou cartão."
   },
   "mousepads.html": {
     path: "/mousepads", title: "Mousepads gamer | Avalanche Gaming",
@@ -154,7 +158,7 @@ const PAGES = {
   },
   "atendimento.html": {
     path: "/atendimento", title: "Atendimento ao cliente | Avalanche Gaming",
-    description: "Tire dúvidas sobre pedidos, frete, pagamento por Pix ou cartão e garantia dos mousepads Avalanche Gaming. Fale com a gente pelo chat."
+    description: "Tire dúvidas sobre pedidos, frete, pagamento por Pix ou cartão e garantia das regatas e mousepads Avalanche Gaming. Fale com a gente pelo chat."
   },
   "conta.html": {
     path: "/conta", title: "Minha conta | Avalanche Gaming", noindex: true,
@@ -228,7 +232,7 @@ const dir = path.join(root, "produto");
 fs.mkdirSync(dir, { recursive: true });
 for (const f of fs.readdirSync(dir)) if (f.endsWith(".html")) fs.unlinkSync(path.join(dir, f));   // remove os de produtos que saíram do catálogo
 for (const p of CATALOG.items) {
-  const name = "Mousepad " + p.name;
+  const name = p.title || ("Mousepad " + p.name);
   const page = {
     path: "/produto/" + p.id, title: `${name} | Avalanche Gaming`,
     description: `${p.short} ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(CATALOG.price)} com frete grátis e pagamento por Pix ou cartão.`,
@@ -247,20 +251,29 @@ for (const p of CATALOG.items) {
 {
   const cols = ["id", "title", "description", "link", "image_link", "additional_image_link", "availability", "price", "brand", "condition", "identifier_exists", "shipping", "product_type"];
   const clean = v => String(v == null ? "" : v).replace(/[\t\r\n]+/g, " ").trim();
-  const rows = CATALOG.items.map(p => {
+  const cols2 = cols.concat(["item_group_id", "color", "size", "gender", "age_group", "google_product_category"]);
+  const rows = [];
+  for (const p of CATALOG.items) {
     const real = (p.gallery || []).filter(x => !x.ill && !x.art).map(x => abs(x.src));
     const imgs = (real.length ? real : [abs(p.webp || p.img)]);
-    return [p.id, "Mousepad Gamer " + p.name + " 80x40 cm | " + cfg.name, [p.short].concat(p.long || []).join(" ") + " Tamanho 80 x 40 cm, borda costurada, base antiderrapante.",
-      abs("/produto/" + p.id), imgs[0], imgs.slice(1, 5).join(","), (p.stock > 0 ? "in_stock" : "out_of_stock"), CATALOG.price.toFixed(2) + " BRL", cfg.name, "new", "no",
-      "BR::Correios:0.00 BRL", "Mousepads"].map(clean).join("\t");
-  });
-  write("feed.txt", cols.join("\t") + "\n" + rows.join("\n") + "\n");
+    const price = CATALOG.price.toFixed(2) + " BRL", ship = "BR::Correios:0.00 BRL";
+    if (p.sizes) {                                   // roupa: uma linha por tamanho
+      const gal = (p.gallery || []).map(x => abs(x.src));
+      for (const z of p.sizes)
+        rows.push([p.id + "-" + z, p.title + " " + p.name + " | " + z, [p.short].concat(p.long || []).join(" ") + " Tamanho " + z + ".", abs("/produto/" + p.id), abs(p.webp || p.img), gal.slice(0, 4).join(","),
+          ((p.sizeStock || {})[z] > 0 ? "in_stock" : "out_of_stock"), price, cfg.name, "new", "no", ship, "Regatas", p.id, "Preto", z, "unisex", "adult", "Apparel & Accessories > Clothing > Shirts & Tops"].map(clean).join("\t"));
+    } else {
+      rows.push([p.id, "Mousepad Gamer " + p.name + " 80x40 cm | " + cfg.name, [p.short].concat(p.long || []).join(" ") + " Tamanho 80 x 40 cm, borda costurada, base antiderrapante.",
+        abs("/produto/" + p.id), imgs[0], imgs.slice(1, 5).join(","), (p.stock > 0 ? "in_stock" : "out_of_stock"), price, cfg.name, "new", "no", ship, "Mousepads", "", "", "", "", "", "Electronics > Electronics Accessories > Computer Accessories > Mouse Pads"].map(clean).join("\t"));
+    }
+  }
+  write("feed.txt", cols2.join("\t") + "\n" + rows.join("\n") + "\n");
   console.log("ok  feed.txt (" + rows.length + " produtos)");
 }
 
 /* sitemap e robots */
 const today = new Date().toISOString().slice(0, 10);
-const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ["/mousepads", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonatos", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
+const urls = [["/", "1.0", "weekly"], ["/produtos", "0.9", "weekly"], ["/mousepads", "0.9", "weekly"], ["/regatas", "0.9", "weekly"], ...CATALOG.items.map(p => ["/produto/" + p.id, "0.8", "monthly"]), ["/campeonatos", "0.7", "weekly"], ["/atendimento", "0.5", "monthly"], ...Object.keys(LEGAL).map(k => ["/" + k, "0.3", "yearly"])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, pr, fr]) => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod><changefreq>${fr}</changefreq><priority>${pr}</priority></url>`).join("\n") + `\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /campeonato-admin\nDisallow: /atendimento-admin\nDisallow: /newsletter-admin\nDisallow: /conta

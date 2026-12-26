@@ -35,7 +35,7 @@ function starsHtml(avg){ const p = Math.max(0, Math.min(100, Math.round(Number(a
 /* <picture> com WebP e PNG de reserva, com width/height reais (evita pulo de layout) */
 function picHtml(p, o){
   o = o || {};
-  const alt = o.alt == null ? "Mousepad " + p.name : o.alt;
+  const alt = o.alt == null ? (p.title || "Mousepad " + p.name) : o.alt;
   const w = p.w || 1376, h = p.h || 768;
   return `<picture>${p.webp ? `<source type="image/webp" srcset="${esc(p.webp)}">` : ""}<img src="${esc(p.img)}" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'}${o.cls ? ` class="${o.cls}"` : ""}></picture>`;
 }

@@ -89,11 +89,13 @@ module.exports = async (req, res) => {
     if (req.method === "POST" && (req.body || {}).action === "stock") {
       const { product, qty } = req.body;
       const n = Number(qty);
-      if (!S.PRODUCTS[product] || !Number.isInteger(n) || n < 0) return res.status(400).json({ error: "Estoque inválido" });
-      const before = Number((await S.getStock())[product]) || 0;
-      await S.setStock(product, n);
+      const k = S.parseSku(product);   // "dragao" ou "regata:M"
+      if (!k || !Number.isInteger(n) || n < 0) return res.status(400).json({ error: "Estoque inválido" });
+      const sumOf = st => Object.entries(st).filter(([sk]) => sk === k.id || sk.startsWith(k.id + ":")).reduce((t, [, v]) => t + (Number(v) || 0), 0);
+      const before = sumOf(await S.getStock());
+      await S.setStock(k.sku, n);
       let notified = 0;
-      if (before === 0 && n > 0) notified = await P.waitNotify(product, S.siteUrl(req));
+      if (before === 0 && sumOf(await S.getStock()) > 0) notified = await P.waitNotify(k.id, S.siteUrl(req));
       return res.status(200).json({ stock: await S.getStock(), notified });
     }
 

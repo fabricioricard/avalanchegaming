@@ -79,15 +79,16 @@ function loginView(msg){
   };
 }
 
-const PNAMES = {lobo:"Lobo de Gelo", dragao:"Dragão de Gelo"};
+const PNAMES = {lobo:"Mousepad Lobo de Gelo", dragao:"Mousepad Dragão de Gelo", regata:"Regata Dragão de Fogo"};
+const pname = id => { const [b,t] = String(id).split(":"); return (PNAMES[b]||b) + (t?" · "+t:""); };
 function drawStock(st){
   const box = $("#stock"); if(!box || box.contains(document.activeElement)) return;
   box.innerHTML = `<div class="top"><span class="id">Estoque</span><span class="muted">cada pedido reserva as unidades; cancelar devolve</span></div>
-    <div class="act" style="gap:18px">${Object.keys(st).map(id=>`<label style="display:flex;align-items:center;gap:8px">${esc(PNAMES[id]||id)}
+    <div class="act" style="gap:18px">${Object.keys(st).map(id=>`<label style="display:flex;align-items:center;gap:8px">${esc(pname(id))}
       <input type="number" min="0" max="9999" step="1" id="st-${esc(id)}" value="${Number(st[id])}" style="width:84px">
       <button class="btn ghost" data-st="${esc(id)}">Salvar</button></label>`).join("")}</div>`;
   box.querySelectorAll("[data-st]").forEach(b=>b.onclick=async()=>{
-    const id=b.dataset.st, v=Number($("#st-"+id).value);
+    const id=b.dataset.st, v=Number(document.getElementById("st-"+id).value);
     if(!Number.isInteger(v)||v<0) return alert("Digite um número inteiro, 0 ou mais.");
     try{ const d=await api("POST",{action:"stock",product:id,qty:v}); toast(d.notified?("Estoque salvo. "+d.notified+" pessoa(s) da lista de espera avisada(s)"):"Estoque salvo"); box.contains(document.activeElement)&&document.activeElement.blur(); drawStock(d.stock); }catch(err){ alert(err.message); }
   });
@@ -95,7 +96,7 @@ function drawStock(st){
 async function drawPromo(){
   const box = $("#promo"); if(!box || box.contains(document.activeElement)) return;
   let d; try{ d = await api("GET",null,"?coupons=1"); }catch(_){ return; }
-  const wait = Object.keys(d.wait||{}).map(id=>`${esc(PNAMES[id]||id)}: <b>${d.wait[id]}</b>`).join(" · ");
+  const wait = Object.keys(d.wait||{}).map(id=>`${esc(pname(id))}: <b>${d.wait[id]}</b>`).join(" · ");
   box.innerHTML = `<div class="top"><span class="id">Cupons</span><span class="muted">Lista de espera: ${wait||"–"} (avisados quando o estoque sai de 0)</span></div>
     <div style="margin-top:10px">${(d.coupons||[]).map(c=>`<div class="act" style="margin:6px 0"><b>${esc(c.code)}</b>
       <span class="muted">${c.type==="pct"?c.value+"%":"R$ "+c.value} · usado ${c.used}${c.max?"/"+c.max:""}${c.once?" · 1 por cliente":""}${c.min?" · mín. R$ "+c.min:""}${c.active?"":" · desativado"}</span>

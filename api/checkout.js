@@ -59,14 +59,15 @@ module.exports = async (req, res) => {
     /* itens */
     const merged = {};
     for (const it of Array.isArray(b.items) ? b.items : []) {
-      if (!S.PRODUCTS[it.id]) return fail(res, 400, "Produto inválido.");
+      const k = S.parseSku(it.id);                      // it.id = "dragao" ou "regata:M" (produto:tamanho)
+      if (!k) return fail(res, 400, "Produto inválido.");
       const q = Number(it.qty);
       if (!Number.isInteger(q) || q < 1 || q > 10) return fail(res, 400, "Quantidade inválida.");
-      merged[it.id] = (merged[it.id] || 0) + q;
+      merged[k.sku] = (merged[k.sku] || 0) + q;
     }
-    const items = Object.keys(merged).map(id => ({
-      id, name: S.PRODUCTS[id].name, qty: merged[id], price: S.PRODUCTS[id].price
-    }));
+    const items = Object.keys(merged).map(sku => { const k = S.parseSku(sku); return {
+      id: k.id, ...(k.size ? { size: k.size } : {}), name: k.name, qty: merged[sku], price: k.p.price
+    }; });
     const totalQty = items.reduce((a, i) => a + i.qty, 0);
     if (!items.length || totalQty > 20) return fail(res, 400, "Carrinho inválido.");
 
@@ -127,8 +128,8 @@ module.exports = async (req, res) => {
     let r = await S.takeStock(merged);
     if (!r.ok) { await S.expireStale(); r = await S.takeStock(merged); }
     if (!r.ok) {
-      const nm = S.PRODUCTS[r.id].name;
-      return res.status(409).json({ error: r.left > 0 ? `Só temos ${r.left} unidade(s) do ${nm}.` : `O ${nm} está esgotado.`, stock: await S.getStock() });
+      const nm = S.parseSku(r.id).name;
+      return res.status(409).json({ error: r.left > 0 ? `Só temos ${r.left} unidade(s): ${nm}.` : `Esgotado: ${nm}.`, stock: await S.getStock() });
     }
     order.stockHeld = true;
     if (couponInfo) {

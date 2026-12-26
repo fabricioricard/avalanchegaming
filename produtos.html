@@ -102,12 +102,12 @@ var v=get();if(v==="1")load();else if(v!=="0")document.addEventListener("DOMCont
   <div class="fgrid">
     <div>
       <img class="flogo" src="/logo.svg" alt="Avalanche Gaming" width="203" height="58">
-      <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
+      <p style="margin-top:14px;max-width:340px">Regatas e mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
       <!--foot:start-->
-<ul><li><a href="/produtos">Produtos</a></li><li><a href="/conta">Minha conta</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/campeonatos">Campeonatos</a></li></ul>
+<ul><li><a href="/regatas">Regatas</a></li><li><a href="/mousepads">Mousepads</a></li><li><a href="/produtos">Produtos</a></li><li><a href="/conta">Minha conta</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/campeonatos">Campeonatos</a></li></ul>
 <!--foot:end-->
     </div>
     <div>
@@ -136,18 +136,18 @@ const list = CATALOG.items;
 $("#found").textContent = "Exibindo " + list.length + (list.length === 1 ? " resultado" : " resultados");
 $("#cards").innerHTML = list.map((p, i) => `
   <article class="card">
-    <a class="pic" href="/produto/${esc(p.id)}" aria-label="Ver ${esc(p.name)}">
+    <a class="pic" href="/produto/${esc(p.id)}" aria-label="Ver ${esc(p.title || p.name)}">
       ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
       ${picHtml(p, {eager: i < 2})}
     </a>
     <div class="body">
-      <h2><a href="/produto/${esc(p.id)}">Mousepad ${esc(p.name)}</a></h2>
+      <h2><a href="/produto/${esc(p.id)}">${esc(p.title || ("Mousepad " + p.name))}</a></h2>
       <div class="rate" data-rate="${esc(p.id)}" hidden></div>
       <p class="sd">${esc(p.short)}</p>
       <div class="pr"><b>${brl(CATALOG.price)}</b><small>Pix ou cartão · Frete grátis</small><em>Envio pelos Correios</em></div>
       <div class="row">
         <a class="btn ghost" href="/produto/${esc(p.id)}">Ver detalhes</a>
-        <button class="btn" data-add="${esc(p.id)}">Comprar</button>
+        ${p.sizes ? `<a class="btn" data-sized="${esc(p.id)}" href="/produto/${esc(p.id)}">Escolher tamanho</a>` : `<button class="btn" data-add="${esc(p.id)}">Comprar</button>`}
       </div>
     </div>
   </article>`).join("");
@@ -159,11 +159,12 @@ fetch("/api/reviews?summary=1", {cache:"no-store"}).then(r => r.ok ? r.json() : 
 }).catch(() => {});
 loadStock().then(st => {
   if(!st) return;
-  document.querySelectorAll("[data-add]").forEach(b => {
-    const n = st[b.dataset.add]; if(n == null) return;
+  document.querySelectorAll("[data-add],[data-sized]").forEach(b => {
+    const pid = b.dataset.add || b.dataset.sized, it = CATALOG.items.find(x => x.id === pid);
+    const n = it && it.sizes ? it.sizes.reduce((t, z) => t + (Number(st[pid + ":" + z]) || 0), 0) : st[pid]; if(n == null) return;
     const card = b.closest(".card");
     if(n <= 0){
-      b.disabled = true; b.textContent = "Esgotado";
+      if(b.tagName === "BUTTON") b.disabled = true; b.textContent = "Esgotado";
       const pic = card.querySelector(".pic"), t = pic.querySelector(".tag");
       if(t) t.textContent = "Esgotado"; else pic.insertAdjacentHTML("afterbegin", '<span class="tag">Esgotado</span>');
       card.style.opacity = ".78";

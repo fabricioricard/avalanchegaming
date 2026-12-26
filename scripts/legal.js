@@ -75,7 +75,7 @@ module.exports = function (cfg) {
 <h2>Cancelamento antes do envio</h2>
 <p>Se o pedido ainda não foi enviado, você pode cancelar pelo <a href="/atendimento">atendimento</a>, sem precisar devolver nada. Devolvemos o valor pago, pelo mesmo meio de pagamento. Pedidos que não forem pagos em até 24 horas são cancelados automaticamente, e nada é cobrado.</p>
 <h2>Produto com defeito (garantia de 90 dias)</h2>
-<p>Se o mousepad chegar com defeito de fabricação ou apresentar problema em até 90 dias do recebimento, fale com a gente. Trocamos o produto ou devolvemos o valor, sem custo de envio para você.</p>
+<p>Se o produto chegar com defeito de fabricação ou apresentar problema em até 90 dias do recebimento, fale com a gente. Trocamos o produto ou devolvemos o valor, sem custo de envio para você.</p>
 <h2>Quanto devolvemos</h2>
 <p>Devolvemos o <b>valor que você realmente pagou</b>, já com o desconto de cupom, se houver, e sem descontar nada pelo frete (que é grátis).</p>
 <h2>Como pedir</h2>
@@ -103,7 +103,7 @@ module.exports = function (cfg) {
 <h2>Como acompanhar</h2>
 <p>Quando o pedido for postado, o código de rastreio aparece na página do pedido em <a href="/conta">Minha conta</a> e chega por e-mail.</p>
 <h2>Como é feito o mousepad</h2>
-<p>Cada mousepad é produzido em pequenas quantidades, com a arte da coleção Avalanche impressa em tecido e acabamento com borda costurada. Por isso o estoque é limitado e pode esgotar. Use “Avise-me quando voltar” na página do produto para ser avisado.</p>
+<p>Cada produto é feito em pequenas quantidades, com a arte da coleção Avalanche. Por isso o estoque é limitado e pode esgotar. Use “Avise-me quando voltar” na página do produto para ser avisado.</p>
 <h2>Endereço errado ou ausente</h2>
 <p>Confira o endereço antes de pagar. Se errar, fale com a gente <b>antes do envio</b> pelo <a href="/atendimento">chat</a>. Se os Correios não conseguirem entregar, o produto volta para a loja e combinamos um novo envio.</p>
 <p class="upd">Última atualização: dezembro de 2026.</p>`

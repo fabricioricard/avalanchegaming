@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030814">
 <!--seo:start-->
-<title>Avalanche Gaming | Mousepads e Camisas Gamer</title>
-<meta name="description" content="Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix ou cartão.">
+<title>Avalanche Gaming | Regatas e Mousepads Gamer</title>
+<meta name="description" content="Regatas e mousepads gamer da Avalanche Gaming: Regata Dragão de Fogo, Lobo de Gelo e Dragão de Gelo por R$ 99, com frete grátis pelos Correios e pagamento por Pix ou cartão.">
 <link rel="canonical" href="https://avalanchegaming.com.br/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:site_name" content="Avalanche Gaming">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Avalanche Gaming | Mousepads e Camisas Gamer">
-<meta property="og:description" content="Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix ou cartão.">
+<meta property="og:title" content="Avalanche Gaming | Regatas e Mousepads Gamer">
+<meta property="og:description" content="Regatas e mousepads gamer da Avalanche Gaming: Regata Dragão de Fogo, Lobo de Gelo e Dragão de Gelo por R$ 99, com frete grátis pelos Correios e pagamento por Pix ou cartão.">
 <meta property="og:url" content="https://avalanchegaming.com.br/">
 <meta property="og:image" content="https://avalanchegaming.com.br/images/og-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 <meta property="og:image:alt" content="Avalanche Gaming">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@avalanchegbr">
-<meta name="twitter:title" content="Avalanche Gaming | Mousepads e Camisas Gamer">
-<meta name="twitter:description" content="Mousepads gamer da coleção Avalanche: Lobo de Gelo e Dragão de Gelo por R$ 99, com borda costurada, frete grátis pelos Correios e pagamento por Pix ou cartão.">
+<meta name="twitter:title" content="Avalanche Gaming | Regatas e Mousepads Gamer">
+<meta name="twitter:description" content="Regatas e mousepads gamer da Avalanche Gaming: Regata Dragão de Fogo, Lobo de Gelo e Dragão de Gelo por R$ 99, com frete grátis pelos Correios e pagamento por Pix ou cartão.">
 <meta name="twitter:image" content="https://avalanchegaming.com.br/images/og-default.jpg">
 <meta name="twitter:image:alt" content="Avalanche Gaming">
 <meta name="google-site-verification" content="G6pCyHyZ3mb3He-FuhxkU7WBdyDRQAqtt2zTUDgPJSM">
@@ -110,11 +110,15 @@ nav a.l:hover{color:var(--ice)}
 .stats{display:flex;gap:44px;margin-top:46px;flex-wrap:wrap}
 .stats b{display:block;font-size:2.3rem;font-weight:700;color:#fff;line-height:1}
 .stats span{color:var(--muted);font-size:.85rem}
-.art{position:relative;min-height:450px}
+.art{position:relative;min-height:560px}
+.art .rg{position:absolute;top:0;left:50%;width:92%;translate:-50% 0;z-index:2;animation:float 7s ease-in-out infinite}
+.art .rg img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px #000b)}
+.art .tagc{position:absolute;top:8%;left:0;z-index:4;display:flex;flex-direction:column;gap:6px;background:#06142acc;backdrop-filter:blur(6px);border:1px solid #2b8cff88;border-radius:12px;padding:10px 14px;color:#fff;font-size:.82rem;line-height:1.2}
+.art .tagc em{font-style:normal;color:#ffc857}.art .tagc span{align-self:flex-start;background:#0b2a4d;border:1px solid #7fdcff55;border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--ice)}
 .art .halo{width:640px;height:640px;left:50%;top:50%;transform:translate(-50%,-50%)}
 .art .fw{position:absolute}
-.art .fw.a{top:0;left:0;width:84%;transform:rotate(-4deg);animation:float 7s ease-in-out infinite}
-.art .fw.b{bottom:0;right:0;width:68%;transform:rotate(3deg);animation:float 8s ease-in-out -3s infinite}
+.art .fw.a{bottom:0;left:-3%;width:50%;transform:rotate(-8deg);z-index:3;animation:float 8s ease-in-out -2s infinite}
+.art .fw.b{bottom:-2%;right:-3%;width:50%;transform:rotate(6deg);z-index:3;animation:float 8s ease-in-out -3s infinite}
 @keyframes float{50%{translate:0 -12px}}
 
 /* faixa de confiança */
@@ -142,6 +146,11 @@ section{padding:90px 6vw}
 .ptxt .kicker{color:var(--ice);letter-spacing:.32em;font-size:.85rem;font-weight:500}
 .ptxt h3{font-size:clamp(2.3rem,4.6vw,3.5rem);color:#fff;line-height:1;margin:10px 0 14px;font-weight:700}
 .ptxt p{color:var(--muted);max-width:480px;margin-bottom:18px}
+.sizes{margin:-8px 0 22px}.sizes>b{display:block;font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.sz{display:flex;gap:10px;flex-wrap:wrap}.sz button{min-width:54px;height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#071a33;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;transition:border-color .2s,background .2s}
+.sz button:hover{border-color:#2b8cff88}.sz button.on{border-color:var(--ice);background:linear-gradient(135deg,#0b2a4d,#071a33);color:var(--ice)}
+.sz button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}.sz button:focus,.sz button:active{outline:none;box-shadow:none}
+.szmsg{margin-top:8px;color:#ffb3b3;font-size:.88rem;min-height:1.1em}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .tags span{font-size:.78rem;color:var(--ice);border:1px solid #7fdcff44;background:#7fdcff12;padding:4px 14px;border-radius:999px}
 .buy{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
@@ -187,7 +196,7 @@ footer a:hover{color:var(--ice)}
   .hero{padding-top:50px;gap:40px}
   .prod{gap:30px}
   .prod.rev .fw{order:0}
-  .art{min-height:340px}
+  .art{min-height:400px}.art .tagc{top:2%}
   .fgrid{grid-template-columns:1fr}
   section{padding:64px 6vw}
 }
@@ -292,22 +301,25 @@ footer a:hover{color:var(--ice)}
   <div class="hero">
     <div class="halo" style="width:720px;height:720px;left:-260px;top:-140px"></div>
     <div>
+      <span class="pill">Nova coleção: Regatas &amp; Mousepads</span>
       <h1>Domine o gelo.<br><em>Domine o jogo.</em></h1>
-      <p class="lead">Mousepads gamer com arte exclusiva e borda costurada. Escolha o seu guardião do gelo e pague na hora com Pix ou cartão.</p>
+      <p class="lead">Regatas e mousepads gamer com arte exclusiva. Escolha o seu guardião e pague na hora com Pix ou cartão.</p>
       <div class="cta">
-        <a class="btn go" href="/mousepads">Ver mousepads</a>
-        <a class="btn ghost" href="#como">Como comprar</a>
+        <a class="btn go" href="/regatas">Ver regatas</a>
+        <a class="btn ghost" href="/mousepads">Ver mousepads</a>
       </div>
       <div class="stats">
-        <div><b>R$ 99</b><span>Qualquer modelo</span></div>
+        <div><b>R$ 99</b><span>Regatas e mousepads</span></div>
         <div><b>Grátis</b><span>Frete via Correios</span></div>
         <div><b>Pix · Cartão</b><span>Pagamento rápido</span></div>
       </div>
     </div>
     <div class="art">
       <div class="halo"></div>
-      <div class="fw a"><span class="frame"><span class="in"><picture><source type="image/webp" srcset="/images/lobo.webp"><img src="/images/lobo.png" alt="Mousepad Lobo de Gelo" width="1376" height="768" fetchpriority="high" decoding="async" onerror="this.style.display='none'"></picture></span></span></div>
+      <picture class="rg"><source type="image/webp" srcset="/images/regata-recorte.webp"><img src="/images/regata-recorte.webp" alt="Camisa Regata Gamer Preta com o Dragão de Fogo, frente e costas" width="900" height="655" fetchpriority="high" decoding="async"></picture>
+      <div class="fw a"><span class="frame"><span class="in"><picture><source type="image/webp" srcset="/images/lobo.webp"><img src="/images/lobo.png" alt="Mousepad Lobo de Gelo" width="1376" height="768" decoding="async" onerror="this.style.display='none'"></picture></span></span></div>
       <div class="fw b"><span class="frame"><span class="in"><picture><source type="image/webp" srcset="/images/dragao.webp"><img src="/images/dragao.png" alt="Mousepad Dragão de Gelo" width="1376" height="768" decoding="async" onerror="this.style.display='none'"></picture></span></span></div>
+      <a class="tagc" href="/produto/regata"><b>Regata Dragão de Fogo · <em>Lançamento</em></b><span>R$ 99,00</span></a>
     </div>
   </div>
 
@@ -316,7 +328,7 @@ footer a:hover{color:var(--ice)}
   </div></div>
 
   <section id="produtos">
-    <div class="head"><div class="kicker">Coleção</div><h2>Escolha seu mousepad</h2><p>Duas artes, um preço. Clique na imagem para ampliar.</p></div>
+    <div class="head"><div class="kicker">Coleção</div><h2>Escolha seu produto</h2><p>Regatas e mousepads, tudo a R$ 99. Clique na imagem para ampliar.</p></div>
     <div class="prods" id="grid"></div>
   </section>
 
@@ -344,7 +356,7 @@ footer a:hover{color:var(--ice)}
     <div class="head"><div class="kicker">Ajuda</div><h2>Dúvidas frequentes</h2></div>
     <div class="faq">
       <details><summary>Como funciona o pagamento?</summary><p>Você escolhe entre <b>Pix</b> e <b>cartão de crédito</b>. No Pix, o site gera um QR Code com o valor exato; depois de pagar, clique em "Já paguei" e nós conferimos o pagamento. No cartão, você paga em página segura do Mercado Pago (aceitamos Visa, Mastercard, Elo, Hipercard e Amex, com parcelamento) e a confirmação é automática. Você acompanha tudo em "Meu pedido", da confirmação até o código de rastreio.</p></details>
-      <details><summary>Como funciona a garantia?</summary><p>Os mousepads têm garantia legal de 90 dias contra defeitos de fabricação, contada a partir do recebimento (Código de Defesa do Consumidor). Se o produto chegar com defeito, fale com a gente pelo chat de atendimento com o número do pedido e fotos. Também vale o direito de arrependimento: até 7 dias após o recebimento você pode desistir da compra. Não cobre mau uso nem desgaste normal.</p></details>
+      <details><summary>Como funciona a garantia?</summary><p>Os produtos têm garantia legal de 90 dias contra defeitos de fabricação, contada a partir do recebimento (Código de Defesa do Consumidor). Se o produto chegar com defeito, fale com a gente pelo chat de atendimento com o número do pedido e fotos. Também vale o direito de arrependimento: até 7 dias após o recebimento você pode desistir da compra. Não cobre mau uso nem desgaste normal.</p></details>
       <details><summary>Qual o prazo e o valor do frete?</summary><p id="faqFrete">Frete grátis via Correios para todo o Brasil. Postagem até 3 dias úteis após a confirmação do pagamento e entrega de 3 a 12 dias úteis, conforme a região (veja <a href="/entrega" style="color:var(--ice)">Entrega e prazos</a>). Quando o pedido for enviado, o código de rastreio aparece na página do seu pedido e chega no seu e-mail.</p></details>
     </div>
   </section>
@@ -354,12 +366,12 @@ footer a:hover{color:var(--ice)}
   <div class="fgrid">
     <div>
       <img class="flogo" src="/logo.svg" alt="Avalanche Gaming" width="203" height="58">
-      <p style="margin-top:14px;max-width:340px">Mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
+      <p style="margin-top:14px;max-width:340px">Regatas e mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
       <!--foot:start-->
-<ul><li><a href="/produtos">Produtos</a></li><li><a href="/conta">Minha conta</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/campeonatos">Campeonatos</a></li></ul>
+<ul><li><a href="/regatas">Regatas</a></li><li><a href="/mousepads">Mousepads</a></li><li><a href="/produtos">Produtos</a></li><li><a href="/conta">Minha conta</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/campeonatos">Campeonatos</a></li></ul>
 <!--foot:end-->
     </div>
     <div>
@@ -477,6 +489,7 @@ const CONFIG = {
   frete:    0                      // 0 = grátis (loja cobre) | null = "a combinar pelo WhatsApp" | 15 = R$ 15,00 fixo
 };
 const PRODUCTS = [
+  { id:"regata", title:"Camisa Regata Gamer Preta", name:"Dragão de Fogo", badge:"Lançamento", sizes:["P","M","G"], kicker:"Regata", desc:"Regata preta com o Dragão de Fogo estampado na frente. Arte exclusiva da Avalanche.", tags:["Arte exclusiva","Dragão de Fogo","Tamanhos P, M e G"], img:"/images/regata.png", webp:"/images/regata.webp" },
   { id:"lobo",   name:"Lobo de Gelo",   badge:"", desc:"O predador do gelo em plena investida, com armadura de cristal e aurora boreal ao fundo.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/lobo.png", webp:"/images/lobo.webp" },
   { id:"dragao", name:"Dragão de Gelo", badge:"Lançamento",   desc:"Asas de cristal e sopro congelante sobre as montanhas geladas. Imponente do início ao fim.", tags:["Borda costurada","Arte exclusiva","Tema gelo"], img:"/images/dragao.png", webp:"/images/dragao.webp" }
 ];
@@ -492,16 +505,17 @@ $("#year").textContent = new Date().getFullYear();
 $("#grid").innerHTML = PRODUCTS.map((p,i)=>`
   <article class="prod ${i%2?"rev":""}">
     <div class="fw">
-      <span class="frame" data-zoom="${p.webp}" role="button" tabindex="0" aria-label="Ampliar imagem do Mousepad ${p.name}">
-        <span class="in"><picture><source type="image/webp" srcset="${p.webp}"><img src="${p.img}" alt="Mousepad ${p.name}" width="1376" height="768" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture></span>
+      <span class="frame" data-zoom="${p.webp}" role="button" tabindex="0" aria-label="Ampliar imagem: ${p.title||("Mousepad "+p.name)}">
+        <span class="in"><picture><source type="image/webp" srcset="${p.webp}"><img src="${p.img}" alt="${p.title||("Mousepad "+p.name)}" width="1376" height="768" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture></span>
         ${p.badge ? `<span class="badge" data-badge="${p.id}">${p.badge}</span>` : `<span class="badge" data-badge="${p.id}" hidden></span>`}
       </span>
     </div>
     <div class="ptxt">
-      <div class="kicker">Coleção Avalanche · ${String(i+1).padStart(2,"0")}</div>
-      <h3>${p.name}</h3>
+      <div class="kicker">${p.kicker||"Mousepad"} · ${String(i+1).padStart(2,"0")}</div>
+      <h3>${p.title||("Mousepad "+p.name)}</h3>
       <p>${p.desc}</p>
       <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      ${p.sizes ? `<div class="sizes"><b>Tamanho</b><div class="sz">${p.sizes.map(t=>`<button type="button" data-sz="${t}" data-p="${p.id}" aria-pressed="false">${t}</button>`).join("")}</div><div class="szmsg" data-szmsg="${p.id}" role="alert"></div></div>` : ""}
       <div class="buy">
         <div class="price">${brl(CONFIG.price)}<small>no Pix ou cartão · frete grátis</small></div>
         <a class="btn ghost" href="/produto/${p.id}">Ver detalhes</a>
@@ -522,11 +536,12 @@ function render(){
   $("#sub").textContent = brl(subTotal());
   $("#total").textContent = $("#total2").textContent = brl(grand());
   $("#items").innerHTML = ids.length ? ids.map(id=>{
-    const p = PRODUCTS.find(x=>x.id===id);
+    const [pid, sz] = id.split(":"), p = PRODUCTS.find(x=>x.id===pid);
+    if(!p) return "";
     return `<div class="item"><div class="th"><picture><source type="image/webp" srcset="${p.webp}"><img src="${p.img}" alt="" width="1376" height="768" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture></div>
-      <div class="n">${p.name}<small>${brl(CONFIG.price)}</small></div>
+      <div class="n">${p.title||p.name}<small>${sz?"Tamanho "+sz+" · ":""}${brl(CONFIG.price)}</small></div>
       <div class="qty"><button data-dec="${id}">−</button><b>${cart[id]}</b><button data-inc="${id}">+</button></div></div>`;
-  }).join("") : '<p class="empty">Seu carrinho está vazio.<br>Escolha um mousepad para começar.</p>';
+  }).join("") : '<p class="empty">Seu carrinho está vazio.<br>Escolha um produto para começar.</p>';
   $("#toCheckout").disabled = !ids.length;
 }
 function step(n){
@@ -538,13 +553,15 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"
 
 /* estoque (vem do servidor; se não carregar, o servidor confere no pedido) */
 let STOCK = null;
+const SEL = {};   // tamanho escolhido por produto
 const stockOf = id => (STOCK && STOCK[id] != null) ? STOCK[id] : Infinity;
 function applyStock(){
   if(!STOCK) return;
   for(const id in cart){ if(STOCK[id] != null && cart[id] > STOCK[id]){ if(STOCK[id] > 0) cart[id] = STOCK[id]; else delete cart[id]; } }
   try{localStorage.setItem("cart",JSON.stringify(cart));}catch(e){}
   PRODUCTS.forEach(p => {
-    const n = STOCK[p.id]; if(n == null) return;
+    const n = p.sizes ? p.sizes.reduce((t,z)=>t+(Number(STOCK[p.id+":"+z])||0),0) : STOCK[p.id]; if(n == null) return;
+    if(p.sizes) p.sizes.forEach(z => { const b = document.querySelector('[data-sz="'+z+'"][data-p="'+p.id+'"]'); if(b && (Number(STOCK[p.id+":"+z])||0) <= 0){ b.disabled = true; b.title = "Esgotado"; b.classList.remove("on"); if(SEL[p.id]===z) delete SEL[p.id]; } });
     const b = document.querySelector('[data-add="'+p.id+'"]'), bd = document.querySelector('[data-badge="'+p.id+'"]');
     if(n <= 0){ if(b){ b.disabled = true; b.textContent = "Esgotado"; } if(bd){ bd.textContent = "Esgotado"; bd.hidden = false; } }
     else if(n === 1 && bd){ bd.textContent = "Última unidade"; bd.hidden = false; }
@@ -554,9 +571,21 @@ function applyStock(){
 fetch("/api/checkout",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{ if(d&&typeof d==="object"){ STOCK=d; applyStock(); } }).catch(()=>{});
 
 document.addEventListener("click",e=>{
-  const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-zoom],[data-close]"); if(!t) return;
+  const t = e.target.closest("[data-add],[data-sz],[data-inc],[data-dec],[data-zoom],[data-close]"); if(!t) return;
+  if(t.dataset.sz){
+    if(t.disabled) return;
+    const pid=t.dataset.p; SEL[pid]=t.dataset.sz;
+    document.querySelectorAll('[data-sz][data-p="'+pid+'"]').forEach(b=>{ b.classList.toggle("on", b===t); b.setAttribute("aria-pressed", b===t); });
+    const m=document.querySelector('[data-szmsg="'+pid+'"]'); if(m) m.textContent="";
+    return;
+  }
   if(t.dataset.add){
-    const id=t.dataset.add;
+    let id=t.dataset.add;
+    const pr=PRODUCTS.find(x=>x.id===id);
+    if(pr && pr.sizes){
+      if(!SEL[id]){ const m=document.querySelector('[data-szmsg="'+id+'"]'); if(m) m.textContent="Escolha o tamanho."; return toast("Escolha o tamanho"); }
+      id = id+":"+SEL[id];
+    }
     if(stockOf(id)<1) return toast("Produto esgotado");
     if((cart[id]||0)>=stockOf(id)) return toast("Só temos "+stockOf(id)+" unidade(s) em estoque");
     cart[id]=(cart[id]||0)+1; save(); drawer(true);

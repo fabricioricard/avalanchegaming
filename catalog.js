@@ -41,6 +41,24 @@ const CATALOG = {
         "Arte exclusiva da coleção Avalanche, impressa no mousepad com borda costurada para um acabamento firme e durável."
       ],
       highlights: ["Tamanho extra grande, 80 x 40 cm: cabe teclado e mouse", "Superfície speed para movimentos rápidos e precisos", "Borda com costura reforçada, mais durabilidade", "Base emborrachada antiderrapante, o mousepad não sai do lugar", "Impressão digital nítida que não desbota com o uso", "Compatível com sensores ópticos", "Arte exclusiva da coleção Avalanche, em tons de azul", "Garantia de 90 dias"]
+    },
+    {
+      id: "regata", cat: "camisa", title: "Camisa Regata Gamer Preta", name: "Dragão de Fogo", badge: "Lançamento",
+      sizes: ["P", "M", "G"], sizeStock: { P: 1, M: 1, G: 1 }, stock: 3,
+      img: "/images/regata.png", webp: "/images/regata.webp", w: 1376, h: 768,
+      /* as imagens abaixo são ilustrações (mockup). Troque por fotos reais quando tiver e tire o "ill". */
+      gallery: [
+        { src: "/images/regata-frente-costas.webp", alt: "Camisa Regata Gamer Preta com arte do Dragão de Fogo, frente e costas", ill: true },
+        { src: "/images/regata-frente.webp", alt: "Frente da Camisa Regata Gamer Preta com o Dragão de Fogo", ill: true },
+        { src: "/images/regata-costas.webp", alt: "Costas lisas da Camisa Regata Gamer Preta", ill: true }
+      ],
+      short: "Regata preta com o Dragão de Fogo estampado na frente. Arte exclusiva da Avalanche.",
+      long: [
+        "O Dragão de Fogo sopra chamas sobre as rochas em brasa, estampado na frente de uma regata preta de visual gamer.",
+        "Arte exclusiva da Avalanche Gaming, com etiqueta da marca. As costas são lisas, para um visual limpo."
+      ],
+      highlights: ["Regata preta com arte exclusiva do Dragão de Fogo na frente", "Costas lisas", "Tamanhos P, M e G", "Frete grátis para todo o Brasil", "Garantia de 90 dias contra defeito de fabricação"],
+      specs: [["Produto", "Camisa Regata Gamer Preta"], ["Coleção", "Avalanche"], ["Arte", "Dragão de Fogo, exclusiva Avalanche"], ["Cor", "Preta"], ["Modelo", "Regata"], ["Tamanhos", "P, M e G"], ["Garantia", "90 dias"], ["Conteúdo da embalagem", "1 camisa regata"]]
     }
   ]
 };
