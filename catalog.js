@@ -52,13 +52,15 @@ const CATALOG = {
         { src: "/images/regata-frente.webp", alt: "Frente da Camisa Regata Gamer Preta com o Dragão de Fogo", ill: true },
         { src: "/images/regata-costas.webp", alt: "Costas lisas da Camisa Regata Gamer Preta", ill: true }
       ],
-      short: "Regata preta com o Dragão de Fogo estampado na frente. Arte exclusiva da Avalanche.",
+      short: "Regata preta de algodão leve, com estampa grande do Dragão de Fogo na frente. Arte exclusiva da Avalanche.",
       long: [
-        "O Dragão de Fogo sopra chamas sobre as rochas em brasa, estampado na frente de uma regata preta de visual gamer.",
-        "Arte exclusiva da Avalanche Gaming, com etiqueta da marca. As costas são lisas, para um visual limpo."
+        "Regata gamer preta, de algodão leve e feita para o calor, com estampa grande do Dragão de Fogo na frente.",
+        "A estampa é em DTF, de 30 x 40 cm, centralizada. A etiqueta é a logo Avalanche Gaming, de 6 cm, impressa por dentro da nuca no lugar da etiqueta de pano, então não pinica. As costas são lisas."
       ],
-      highlights: ["Regata preta com arte exclusiva do Dragão de Fogo na frente", "Costas lisas", "Tamanhos P, M e G", "Frete grátis para todo o Brasil", "Garantia de 90 dias contra defeito de fabricação"],
-      specs: [["Produto", "Camisa Regata Gamer Preta"], ["Coleção", "Avalanche"], ["Arte", "Dragão de Fogo, exclusiva Avalanche"], ["Cor", "Preta"], ["Modelo", "Regata"], ["Tamanhos", "P, M e G"], ["Garantia", "90 dias"], ["Conteúdo da embalagem", "1 camisa regata"]]
+      highlights: ["100% algodão, fio 30.1 penteado, 160 g/m²: leve e confortável", "Estampa frontal do Dragão de Fogo em DTF, 30 x 40 cm", "Logo Avalanche impressa por dentro da nuca, sem etiqueta de pano (não pinica)", "Costas lisas", "Tamanhos P, M e G", "Fabricação nacional", "Frete grátis para todo o Brasil", "Garantia de 90 dias contra defeito de fabricação"],
+      sizeChart: { head: ["Tamanho", "Altura", "Largura"], rows: [["P", "72 cm", "50 cm"], ["M", "74 cm", "52 cm"], ["G", "75 cm", "54 cm"]],
+        note: "Medidas aproximadas, podendo variar de 1 a 2 cm. Por ser 100% algodão, a peça pode encolher um pouco após a lavagem." },
+      specs: [["Produto", "Camisa Regata Gamer Preta"], ["Coleção", "Avalanche"], ["Arte", "Dragão de Fogo, exclusiva Avalanche"], ["Cor", "Preta"], ["Modelo", "Regata"], ["Tecido", "100% algodão, fio 30.1 penteado"], ["Gramatura", "160 g/m²"], ["Estampa frontal", "Dragão de Fogo em DTF, 30 x 40 cm, centralizada"], ["Etiqueta", "Logo Avalanche Gaming de 6 cm impressa por dentro da nuca"], ["Costas", "Lisas"], ["Tamanhos", "P, M e G"], ["Fabricação", "Nacional"], ["Garantia", "90 dias"], ["Conteúdo da embalagem", "1 camisa regata"]]
     }
   ]
 };

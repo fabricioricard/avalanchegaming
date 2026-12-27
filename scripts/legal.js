@@ -67,11 +67,18 @@ module.exports = function (cfg) {
 <p class="upd">Última atualização: dezembro de 2026.</p>`
     },
     "trocas": {
-      title: "Trocas e devoluções | Avalanche Gaming", h1: "Trocas e devoluções", sub: "Arrependimento, defeitos e garantia",
-      description: "Política de trocas, devoluções, direito de arrependimento (7 dias) e garantia de 90 dias da Avalanche Gaming.",
+      title: "Trocas e devoluções | Avalanche Gaming", h1: "Trocas e devoluções", sub: "Arrependimento, troca de tamanho, defeitos e garantia",
+      description: "Política de trocas, devoluções, troca de tamanho, direito de arrependimento (7 dias) e garantia de 90 dias da Avalanche Gaming.",
       html: `
 <h2>Direito de arrependimento (7 dias)</h2>
 <p>Como a compra é feita pela internet, você pode desistir em até <b>7 dias corridos após receber</b> o produto (art. 49 do Código de Defesa do Consumidor). O produto deve estar sem uso e na embalagem. Devolvemos o valor pago (por Pix ou no mesmo cartão), e o frete da devolução é por nossa conta.</p>
+<h2 id="tamanho">Troca de tamanho (camisas)</h2>
+<p>Se a camisa não serviu, você pode trocar de tamanho <b>uma vez por pedido</b>, em até <b>7 dias corridos após receber</b>. A peça deve estar sem uso, sem lavar e sem alterações, com a logo impressa na nuca intacta.</p>
+<ul><li>O frete da devolução é por conta do cliente. O envio do novo tamanho é por nossa conta, sem custo.</li>
+<li>A troca depende de estoque. Se o tamanho que você quer estiver esgotado, você escolhe outro tamanho ou desiste da compra e recebe o reembolso do valor pago.</li>
+<li>Se preferir desistir da compra em vez de trocar, vale o direito de arrependimento acima, com o frete da devolução por nossa conta.</li>
+<li>Em caso de defeito de fabricação, a troca é sempre por nossa conta (veja abaixo).</li></ul>
+<p>Para pedir, chame o <a href="/atendimento">atendimento</a> com o número do pedido e o tamanho desejado. Consulte a tabela de medidas na página da camisa antes de escolher.</p>
 <h2>Cancelamento antes do envio</h2>
 <p>Se o pedido ainda não foi enviado, você pode cancelar pelo <a href="/atendimento">atendimento</a>, sem precisar devolver nada. Devolvemos o valor pago, pelo mesmo meio de pagamento. Pedidos que não forem pagos em até 24 horas são cancelados automaticamente, e nada é cobrado.</p>
 <h2>Produto com defeito (garantia de 90 dias)</h2>

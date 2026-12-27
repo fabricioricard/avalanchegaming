@@ -95,7 +95,7 @@ var v=get();if(v==="1")load();else if(v!=="0")document.addEventListener("DOMCont
 .perks span{color:var(--muted)}
 .gperks{display:none}
 @media (min-width:901px){.pd.hasgal .gperks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}.pd.hasgal .info .perks{display:none}.gperks div{flex-direction:column;gap:6px}}
-.sec{margin-top:40px;padding:0!important}
+.sec{margin-top:40px;padding:0!important;scroll-margin-top:100px}
 .sec h2{font-size:1.6rem;margin-bottom:18px}
 .sec h2::after{content:"";display:block;width:64px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--ice),transparent)}
 .desc p{color:var(--muted);max-width:760px;margin-bottom:12px}
@@ -106,6 +106,7 @@ table.sp{width:100%;max-width:760px;border-collapse:collapse}
 table.sp td{padding:12px 16px;border-bottom:1px solid #16345f88;font-size:.95rem}
 table.sp td:first-child{color:var(--muted);width:38%}
 table.sp tr:nth-child(odd){background:#08172d99}
+table.sc th{padding:12px 16px;text-align:left;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ice);border-bottom:1px solid #16345f88}table.sc td:first-child{width:auto;color:inherit}table.sc tr:first-child{background:#0a1f3f}.scn{color:var(--muted);font-size:.88rem;margin-top:12px;max-width:760px}.szlink{display:inline-block;margin-top:10px;color:var(--ice);font-size:.88rem}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,360px));gap:24px}
 .mc{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#0a1d38,#071428);border:1px solid #16345f;border-radius:6px;padding:12px;transition:.3s}
 .mc:hover{border-color:var(--ice);box-shadow:0 0 36px #2b8cff44}
@@ -205,7 +206,7 @@ else {
         <p class="sd">${esc(p.short)}</p>
         <a class="rate" id="rate" href="#avaliacoes" hidden></a>
         <div class="price"><b>${brl(CATALOG.price)}</b><small>Pague no Pix ou no cartão de crédito</small><em>Frete grátis para todo o Brasil</em></div>
-        ${p.sizes ? `<div class="sizes" id="sizes"><b>Tamanho</b><div class="sz">${p.sizes.map(t => `<button type="button" data-sz="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div>` : ""}
+        ${p.sizes ? `<div class="sizes" id="sizes"><b>Tamanho</b><div class="sz">${p.sizes.map(t => `<button type="button" data-sz="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>${p.sizeChart ? `<a class="szlink" href="#medidas">Ver tabela de medidas</a>` : ""}</div>` : ""}
         <div class="buy">
           <div class="qtyb"><button id="dec" aria-label="Diminuir">−</button><b id="q">1</b><button id="inc" aria-label="Aumentar">+</button></div>
           <button class="btn go" id="now">Comprar agora</button>
@@ -219,6 +220,7 @@ else {
       </div>
     </div>
     <section class="sec desc"><h2>Descrição</h2>${p.long.map(t => `<p>${esc(t)}</p>`).join("")}<ul>${p.highlights.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
+    ${p.sizeChart ? `<section class="sec" id="medidas"><h2>Tabela de medidas</h2><table class="sp sc"><tr>${p.sizeChart.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${p.sizeChart.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table><p class="scn">${esc(p.sizeChart.note)}</p><p class="scn">Não serviu? Troque o tamanho uma vez em até 7 dias após receber. <a href="/trocas#tamanho" style="color:var(--ice)">Veja como funciona</a>.</p></section>` : ""}
     <section class="sec"><h2>Especificações</h2><table class="sp">${specs.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></section>
     ${others.length ? `<section class="sec"><h2>Veja também</h2><div class="more">${others.map(o => `<a class="mc" href="/produto/${esc(o.id)}">${picHtml(o, {alt: ""})}<div><b>${esc(o.title || ("Mousepad " + o.name))}</b><span>${brl(CATALOG.price)} · Frete grátis</span></div></a>`).join("")}</div></section>` : ""}`;
   /* ===== avaliações ===== */
