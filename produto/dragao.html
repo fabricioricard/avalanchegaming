@@ -65,6 +65,12 @@ var v=get();if(v==="1")load();else if(v!=="0")document.addEventListener("DOMCont
 .gthumbs button.on{border-color:var(--ice);opacity:1}
 .gill{position:absolute;left:12px;bottom:12px;z-index:2;background:#020610cc;border:1px solid #7fdcff66;color:#cfe9ff;font-size:.78rem;padding:5px 10px;border-radius:999px;pointer-events:none}
 .gill[hidden]{display:none}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #7fdcffaa;background:#030814cc;color:#fff;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 3px;transition:.2s;-webkit-tap-highlight-color:transparent}
+.gnav:hover{background:#0a2a52;border-color:var(--ice);box-shadow:0 0 18px #4cc3ff55}
+.gprev{left:12px}.gnext{right:12px}
+.gcount{position:absolute;right:12px;bottom:12px;z-index:2;background:#020610cc;border:1px solid #7fdcff66;color:#cfe9ff;font-size:.78rem;padding:5px 10px;border-radius:999px;pointer-events:none}
+#lb .gnav{position:fixed;top:50%;width:52px;height:52px}#lb .gprev{left:18px}#lb .gnext{right:18px}
+@media (max-width:600px){.gnav{width:38px;height:38px;font-size:1.4rem}.gprev{left:8px}.gnext{right:8px}#lb .gnav{width:44px;height:44px}}
 .info .tag{display:inline-block;background:linear-gradient(135deg,var(--ice),var(--ice2));color:#021021;font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:600;padding:4px 14px;border-radius:999px;margin-bottom:12px}
 .info h1{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.05}
 .info .sd{margin-top:14px;color:var(--muted);font-size:1.02rem}
@@ -176,7 +182,7 @@ table.sc th{padding:12px 16px;text-align:left;font-size:.82rem;letter-spacing:.0
   <div class="fbottom">© <span id="year"></span> Avalanche Gaming. Todos os direitos reservados.<br><span class="cnpj">CNPJ 70.053.930/0001-99</span></div>
 </footer>
 
-<div id="lb"><img alt=""></div>
+<div id="lb"><button type="button" class="gnav gprev" id="lprev" aria-label="Foto anterior" hidden>&#8249;</button><img alt=""><button type="button" class="gnav gnext" id="lnext" aria-label="Próxima foto" hidden>&#8250;</button></div>
 <button id="top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <div id="toast"></div>
 <script src="/menu.js" defer></script>
@@ -202,7 +208,7 @@ else {
   $("#page").innerHTML = `
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="${p.cat === "camisa" ? "/camisas" : "/mousepads"}">${p.cat === "camisa" ? "Camisas" : "Mousepads"}</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
     <div class="pd${G.length ? " hasgal" : ""}">
-      <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
+      <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>${G.length > 1 ? `<button type="button" class="gnav gprev" id="gprev" aria-label="Foto anterior">&#8249;</button><button type="button" class="gnav gnext" id="gnext" aria-label="Próxima foto">&#8250;</button><span class="gcount" id="gcount">1 / ${G.length}</span>` : ""}` : picHtml(p, {alt: name, eager: true})}</span></span></div>
       ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>
       <div class="perks gperks"><div><i>🚚</i><p><b>Frete grátis</b><span>Pelos Correios, com código de rastreio.</span></p></div><div><i>💳</i><p><b>Pix ou cartão</b><span>Pix com QR Code ou cartão parcelado.</span></p></div><div><i>🛡️</i><p><b>Garantia de 90 dias</b><span>Contra defeito de fabricação. Você também tem 7 dias para desistir da compra. <a href="/trocas" style="color:var(--ice)">Ver trocas</a></span></p></div></div>` : ""}</div>
       <div class="info">
@@ -336,14 +342,32 @@ else {
   });
   let gi = 0;
   const showG = i => {
-    gi = i; const g = G[i]; if(!g) return;
+    if(!G.length) return; i = (i + G.length) % G.length;
+    gi = i; const g = G[i];
     $("#gimg").src = g.src; $("#gimg").alt = g.alt; $("#gill").hidden = !g.ill;
+    const c = $("#gcount"); if(c) c.textContent = (i + 1) + " / " + G.length;
+    if($("#lb").classList.contains("on")) $("#lb img").src = g.src;
     document.querySelectorAll("#gthumbs button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
   };
   document.querySelectorAll("#gthumbs button").forEach(b => b.onclick = () => showG(+b.dataset.i));
-  $("#zoom").onclick = () => { $("#lb img").src = G.length ? G[gi].src : (p.webp || p.img); $("#lb").classList.add("on"); };
-  $("#lb").onclick = () => $("#lb").classList.remove("on");
-  addEventListener("keydown", e => { if(e.key === "Escape") $("#lb").classList.remove("on"); });
+  const step = (d, e) => { if(e){ e.stopPropagation(); e.preventDefault(); } showG(gi + d); };
+  if(G.length > 1){
+    $("#gprev").onclick = e => step(-1, e); $("#gnext").onclick = e => step(1, e);
+    $("#lprev").hidden = $("#lnext").hidden = false;
+    $("#lprev").onclick = e => step(-1, e); $("#lnext").onclick = e => step(1, e);
+    /* deslizar o dedo troca a foto (celular) */
+    let sx = null;
+    [$("#zoom"), $("#lb")].forEach(el => {
+      el.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive:true});
+      el.addEventListener("touchend", e => { if(sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if(Math.abs(dx) > 45){ showG(gi + (dx < 0 ? 1 : -1)); el.__sw = Date.now(); } }, {passive:true});
+    });
+  }
+  $("#zoom").onclick = () => { if(Date.now() - ($("#zoom").__sw || 0) < 400) return; $("#lb img").src = G.length ? G[gi].src : (p.webp || p.img); $("#lb").classList.add("on"); };
+  $("#lb").onclick = () => { if(Date.now() - ($("#lb").__sw || 0) < 400) return; $("#lb").classList.remove("on"); };
+  addEventListener("keydown", e => {
+    if(e.key === "Escape") $("#lb").classList.remove("on");
+    else if(G.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) showG(gi + (e.key === "ArrowRight" ? 1 : -1));
+  });
 }
 </script>
 </body>
