@@ -39,6 +39,11 @@
       "source": "/campeonato",
       "destination": "/campeonatos",
       "permanent": true
+    },
+    {
+      "source": "/regatas",
+      "destination": "/camisas",
+      "permanent": true
     }
   ]
 }

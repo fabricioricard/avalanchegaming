@@ -141,7 +141,7 @@ table.sp tr:nth-child(odd){background:#08172d99}
 <!--nav:end-->
     <a class="myorder" id="myOrder" href="/" style="display:none"><i class="dot"></i><span>Meu pedido</span></a>
     <a class="cartbtn" id="openCart" href="/?cart=1">Carrinho <b id="count">0</b></a>
-    <a class="btn sm" href="/produtos">Comprar</a>
+    <a class="btn sm" href="/comprar">Comprar</a>
   </nav>
 </header>
 
@@ -151,12 +151,12 @@ table.sp tr:nth-child(odd){background:#08172d99}
   <div class="fgrid">
     <div>
       <img class="flogo" src="/logo.svg" alt="Avalanche Gaming" width="203" height="58">
-      <p style="margin-top:14px;max-width:340px">Regatas e mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
+      <p style="margin-top:14px;max-width:340px">Camisas e mousepads gamer com arte exclusiva. Pague com Pix ou cartão e receba pelos Correios, com frete grátis.</p>
     </div>
     <div>
       <h4>Loja</h4>
       <!--foot:start-->
-<ul><li><a href="/regatas">Regatas</a></li><li><a href="/mousepads">Mousepads</a></li><li><a href="/produtos">Produtos</a></li><li><a href="/conta">Minha conta</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/campeonatos">Campeonatos</a></li></ul>
+<ul><li><a href="/camisas">Camisas</a></li><li><a href="/mousepads">Mousepads</a></li><li><a href="/produtos">Produtos</a></li><li><a href="/conta">Minha conta</a></li><li><a href="/#como">Como comprar</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/campeonatos">Campeonatos</a></li></ul>
 <!--foot:end-->
     </div>
     <div>
@@ -199,7 +199,7 @@ else {
   let qty = 1;
   const G = p.gallery || [];
   $("#page").innerHTML = `
-    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="${p.cat === "camisa" ? "/regatas" : "/mousepads"}">${p.cat === "camisa" ? "Regatas" : "Mousepads"}</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
+    <div class="crumbs"><a href="/">Home</a><span>/</span><a href="${p.cat === "camisa" ? "/camisas" : "/mousepads"}">${p.cat === "camisa" ? "Camisas" : "Mousepads"}</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
     <div class="pd${G.length ? " hasgal" : ""}">
       <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>` : picHtml(p, {alt: name, eager: true})}</span></span></div>
       ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>
