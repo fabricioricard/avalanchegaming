@@ -68,8 +68,13 @@ var v=get();if(v==="1")load();else if(v!=="0")document.addEventListener("DOMCont
 .card .row{display:flex;gap:10px;margin-top:10px}
 .card .row .btn{flex:1;padding:11px 14px;font-size:.85rem}
 .at{max-width:820px}
-.at .hero{border:1px solid var(--line);border-radius:6px;padding:24px;background:linear-gradient(180deg,#0a1d38,#071428);margin-bottom:30px}
-.at .hero p{color:var(--muted);margin:6px 0 16px}
+.at .talk{display:block;text-align:center;border:1px solid var(--line);border-radius:6px;padding:34px 24px 28px;background:linear-gradient(180deg,#0a1d38,#071428);margin-bottom:34px}
+.at .talk .ic{font-size:2rem;line-height:1;margin-bottom:10px}
+.at .talk h2{margin:0 0 8px;font-size:1.7rem}
+.at .talk p{color:var(--muted);max-width:520px;margin:0 auto 20px}
+.at .talk .btn{display:inline-flex;align-items:center;justify-content:center;min-width:240px}
+.at .talk .alt{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.at .talk .alt a{color:var(--ice)}
 .at h2{font-size:1.4rem;margin:30px 0 12px}
 .at details{border:1px solid var(--line);border-radius:6px;background:#071428;margin-bottom:10px;padding:0 16px}
 .at summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -103,7 +108,7 @@ var v=get();if(v==="1")load();else if(v!=="0")document.addEventListener("DOMCont
 <main class="page" id="conteudo" tabindex="-1">
   <div class="crumbs"><a href="/">Home</a><span>/</span><b style="color:var(--text);font-weight:500">Atendimento</b></div>
   <div class="ptitle"><h1>Atendimento ao cliente</h1><p>Respostas rápidas e chat</p></div>
-  <div class="at"><div class="hero"><h2 style="margin:0">Fale com a gente agora</h2><p>Nosso assistente responde na hora. Se ele não resolver, um atendente da loja continua a conversa por aqui mesmo.</p><button class="btn go" data-open-chat>Abrir o chat</button></div>
+  <div class="at"><div class="talk"><div class="ic">💬</div><h2>Fale com a gente agora</h2><p>Nosso assistente responde na hora. Se ele não resolver, um atendente da loja continua a conversa por aqui mesmo.</p><button class="btn go" data-open-chat>Abrir o chat</button><div class="alt"><span>Prefere outro canal?</span><a href="https://wa.me/5571984029024" target="_blank" rel="noopener">WhatsApp (71) 98402-9024</a><a href="mailto:avalanchegamingbrasil@gmail.com">avalanchegamingbrasil@gmail.com</a></div></div>
 <h2>Pedidos e entrega</h2>
 <details><summary>Onde está o meu pedido?</summary><p>Entre em <a href="/conta" style="color:var(--ice)">Minha conta</a> para ver a situação de cada pedido. Quando o pedido é enviado, o código de rastreio chega por e-mail e aparece na página do pedido.</p></details>
 <details><summary>Qual o prazo de entrega e o valor do frete?</summary><p>O frete é grátis para todo o Brasil, pelos Correios. O prazo depende da sua região e é informado com o rastreio, depois do envio.</p></details>
