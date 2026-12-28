@@ -71,7 +71,7 @@ module.exports = function (cfg) {
       description: "Avalanche Gaming: loja online de camisas e mousepads gamer com arte exclusiva. Dados da empresa, CNPJ e canais de contato.",
       html: `
 <h2>A loja</h2>
-<p>A <b>Avalanche Gaming</b> é uma marca de produtos gamer com arte exclusiva em tema de gelo e fogo. Hoje vendemos camisas regata e mousepads, criados e vendidos por nós. A loja funciona só online, aqui no site, e enviamos para todo o Brasil pelos Correios, com frete grátis.</p>
+<p>A <b>Avalanche Gaming</b> é uma marca de produtos gamer com arte exclusiva, feita para quem leva o jogo a sério. Nossa linha reúne camisas regata e mousepads, e vai crescer com novas coleções. A loja é 100% online: você escolhe aqui no site e recebe em casa, em qualquer lugar do Brasil, pelos Correios e com frete grátis.</p>
 <h2>Dados da empresa</h2>
 <ul><li>Nome fantasia: ${cfg.name}</li><li>CNPJ: ${cfg.cnpj}</li><li>Responsável: Fabrício Ricard da Silva Leite</li><li>Site: ${cfg.url.replace(/^https?:\/\//, "")}</li></ul>
 <h2>Fale com a gente</h2>
