@@ -66,6 +66,26 @@ module.exports = function (cfg) {
 <p>Você também pode bloquear cookies nas configurações do navegador.</p>
 <p class="upd">Última atualização: dezembro de 2026.</p>`
     },
+    "quem-somos": {
+      title: "Quem somos e contato | Avalanche Gaming", h1: "Quem somos", sub: "Quem está por trás da loja e como falar com a gente",
+      description: "Avalanche Gaming: loja online de camisas e mousepads gamer com arte exclusiva. Dados da empresa, CNPJ e canais de contato.",
+      html: `
+<h2>A loja</h2>
+<p>A <b>Avalanche Gaming</b> é uma marca de produtos gamer com arte exclusiva em tema de gelo e fogo. Hoje vendemos camisas regata e mousepads, criados e vendidos por nós. A loja funciona só online, aqui no site, e enviamos para todo o Brasil pelos Correios, com frete grátis.</p>
+<h2>Dados da empresa</h2>
+<ul><li>Nome fantasia: ${cfg.name}</li><li>CNPJ: ${cfg.cnpj}</li><li>Responsável: Fabrício Ricard da Silva Leite</li><li>Site: ${cfg.url.replace(/^https?:\/\//, "")}</li></ul>
+<h2>Fale com a gente</h2>
+<p>${contato}</p>
+<p>Respondemos pelo chat, por e-mail e pelo WhatsApp. Para dúvidas sobre um pedido, informe o número dele.</p>
+<h2>Como funciona a compra</h2>
+<ul><li>Pagamento por <b>Pix</b> ou <b>cartão de crédito</b>. O cartão é processado pelo Mercado Pago: não guardamos os dados do seu cartão.</li>
+<li>Frete grátis para todo o Brasil e código de rastreio para acompanhar o pedido na sua conta.</li>
+<li>Garantia de 90 dias contra defeito de fabricação e 7 dias para desistir da compra.</li>
+<li>Os produtos mostrados no site são os que vendemos, com preço e estoque atualizados na hora.</li></ul>
+<h2>Nossas políticas</h2>
+<p><a href="/entrega">Entrega e prazos</a> · <a href="/trocas">Trocas e devoluções</a> · <a href="/termos">Termos de uso</a> · <a href="/privacidade">Política de privacidade</a></p>
+<p class="upd">Última atualização: dezembro de 2026.</p>`
+    },
     "trocas": {
       title: "Trocas e devoluções | Avalanche Gaming", h1: "Trocas e devoluções", sub: "Arrependimento, troca de tamanho, defeitos e garantia",
       description: "Política de trocas, devoluções, troca de tamanho, direito de arrependimento (7 dias) e garantia de 90 dias da Avalanche Gaming.",

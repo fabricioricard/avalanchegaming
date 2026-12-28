@@ -46,7 +46,7 @@ ${footBlock}
     </div>
     <div>
       <h4>Ajuda e políticas</h4>
-      <ul><li><a href="/entrega">Entrega e prazos</a></li><li><a href="/trocas">Trocas e devoluções</a></li><li><a href="/termos">Termos de uso</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul>
+      <ul><li><a href="/quem-somos">Quem somos</a></li><li><a href="/entrega">Entrega e prazos</a></li><li><a href="/trocas">Trocas e devoluções</a></li><li><a href="/termos">Termos de uso</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul>
     </div>
     <div>
       <h4>Contato e pagamento</h4>
