@@ -47,10 +47,13 @@ const CATALOG = {
       sizes: ["P", "M", "G"], sizeStock: { P: 1, M: 1, G: 1 }, stock: 3,
       img: "/images/regata.png", webp: "/images/regata.webp", w: 1376, h: 768,
       /* as imagens abaixo são ilustrações (mockup). Troque por fotos reais quando tiver e tire o "ill". */
+      galRatio: "4/3",
       gallery: [
-        { src: "/images/regata-frente-costas.webp", alt: "Camisa Regata Gamer Preta com arte do Dragão de Fogo, frente e costas", ill: true },
-        { src: "/images/regata-frente.webp", alt: "Frente da Camisa Regata Gamer Preta com o Dragão de Fogo", ill: true },
-        { src: "/images/regata-costas.webp", alt: "Costas lisas da Camisa Regata Gamer Preta", ill: true }
+        { src: "/images/regata-frente-costas.webp", alt: "Ilustração da Camisa Regata Gamer Preta, frente e costas", ill: true },
+        { src: "/images/regata-frente.webp", alt: "Ilustração da frente da Camisa Regata Gamer Preta com o Dragão de Fogo", ill: true },
+        { src: "/images/regata-costas.webp", alt: "Ilustração das costas lisas da Camisa Regata Gamer Preta", ill: true },
+        { src: "/images/regata-frente-foto.webp", alt: "Foto real da frente da Camisa Regata Gamer Preta com o Dragão de Fogo estampado" },
+        { src: "/images/regata-costas-foto.webp", alt: "Foto real das costas lisas da Camisa Regata Gamer Preta" }
       ],
       short: "Regata preta de algodão leve, com estampa grande do Dragão de Fogo na frente. Arte exclusiva da Avalanche.",
       long: [

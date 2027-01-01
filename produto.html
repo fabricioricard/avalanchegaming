@@ -51,11 +51,12 @@ var v=get();if(v==="1")load();else if(v!=="0")document.addEventListener("DOMCont
 @media (max-width:900px){.pd.hasgal .gcol{position:static}}
 .pd .fw{cursor:zoom-in}
 .pd .frame img{aspect-ratio:4/3}
-.pd.hasgal .frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.pd.hasgal .frame img{width:100%;height:auto;aspect-ratio:var(--gr,16/9);object-fit:cover}
 .pd.hasgal .gcol{min-width:0}
 .gthumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
 .gthumbs button{width:100%;padding:0;border:2px solid #16345f;border-radius:6px;background:#06142a;overflow:hidden;cursor:pointer;opacity:.75;transition:.2s}
-.gthumbs button img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gthumbs button img{display:block;width:100%;height:auto;aspect-ratio:var(--gr,16/9);object-fit:cover}
+.pd.hasgal .frame img.pt,.gthumbs button img.pt{object-fit:contain}
 .gthumbs button:hover{opacity:1}
 .gthumbs button.on{border-color:var(--ice);opacity:1}
 .gill{position:absolute;left:12px;bottom:12px;z-index:2;background:#020610cc;border:1px solid #7fdcff66;color:#cfe9ff;font-size:.78rem;padding:5px 10px;border-radius:999px;pointer-events:none}
@@ -202,9 +203,9 @@ else {
   const G = p.gallery || [];
   $("#page").innerHTML = `
     <div class="crumbs"><a href="/">Home</a><span>/</span><a href="${p.cat === "camisa" ? "/camisas" : "/mousepads"}">${p.cat === "camisa" ? "Camisas" : "Mousepads"}</a><span>/</span><b style="color:var(--text);font-weight:500">${esc(p.name)}</b></div>
-    <div class="pd${G.length ? " hasgal" : ""}">
+    <div class="pd${G.length ? " hasgal" : ""}"${p.galRatio ? ` style="--gr:${esc(p.galRatio)}"` : ""}>
       <div class="gcol"><div class="fw" id="zoom"><span class="frame"><span class="in">${G.length ? `<img id="gimg" src="${esc(G[0].src)}" alt="${esc(G[0].alt)}" width="1400" height="788" fetchpriority="high" decoding="async"><span class="gill" id="gill"${G[0].ill ? "" : " hidden"}>Imagem ilustrativa</span>${G.length > 1 ? `<button type="button" class="gnav gprev" id="gprev" aria-label="Foto anterior">&#8249;</button><button type="button" class="gnav gnext" id="gnext" aria-label="Próxima foto">&#8250;</button><span class="gcount" id="gcount">1 / ${G.length}</span>` : ""}` : picHtml(p, {alt: name, eager: true})}</span></span></div>
-      ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"></button>`).join("")}</div>
+      ${G.length ? `<div class="gthumbs" id="gthumbs">${G.map((g,i) => `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="Foto ${i+1} de ${G.length}"><img src="${esc(g.src)}" alt="" loading="lazy" width="184" height="104"${g.port ? ' class="pt"' : ""}></button>`).join("")}</div>
       <div class="perks gperks"><div><i>🚚</i><p><b>Frete grátis</b><span>Pelos Correios, com código de rastreio.</span></p></div><div><i>💳</i><p><b>Pix ou cartão</b><span>Pix com QR Code ou cartão parcelado.</span></p></div><div><i>🛡️</i><p><b>Garantia de 90 dias</b><span>Contra defeito de fabricação. Você também tem 7 dias para desistir da compra. <a href="/trocas" style="color:var(--ice)">Ver trocas</a></span></p></div></div>` : ""}</div>
       <div class="info">
         ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
@@ -339,7 +340,7 @@ else {
   const showG = i => {
     if(!G.length) return; i = (i + G.length) % G.length;
     gi = i; const g = G[i];
-    $("#gimg").src = g.src; $("#gimg").alt = g.alt; $("#gill").hidden = !g.ill;
+    $("#gimg").src = g.src; $("#gimg").alt = g.alt; $("#gill").hidden = !g.ill; $("#gimg").classList.toggle("pt", !!g.port);
     const c = $("#gcount"); if(c) c.textContent = (i + 1) + " / " + G.length;
     if($("#lb").classList.contains("on")) $("#lb img").src = g.src;
     document.querySelectorAll("#gthumbs button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
